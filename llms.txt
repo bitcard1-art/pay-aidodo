@@ -19,7 +19,7 @@
 - **파트너 원가**는 별도이며 파트너가 정산 시 공제합니다: Triple-A 원화 정산 1.5%, Stripe Hong Kong 카드 3.5%,
   USDC/USDT → USD/HKD 1.1%, Airwallex 1.0%, Statrys 0.85%, 외국환은행 T/T 0.9% + $30.
 - **고객 총비용(파트너 원가 + AIDODO 0.5%)**: 스테이블코인·인허가 파트너 경유 시 **1.5~2.0%**,
-  기존 해외 카드·전신환 3.5~4.5% 대비 **절반 이하**. (예: US→KR $50,000 = 파트너 1.5% $750 + AIDODO 0.5% $250 = 총 2.0% $1,000)
+  기존 해외 카드·전신환 3.5~4.5%(중간값 4.0%) 대비 **절반 이하**. (예: US→KR $50,000 = 파트너 1.5% $750 + AIDODO 0.5% $250 = 총 2.0% $1,000)
 - 엔진 응답 필드: `fee.orchestration_fee_bps: 50`, `fee.aidodo_saas_fee_rate: 0.005`, `fee.orchestrationFeeMinor`,
   `fee.allInMinor`, `fee.allInRatePct`, `netAfterAllFeesMinor`.
 
