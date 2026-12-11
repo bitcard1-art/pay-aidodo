@@ -307,6 +307,13 @@ function count(n) {
   return (Math.round(Number(n) || 0)).toLocaleString("en-US");
 }
 
+/** 건당 수수료: 센트 미만은 6자리, 그 위는 5자리에서 남는 0을 지운다. */
+function perTx(n) {
+  const v = Number(n) || 0;
+  const s = v < 0.01 ? v.toFixed(6) : v.toFixed(5);
+  return s.replace(/0+$/, "").replace(/\.$/, "");
+}
+
 function tpl(str, map) {
   return Object.keys(map).reduce((s, k) => s.split("{" + k + "}").join(map[k]), str);
 }
@@ -357,7 +364,7 @@ function renderMicro() {
     mx.railFeeS.textContent = tr("mxRailZero", "건당 $0 · 가스비 $0 (배치 정산)");
   } else if (r.effectiveRail === "card") {
     mx.railFeeS.textContent = tpl(tr("mxCardPerTxTpl", "건당 ${p} — {v}"), {
-      p: r.card.perTxUsd.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""),
+      p: perTx(r.card.perTxUsd),
       v: r.card.viable ? tr("mxCardViable", "성립") : tr("mxCardNotViable", "이 단가에서는 성립하지 않음"),
     });
   } else {
@@ -367,7 +374,7 @@ function renderMicro() {
   mx.orch.textContent = money(r.orchFeeUsd);
   mx.card.textContent = money(r.card.feeUsd);
   mx.cardS.textContent = tpl(tr("mxCardPerTxTpl", "건당 ${p} — {v}"), {
-    p: r.card.perTxUsd.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""),
+    p: perTx(r.card.perTxUsd),
     v: r.card.viable ? tr("mxCardViable", "성립") : tr("mxCardNotViable", "이 단가에서는 성립하지 않음"),
   });
   mx.x402.textContent = money(r.x402.feeUsd);
@@ -383,8 +390,7 @@ function renderMicro() {
   const feeShare = r.grossUsd > 0 ? ((r.totalFeeUsd / r.grossUsd) * 100).toFixed(1) : "0.0";
   mx.netMeta.textContent = tpl(tr("mxNetMetaTpl", "매출의 {p}%가 비용"), { p: feeShare });
   mx.save.textContent = money(r.savingsUsd);
-  const saveShare = r.grossUsd > 0 ? ((r.savingsUsd / r.grossUsd) * 100).toFixed(1) : "0.0";
-  mx.saveS.textContent = tpl(tr("mxSaveSubTpl", "매출의 {p}% 절감 · 카드 수수료 대비 −{r}%"), { p: saveShare, r: r.savingsPct.toFixed(1) });
+  mx.saveS.textContent = tpl(tr("mxSaveSubTpl", "카드 수수료 대비 −{r}%"), { r: r.savingsPct.toFixed(1) });
   mx.min.textContent = money(r.cardMinUnitUsd);
 }
 

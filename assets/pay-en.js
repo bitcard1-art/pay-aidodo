@@ -158,7 +158,7 @@ window.PAY_EN = {
   mxEntityKrBadge: "AIDODO Korea entity · prepaid",
   mxBlockKr:
     "A Korean payee cannot receive micro-USDC directly (KR_DIRECT_CRYPTO_BLOCKED). The balance is drawn from prepaid credits and settled monthly at 0.5%.",
-  mxGrossSubTpl: "${u} × {c} calls",
+  mxGrossSubTpl: "{u} × {c} calls",
   mxRailFreeTpl: "{f} free this month · ${p} per settlement after",
   mxRailPaidTpl: "{b} billable × ${p} · gas paid by the facilitator",
   mxRailZero: "$0 per payment · $0 gas (batched)",
@@ -169,7 +169,7 @@ window.PAY_EN = {
   mxX402SubTpl: "{f} free + {b} × ${p}",
   mxNanoSub: "$0 per payment · $0 gas · batched settlement",
   mxNetMetaTpl: "{p}% of revenue consumed by fees",
-  mxSaveSubTpl: "{p}% of revenue saved · −{r}% vs card fees",
+  mxSaveSubTpl: "−{r}% vs card fees",
 
   /* x402 micropayments */
   x4Kicker: "Second settlement rail",
