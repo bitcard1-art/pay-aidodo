@@ -86,14 +86,14 @@
         {
           "@type": "Question",
           "name": "AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "지원합니다. x402(HTTP 402 표준)는 Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열리며, 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열립니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED)." }
         }
       ]
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261212c">
+<link rel="stylesheet" href="assets/pay.css?v=20261212d">
 </head>
 <body>
 
@@ -359,7 +359,7 @@
               <input id="mxUnit" type="number" min="0.001" max="1" step="0.001" value="0.02" inputmode="decimal" aria-describedby="mxUnitHint">
             </div>
             <input id="mxUnitRange" class="sim-range" type="range" min="0.001" max="1" step="0.001" value="0.02" aria-label="건당 단가" data-i18n-aria="mxUnitRangeAria">
-            <div class="hint" id="mxUnitHint" data-i18n="mxUnitHint">$0.001 ~ $1.00 · 1,000분의 1달러 단위</div>
+            <div class="hint" id="mxUnitHint" data-i18n="mxUnitHint">AI 호출 1건당 단가 · $0.001 ~ $1.00</div>
           </div>
           <div class="field">
             <label for="mxCalls" data-i18n="mxCallsL">월 호출 건수</label>
@@ -374,9 +374,9 @@
             <div class="field">
               <label for="mxRail" data-i18n="mxRailL">결제 레일</label>
               <select id="mxRail">
-                <option value="x402" data-i18n="mxRailX402">x402 (CDP Facilitator)</option>
-                <option value="gateway" data-i18n="mxRailGw">Circle Nanopayments</option>
-                <option value="card" data-i18n="mxRailCard">카드 (2.9% + $0.30)</option>
+                <option value="x402" data-i18n="mxRailX402">x402 (CDP Facilitator · AI 호출)</option>
+                <option value="gateway" data-i18n="mxRailGw">Circle Nanopayments (AI 호출)</option>
+                <option value="card" data-i18n="mxRailCard">카드 — 사람 결제 (비교용)</option>
               </select>
             </div>
             <div class="field">
@@ -451,7 +451,7 @@
               <span class="s" data-i18n="mxMinS">건당 $0.30 고정수수료 · 이 아래는 정산액이 0 이하</span>
             </div>
           </div>
-          <p class="sim-note" data-i18n="mxNote">x402·Circle Nanopayments 요율은 각 사업자의 공개 표시 가격(2026-12 확인)이며 추정치입니다. 국내 사업자는 초소액 USDC 직접 수취 대신 선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다.</p>
+          <p class="sim-note" data-i18n="mxNote">x402·Circle Nanopayments 요율은 각 사업자의 공개 표시 가격(2026-12 확인)이며 추정치입니다. 이 레일은 사람 현장 결제가 아니라 <b>AI 호출 전용</b>이며, 국내 사업자는 초소액 USDC 직접 수취 대신 선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다.</p>
         </div>
       </div>
     </div>
@@ -464,9 +464,21 @@
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="x4Kicker">두 번째 정산 레일</span>
       <h2 class="sec-h" data-i18n="x4H">AI 에이전트가 1센트 미만을<br>스스로 결제합니다</h2>
-      <p class="sec-lead" data-i18n="x4Lead">월말 인보이스로 정산하는 B2B 0.5% 레일 옆에 <b>호출할 때마다 그 자리에서 끝나는 초소액 레일</b>을 놓았습니다. 에이전트가 유료 엔드포인트(조회·검증·예약)를 부르면 서버가 <code>402 Payment Required</code>로 단가를 알리고, 지갑이 USDC 지급 승인에 서명하면 응답은 바로 나갑니다. 온체인 정산은 x402 facilitator나 Circle Gateway가 배치로 묶어 처리하고, AIDODO는 단가·잔액·정산 기록만 남깁니다.</p>
+      <p class="sec-lead" data-i18n="x4Lead">월말 인보이스로 정산하는 B2B 0.5% 레일 옆에 <b>호출할 때마다 그 자리에서 끝나는 초소액 레일</b>을 놓았습니다. 에이전트가 유료 엔드포인트(조회·검증·예약)를 부르면 서버가 <code>402 Payment Required</code>로 단가를 알리고, 지갑이 USDC 지급 승인에 서명하면 응답은 바로 나갑니다. 온체인 정산은 x402 facilitator나 Circle Gateway가 배치로 묶어 처리하고, AIDODO는 단가·잔액·정산 기록만 남깁니다. <b>이 레일은 사람이 매장에서 밥값·마사지비를 내는 결제가 아니라, AI가 초 단위로 데이터를 조회하고 API를 호출할 때 쓰는 AI 전용 마이크로 결제입니다.</b></p>
     </div>
-    <ul class="flow reveal">
+    <div class="grid g2 reveal" style="margin-top:30px">
+      <div class="card">
+        <span class="num" data-i18n="x4SplitPersonNum">사람 결제</span>
+        <h3 data-i18n="x4SplitPersonH">사람이 내는 결제 — 카드·계좌·PG</h3>
+        <p data-i18n="x4SplitPersonP">매장에서 밥값·마사지비를 카드로 내거나 온라인에서 카드로 결제하는 경우입니다. 이 결제는 기존 레일을 그대로 씁니다: 카드 2.9% + $0.30, 국내 정식 PG 2.2%, 해외 바이어 결제는 인허가 파트너 원화 정산(D+1). <b>x402로 처리하지 않습니다.</b></p>
+      </div>
+      <div class="card">
+        <span class="num" data-i18n="x4SplitAgentNum">AI 결제</span>
+        <h3 data-i18n="x4SplitAgentH">AI 에이전트가 내는 결제 — x402 · Nanopayments</h3>
+        <p data-i18n="x4SplitAgentP">사람이 없는 호출입니다. AI가 예약 가능 여부·재고·신용 정보를 초 단위로 조회하거나, B2B API를 호출하거나, 문서 분류 마이크로 태스크를 끝낼 때 건당 <b>$0.001~$0.07</b>을 USDC로 결제합니다. 카드의 건당 고정수수료로는 성립하지 않는 단가 구간을 이 레일이 맡습니다.</p>
+      </div>
+    </div>
+    <ul class="flow reveal" style="margin-top:22px">
       <li><span class="st">01</span><span class="tt" data-i18n="x4f1t">요청</span><span class="dd" data-i18n="x4f1d">에이전트가 유료 API·검증·예약 엔드포인트를 호출합니다.</span></li>
       <li><span class="st">02</span><span class="tt" data-i18n="x4f2t">402 Payment Required</span><span class="dd" data-i18n="x4f2d">서버가 단가·통화·수취 주소와 결제 조건을 응답합니다.</span></li>
       <li><span class="st">03</span><span class="tt" data-i18n="x4f3t">서명하고 다시 요청</span><span class="dd" data-i18n="x4f3d">지갑이 USDC 지급 승인(EIP-3009)에 오프체인 서명 · 구매자 가스비 0원.</span></li>
@@ -477,6 +489,7 @@
         <thead>
           <tr>
             <th data-i18n="x4Th1">레일</th>
+            <th data-i18n="x4ThWho">사용 주체</th>
             <th data-i18n="x4Th2">최소 결제 단위</th>
             <th data-i18n="x4Th3">건당 비용</th>
             <th data-i18n="x4Th4">가스비 · 정산</th>
@@ -486,6 +499,7 @@
         <tbody>
           <tr>
             <td class="rowh" data-i18n="x4R1c1">카드 (Visa·Master · PG)</td>
+            <td data-i18n="x4R1cWho">사람 (현장·온라인 결제)</td>
             <td data-i18n="x4R1c2">약 $0.31<small>건당 $0.30 고정수수료</small></td>
             <td class="price" data-i18n="x4R1c3">2.9% + $0.30</td>
             <td data-i18n="x4R1c4">가스비 없음 · D+2~D+7</td>
@@ -493,6 +507,7 @@
           </tr>
           <tr>
             <td class="rowh" data-i18n="x4R2c1">x402 (CDP Facilitator · Base·Solana)</td>
+            <td data-i18n="x4R2cWho">AI 에이전트 (사람 없음)</td>
             <td data-i18n="x4R2c2">$0.001</td>
             <td class="price" data-i18n="x4R2c3">월 1,000건 무료<small>이후 건당 $0.001 · 배치 바우처 $0.0001</small></td>
             <td data-i18n="x4R2c4">구매자 0원 (facilitator 부담) · 건별 온체인, 수분 내</td>
@@ -500,6 +515,7 @@
           </tr>
           <tr>
             <td class="rowh" data-i18n="x4R3c1">Circle Nanopayments (Gateway)</td>
+            <td data-i18n="x4R3cWho">AI 에이전트 (사람 없음)</td>
             <td data-i18n="x4R3c2">$0.000001</td>
             <td class="price" data-i18n="x4R3c3">건당 $0<small>배치 정산 · 가스비 0</small></td>
             <td data-i18n="x4R3c4">가스비 0원 · 배치(하루 여러 차례 확정)</td>
@@ -509,36 +525,36 @@
       </table>
     </div>
     <p class="sim-note note-dark" style="margin-top:12px" data-i18n="x4Note">출처: x402는 Coinbase가 개발해 2026-04 Linux Foundation 산하 x402 Foundation으로 넘긴 HTTP 402 표준이고, CDP Facilitator 가격은 2026-12 확인 기준입니다(<a href="https://docs.cdp.coinbase.com/x402/seller/facilitator" target="_blank" rel="noopener">문서</a>). Circle Nanopayments는 2026-04 메인넷 가동, Gateway 배치 정산으로 가스비 0·최소 $0.000001입니다(<a href="https://developers.circle.com/gateway-nanopayments" target="_blank" rel="noopener">문서</a>). 표시 값은 제안·추정치이며 실제 비용은 계약 조건으로 확정됩니다.</p>
-    <div class="callout callout-dark reveal" style="margin-top:22px" data-i18n="x4Guard"><b>초소액 USDC 직접 수취는 홍콩 법인의 해외 정산 레일에서만 열립니다.</b> 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧으로 분기하고, 국내 사업자의 정산은 월말 0.5% 인보이스로 처리합니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). AIDODO는 자금을 보관하지 않으며, 수취·정산은 x402 facilitator와 Circle Gateway가 자기 명의로 수행합니다.</div>
+    <div class="callout callout-dark reveal" style="margin-top:22px" data-i18n="x4Guard"><b>이 레일은 AI 호출 전용이고, 초소액 USDC 직접 수취는 홍콩 법인의 해외 정산 레일에서만 열립니다.</b> 사람이 매장에서 내는 결제는 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧으로 분기하고, 국내 사업자의 정산은 월말 0.5% 인보이스로 처리합니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). AIDODO는 자금을 보관하지 않으며, 수취·정산은 x402 facilitator와 Circle Gateway가 자기 명의로 수행합니다.</div>
 
     <div class="sec-head reveal" style="margin-top:48px">
       <span class="kicker" data-i18n="x4PfKicker">적용 예시</span>
       <h2 class="sec-h" data-i18n="x4PfH">여섯 개 접점이<br>같은 초소액 레일을 씁니다</h2>
-      <p class="sec-lead" data-i18n="x4PfLead">월말 인보이스로 정산하던 네 플랫폼(aidodo·b2b·cloud·bpo)에 판크·KAMF 두 접점을 더했습니다. 아래 단가는 설계 예시이며, 실제 과금은 각 서비스의 호출 단가표로 확정합니다.</p>
+      <p class="sec-lead" data-i18n="x4PfLead">월말 인보이스로 정산하던 네 플랫폼(aidodo·b2b·cloud·bpo)에 판크·KAMF 두 접점을 더했습니다. 아래는 <b>사람이 내는 금액이 아니라 AI가 호출할 때 발생하는 건당 단가</b>이며, 실제 과금은 각 서비스의 호출 단가표로 확정합니다.</p>
     </div>
     <div class="grid g3 reveal">
       <div class="card">
         <span class="num">panc</span>
         <h3 data-i18n="x4Pf1h">판크 명함 · AI 접수</h3>
-        <p data-i18n="x4Pf1d">명함 조회·요청 접수·회신 확인 같은 AI 호출에 건당 과금합니다.</p>
+        <p data-i18n="x4Pf1d">에이전트가 명함·요청 이력을 조회하고 접수 결과를 확인하는 AI 호출에 건당 과금합니다.</p>
         <div class="who"><span data-i18n="x4Price">건당</span><b>$0.001 ~ $0.01</b></div>
       </div>
       <div class="card">
         <span class="num">kamf</span>
         <h3 data-i18n="x4Pf2h">KAMF 공식 챗봇</h3>
-        <p data-i18n="x4Pf2d">매장 검증·방문 안내·예약 확정 호출에 건당 소액을 과금합니다.</p>
+        <p data-i18n="x4Pf2d">챗봇이 매장 정보·예약 가능 여부를 실시간으로 검증 조회할 때 건당 과금합니다. 방문객이 매장에서 내는 결제 금액이 아닙니다.</p>
         <div class="who"><span data-i18n="x4Price">건당</span><b>$0.01 ~ $0.07</b></div>
       </div>
       <div class="card">
         <span class="num">aidodo</span>
         <h3 data-i18n="x4Pf3h">AX 경영진단</h3>
-        <p data-i18n="x4Pf3d">진단 리포트 열람·에이전트 재질의 호출을 건당 과금합니다.</p>
+        <p data-i18n="x4Pf3d">진단 리포트를 연 뒤 에이전트가 추가 질의·재조회를 호출할 때 건당 과금합니다.</p>
         <div class="who"><span data-i18n="x4Price">건당</span><b>$0.01</b></div>
       </div>
       <div class="card">
         <span class="num">b2b</span>
         <h3 data-i18n="x4Pf4h">글로벌 트레이드</h3>
-        <p data-i18n="x4Pf4d">바이어·공급사 조회와 견적 계산 API 호출당 과금합니다.</p>
+        <p data-i18n="x4Pf4d">바이어·공급사 신용·재고 조회와 견적 계산 API를 에이전트가 호출할 때 과금합니다.</p>
         <div class="who"><span data-i18n="x4PerCall">API 호출당</span><b>$0.002 ~ $0.01</b></div>
       </div>
       <div class="card">
@@ -550,7 +566,7 @@
       <div class="card">
         <span class="num">bpo</span>
         <h3 data-i18n="x4Pf6h">AI 아웃소싱</h3>
-        <p data-i18n="x4Pf6d">문서 분류·정산 대조 같은 마이크로 태스크를 완료 건당 정산합니다.</p>
+        <p data-i18n="x4Pf6d">에이전트가 문서 분류·정산 대조 같은 마이크로 태스크를 끝낸 건당 정산합니다.</p>
         <div class="who"><span data-i18n="x4PerTask">태스크당</span><b>$0.005 ~ $0.02</b></div>
       </div>
     </div>
@@ -839,7 +855,7 @@ intent.entity;     // "KR"</code></pre>
       </details>
       <details>
         <summary data-i18n="q6">AI 에이전트가 1센트 미만을 결제하려면 어떻게 하나요?</summary>
-        <p data-i18n="a6">x402(HTTP 402 표준)와 Circle Nanopayments를 쓰면 됩니다. x402는 월 1,000건까지 무료, 이후 건당 $0.001에 USDC(Base·Solana)로 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 국내 수취인·국내 사업자 거래에는 이 레일을 열지 않고(KR_DIRECT_CRYPTO_BLOCKED), 선불 충전 크레딧과 월말 0.5% 정산 또는 국내 PG로 분기합니다.</p>
+        <p data-i18n="a6">x402(HTTP 402 표준)와 Circle Nanopayments를 쓰면 됩니다. 사람이 매장에서 내는 결제가 아니라 <b>AI 에이전트가 사람 없이 조회·검증·API 호출을 할 때 건당 결제하는 레일</b>입니다. x402는 월 1,000건까지 무료, 이후 건당 $0.001에 USDC(Base·Solana)로 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다. 국내 수취인·국내 사업자 거래에는 이 레일을 열지 않고(KR_DIRECT_CRYPTO_BLOCKED), 선불 충전 크레딧과 월말 0.5% 정산 또는 국내 PG로 분기합니다.</p>
       </details>
     </div>
   </div>
@@ -1007,7 +1023,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261212b"></script>
-<script type="module" src="assets/pay.js?v=20261212b"></script>
+<script src="assets/pay-en.js?v=20261212d"></script>
+<script type="module" src="assets/pay.js?v=20261212d"></script>
 </body>
 </html>
