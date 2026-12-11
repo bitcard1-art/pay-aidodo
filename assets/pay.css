@@ -616,3 +616,7 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
 /* ---------- inquiry: email fallback when the API is unreachable ---------- */
 .mail-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:12.5px;line-height:1.6;color:var(--slate);}
 .mail-fallback[hidden]{display:none;}
+
+/* ---------- PANC card inside a light panel (needs its own dark ground) ---------- */
+.panel .panc-card{background:linear-gradient(160deg,#182642,#0F172A);border-color:rgba(255,255,255,.14);padding:18px;grid-template-columns:118px 1fr;gap:16px;}
+.panel .panc-card:hover{background:linear-gradient(160deg,#1E2E4E,#121F35);border-color:var(--gold);}
