@@ -212,7 +212,7 @@ window.PAY_EN = {
   engKicker: "Engine",
   engH: "The orchestration core<br>is proven by tests",
   engLead:
-    "Behind the site is a standalone Node.js package, <code>work/pay-aidodo/engine</code>. Payment intents, routing, webhooks, TRACE and PPR are implemented without external dependencies, and all 88 <code>npm test</code> cases pass. Partner adapters fail closed without credentials.",
+    "Behind the site is a standalone Node.js package, <code>work/pay-aidodo/engine</code>. Payment intents, routing, webhooks, TRACE and PPR are implemented without external dependencies, and all 94 <code>npm test</code> cases pass. Partner adapters fail closed without credentials.",
   eng1h: "Routing looks at the law first",
   eng1p: "If Korea is a party, crypto rails are removed from the candidate list — even when the preference is stablecoin — and the adapter layer checks again.",
   eng2h: "Webhooks are verified on the raw body",
