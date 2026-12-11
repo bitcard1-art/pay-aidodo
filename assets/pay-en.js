@@ -328,7 +328,7 @@ window.PAY_EN = {
   mailFallbackText: "The inquiry API could not be reached from the browser. You can send the same details by email.",
   mailFallbackBtn: "Send by email",
   simPartner: "partner",
-  simRate: "rate",
+  simRate: "Rate",
   simNa: "n/a",
   simSavingPctTpl: "−{p}% vs legacy",
   simDomestic: "A domestic KRW payment is not compared with an international wire or card.",

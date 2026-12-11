@@ -1,0 +1,91 @@
+# AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
+
+## 결과
+
+- **라이브**: https://pay.aidodo.kr/ — HTTP 200 (HTTPS), `http://` → 301 → `https://`
+- **저장소**: `bitcard1-art/pay-aidodo` (Public) · GitHub Pages `main` / 루트
+- **도메인**: `pay.aidodo.kr` CNAME → `bitcard1-art.github.io` (사용자 uhost 등록) · Pages Custom domain `pay.aidodo.kr` · Enforce HTTPS 켬
+- **엔진**: `work/pay-aidodo/engine` — `npm test` **88개 전부 통과** (Node 20, 외부 의존성 0)
+
+## 사이트 구성 (KO/EN 동시)
+
+| 섹션 | 내용 |
+|---|---|
+| 히어로 | "돈은 우리가 보관하지 않습니다" — 비수탁 포지셔닝, KR·HK·PPR 3줄 요약 |
+| 법적 지위 밴드 | VASP·PG·외국환업자 아님, 국내 수취인 스테이블코인 미제공 |
+| 구조 | 인보이스 → 라우팅 → 파트너 정산 → 웹훅·TRACE·승인 4단계 |
+| 수수료 시뮬레이터 | $1,000~$500,000, 결제자·수취인 관할·수단 선택 → 엔진과 같은 규칙으로 경로·비용·절감액 계산 |
+| 라우팅 표 | 3개 정상 경로 + KR_DIRECT_CRYPTO_BLOCKED / STABLECOIN_JURISDICTION_REVIEW 차단 2행 |
+| 듀얼 엔티티 | KR 법인 / HK 법인(글로벌 허브) 역할 분리 |
+| 컴플라이언스 | 하는 일 4 / 하지 않는 일 4, 법령별 처리 표(외환법 2026-12-03, 특금법·전자금융거래법, GENIUS Act 2026-01-18, 홍콩) |
+| 엔진 | 코드 예시 + 라우팅·웹훅·TRACE·PPR 4개 특징, "참조 구현·fail closed" 고지 |
+| 연동 | aidodo.kr /pro/(40만~150만 원) · b2b.aidodo.kr(FOB·에스크로) · cloud(월 SaaS) · bpo(월 위탁 정산) |
+| FAQ | 국내법인 스테이블코인 / 자금 보관 / USDC 결제 / 수수료 확정 여부 |
+| 문의 | `POST b2b-aidodo-api.onrender.com/api/rfq` (`vertical: "AIDODO Pay Orchestration"`), 판크 명함 카드, CORS 실패 시 메일 대체 |
+| 푸터 | AIDODO 생태계 5개 사이트(aidodo·b2b·cloud·bpo·pay) |
+
+- KO/EN: `data-i18n` 키 **267개** 전부 영문 사전 존재(누락 0). 전환 시 `<title>`·meta description·aria-label도 교체.
+- 자산: `robots.txt`·`sitemap.xml`·`llms.txt`·JSON-LD(Organization + Service + FAQPage)·OG 이미지 모두 `https://pay.aidodo.kr/` 기준.
+
+## 엔진 요약
+
+```
+engine/src/
+  routing.js      스마트 라우팅 · KR_DIRECT_CRYPTO_BLOCKED · 엔티티 선택
+  entities.js     KR / HK 정산 엔티티 정의
+  fees.js         레일 카탈로그·수수료표(단일 기준) → assets/fees.json·fees-data.js 로 내보냄
+  legal.js        법적 가드 상수·고지 문구(국·영문)
+  intent.js       결제 인텐트 생성·검증
+  guardrails.js   PPR(환불·수동정산 승인 필수, 일일 한도)
+  webhook.js      HMAC-SHA256 서명 검증(300초 창)·이벤트 파싱
+  trace.js        TRACE 해시 체인
+  orchestrator.js 인텐트·웹훅·승인·환불 실행
+  adapters/       domestic_bank · kr_pg · triplea · stripe · stripe_hk · airwallex · statrys · wire_bank
+```
+
+### 테스트 (88)
+
+| 파일 | 검증 |
+|---|---|
+| `kr-guardrail.test.js` | KR 당사자 전 조합(관할4 × 수단7 × 엔티티3 × 통화3)에서 crypto 후보 0, stablecoin 요청 시 `KR_DIRECT_CRYPTO_BLOCKED` |
+| `hk-entity.test.js` | HK 경유 USDC→USD, KR 지급인 차단, 국내 수취인 KR 고정, 엔티티 오류 거부 |
+| `routing.test.js` | 국내/해외 바이어/해외↔해외/미확인 관할 라우팅 |
+| `intent.test.js` | 금액·통화·플랫폼 검증, 수수료 계산, 멱등키 |
+| `webhook.test.js` | 서명 위조·만료·중복·상태 역행 차단 |
+| `guardrails.test.js` | 환불 대기→승인 1회 실행, 권한·반려, 일일 한도 보류 |
+| `trace.test.js` | 해시 체인 변조 탐지 |
+| `adapters.test.js` | sandbox 결정성, live fail closed, KR crypto 이중 차단 |
+| `fees.test.js` / `sim.test.js` | 사이트 표·시뮬레이터가 엔진과 일치(전 관할·수단 대조) |
+
+## 배포 커밋
+
+`042b0ed` 사이트+엔진 최초 → `pay: email fallback…` → `pay: panc card contrast…` (main)
+
+## 검증
+
+| 항목 | 결과 |
+|---|---|
+| `https://pay.aidodo.kr/` | 200 |
+| `http://pay.aidodo.kr/` | 301 → https |
+| `assets/*` (css·js·sim·fees·og·사진) | 전부 200 |
+| `robots.txt` / `sitemap.xml` / `llms.txt` | 200 |
+| KO/EN | 267키 전부 대응, 전환 동작 확인 |
+| 시뮬레이터 | US→KR $50,000 = 2.0% · $1,000 · 절감 $1,000(−50%) / DE→US $100,000 stablecoin = 1.1% · $1,100 · 절감 $2,900(−72.5%) / KR 수취+stablecoin = 차단 안내 |
+| 모바일 390px | iframe 하네스로 히어로·수수료 섹션 확인(가로 넘침 없음) 후 하네스 제거 |
+| API POST | `201`, id `de444cdd-f470-4092-9720-34dba1e68add`, `stored:true`, `mail:{admin:true,confirmation:true}` → **테스트 행 삭제 완료**(조회 결과 `[]`) |
+
+## 남은 한 가지 — 문의 폼 CORS
+
+브라우저는 `Origin: https://pay.aidodo.kr`를 보내는데 Render `ALLOWED_ORIGINS`에 없어 preflight에 `Access-Control-Allow-Origin`이 없습니다(직접 OPTIONS 확인). 폼은 이 경우 **같은 내용을 메일로 보낼 수 있는 대체 링크**를 띄웁니다(스크린샷 09).
+
+해결: Render `b2b-aidodo-api` 환경변수에 `https://pay.aidodo.kr` 추가 후 재배포.
+
+```
+ALLOWED_ORIGINS=https://b2b.aidodo.kr,https://aidodo.kr,https://cloud.aidodo.kr,https://bpo.aidodo.kr,https://bitcard1-art.github.io,https://pay.aidodo.kr
+```
+
+이 작업에서는 Render 대시보드 편집기가 스크립트 입력을 받지 않아 값을 바꾸지 못했고, Render API 키도 없었습니다(다른 값은 건드리지 않았습니다).
+
+## 스크린샷 (`screenshots/`)
+
+01 KO 히어로 · 02 KO 수수료(해외 바이어→국내) · 03 KO 수수료(HK 스테이블코인) · 04 KO 수수료(국내 수취 차단) · 05 KO 라우팅 표 · 06 KO 듀얼 엔티티 · 07 KO 컴플라이언스 · 08 KO 문의·판크 카드 · 09 KO 문의 CORS 대체 안내 · 10 EN 히어로 · 11 EN 수수료 · 12 모바일 390px

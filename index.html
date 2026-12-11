@@ -489,7 +489,7 @@ const { intent } = await pay.createPaymentIntent({
   tenantId: "krsys",
   amount: 25000, currency: "USD",
   payerRegion: "US",
-  payeeRegion: "KR",          // 국내 수취인
+  payeeRegion: "KR",          // Korean payee
   methodPreference: "stablecoin",
 });
 
@@ -744,7 +744,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261211b"></script>
+<script src="assets/pay-en.js?v=20261211d"></script>
 <script type="module" src="assets/pay.js?v=20261211b"></script>
 </body>
 </html>
