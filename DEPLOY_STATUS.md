@@ -89,3 +89,20 @@ ALLOWED_ORIGINS=https://b2b.aidodo.kr,https://aidodo.kr,https://cloud.aidodo.kr,
 ## 스크린샷 (`screenshots/`)
 
 01 KO 히어로 · 02 KO 수수료(해외 바이어→국내) · 03 KO 수수료(HK 스테이블코인) · 04 KO 수수료(국내 수취 차단) · 05 KO 라우팅 표 · 06 KO 듀얼 엔티티 · 07 KO 컴플라이언스 · 08 KO 문의·판크 카드 · 09 KO 문의 CORS 대체 안내 · 10 EN 히어로 · 11 EN 수수료 · 12 모바일 390px
+13~17 기존 4개 사이트의 생태계 밴드·정산 안내 역방향 연결(2026-12-11): 13 aidodo.kr KO · 14 b2b.aidodo.kr EN · 15 cloud.aidodo.kr EN · 16 bpo.aidodo.kr KO · 17 cloud 요금 안내의 결제·정산 줄
+
+## 역방향 연결 — 기존 4개 사이트 → pay.aidodo.kr (2026-12-11)
+
+pay.aidodo.kr 푸터가 4개 사이트를 잇고 있던 것과 반대로, 기존 4개 사이트(5개 배포 타겟)에 AIDODO Pay 카드를 추가하고 푸시·라이브 검증까지 마쳤습니다.
+
+| 저장소 | 반영 위치 | 커밋 |
+|---|---|---|
+| `bitcard1-art/aidodo-lino` (aidodo.kr) | `index.html`·`en/index.html`·`pro/index.html` 생태계 밴드, `/pro/` 거래 조건의 「금액과 세금계산서」에 결제·정산 연결 1줄, `b2b/` 미러 동기화, `llms.txt` | `9633b44` |
+| `bitcard1-art/b2b-aidodo` (b2b.aidodo.kr) | `build_pages.py`의 `ECO_SITES`(허브·7개 업종 전용관·가이드 공통 생성), `index.html` 허브, `assets/b2b.css` 5장 그리드, `llms.txt` | `cfcc144` |
+| `bitcard1-art/kr-ax-cloud` (cloud.aidodo.kr) | `index.html` 생태계 밴드 + 도입 패키지 안내 해외 인보이스 결제·정산 줄, `assets/ax-en.js`, `assets/ax.css`, `llms.txt` | `2f935da` |
+| `bitcard1-art/outsourcing-aidodo` (bpo.aidodo.kr) | `index.html` 생태계 밴드 + 위탁 정산 안내(`mkGlobal`) 줄, `assets/oss-en.js`, `assets/oss.css`, `llms.txt` | `a07a4b1` |
+
+- 카드 문구: KO 「AIDODO Pay · 비수탁 글로벌 결제·정산 / 비수탁 결제 오케스트레이션 — 한국·홍콩 두 정산 엔티티」, EN 「AIDODO Pay · Non-Custodial Global Settlement / Non-custodial payment orchestration — Korea and Hong Kong settlement entities」
+- 그리드: 4열 → **5열**(1100px 이하 3열, 720px 이하 2열, 560px 이하 1열) · 캐시 토큰 갱신(b2b.css `v=20261211o`, ax.css `v=20261211j`, oss.css `v=20261211e`, site.css `v=20261211a`)
+- 라이브 검증(2026-12-11 22:47 ICT): `https://aidodo.kr/` · `/en/` · `/pro/` · `/b2b/` · `https://b2b.aidodo.kr/` · `/cosmetics/` · `/guide/` · `https://cloud.aidodo.kr/` · `https://bpo.aidodo.kr/` 모두 **HTTP 200**이며 `pay.aidodo.kr` 링크 노출 확인
+
