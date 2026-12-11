@@ -3,6 +3,7 @@
    Loaded as an ES module; the simulator maths live in ./sim.js (shared with engine tests). */
 
 import { quote, ORCHESTRATION_PCT } from "./sim.js";
+import { microQuote, MICRO } from "./micro.js";
 
 const EN = window.PAY_EN || {};
 
@@ -75,6 +76,7 @@ function applyLang(lang) {
     localStorage.setItem("aidodo-pay-lang", current);
   } catch (e) {}
   renderSim();
+  renderMicro();
 }
 
 document.querySelectorAll(".lang-btn").forEach((b) => {
@@ -247,6 +249,209 @@ if (simAmount && simRange) {
       }
       renderSim();
     });
+  });
+}
+
+/* ---------- AI micropayment calculator (x402 · Circle Nanopayments) ---------- */
+const mx = {
+  unit: document.getElementById("mxUnit"),
+  unitRange: document.getElementById("mxUnitRange"),
+  calls: document.getElementById("mxCalls"),
+  callsRange: document.getElementById("mxCallsRange"),
+  rail: document.getElementById("mxRail"),
+  entity: document.getElementById("mxEntity"),
+  badge: document.getElementById("mxEntityBadge"),
+  railOut: document.getElementById("mxRailOut"),
+  meta: document.getElementById("mxMeta"),
+  block: document.getElementById("mxBlock"),
+  gross: document.getElementById("mxGross"),
+  grossSub: document.getElementById("mxGrossSub"),
+  railFee: document.getElementById("mxRailFee"),
+  railFeeS: document.getElementById("mxRailFeeS"),
+  orch: document.getElementById("mxOrchFee"),
+  card: document.getElementById("mxCard"),
+  cardS: document.getElementById("mxCardS"),
+  x402: document.getElementById("mxX402"),
+  x402S: document.getElementById("mxX402S"),
+  nano: document.getElementById("mxNano"),
+  nanoS: document.getElementById("mxNanoS"),
+  net: document.getElementById("mxNet"),
+  netMeta: document.getElementById("mxNetMeta"),
+  save: document.getElementById("mxSave"),
+  saveS: document.getElementById("mxSaveS"),
+  min: document.getElementById("mxMin"),
+};
+
+const MX_SIM = MICRO.simulator;
+
+/** 센트 미만은 소수 6자리까지, 큰 금액은 정수로 보여 준다. */
+function money(value) {
+  const n = Number(value) || 0;
+  const a = Math.abs(n);
+  let min = 0;
+  let max = 0;
+  if (a >= 100) {
+    min = 0;
+    max = 0;
+  } else if (a >= 1) {
+    min = Number.isInteger(n) ? 0 : 2;
+    max = 2;
+  } else if (a > 0) {
+    min = 2;
+    max = 6;
+  }
+  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: max });
+}
+
+function count(n) {
+  return (Math.round(Number(n) || 0)).toLocaleString("en-US");
+}
+
+function tpl(str, map) {
+  return Object.keys(map).reduce((s, k) => s.split("{" + k + "}").join(map[k]), str);
+}
+
+function clampMicroUnit(raw) {
+  const n = Math.round((Number(raw) || 0) * 1000) / 1000;
+  return Math.min(MX_SIM.unitMaxUsd, Math.max(MX_SIM.unitMinUsd, n));
+}
+
+function clampMicroCalls(raw) {
+  const n = Math.round((Number(raw) || 0) / MX_SIM.callsStep) * MX_SIM.callsStep;
+  return Math.min(MX_SIM.callsMax, Math.max(MX_SIM.callsMin, n));
+}
+
+function renderMicro() {
+  if (!mx.railOut) return;
+  const r = microQuote({
+    unitUsd: mx.unit ? mx.unit.value : 0.02,
+    callsPerMonth: mx.calls ? mx.calls.value : 200000,
+    rail: mx.rail ? mx.rail.value : "x402",
+    payeeEntity: mx.entity ? mx.entity.value : "HK",
+  });
+
+  mx.badge.textContent = r.entity === "HK" ? tr("mxEntityHkBadge", "AIDODO 홍콩 법인") : tr("mxEntityKrBadge", "AIDODO 한국 법인 · 선불 충전");
+  mx.railOut.textContent = current === "en" ? r.railLabelEn : r.railLabelKo;
+  mx.meta.textContent = current === "en" ? r.railMetaEn : r.railMetaKo;
+
+  if (r.blocked) {
+    mx.block.hidden = false;
+    mx.block.textContent = tr(
+      "mxBlockKr",
+      "국내 수취인은 초소액 USDC를 직접 받을 수 없습니다(KR_DIRECT_CRYPTO_BLOCKED). 선불 충전 크레딧에서 차감하고 월말 0.5%로 정산합니다."
+    );
+  } else {
+    mx.block.hidden = true;
+    mx.block.textContent = "";
+  }
+
+  mx.gross.textContent = money(r.grossUsd);
+  mx.grossSub.textContent = tpl(tr("mxGrossSubTpl", "{u} × {c}건 호출"), { u: money(r.unitUsd), c: count(r.calls) });
+  mx.railFee.textContent = money(r.railFeeUsd);
+
+  if (r.effectiveRail === "x402") {
+    mx.railFeeS.textContent = r.x402.billableCalls
+      ? tpl(tr("mxRailPaidTpl", "{b}건 과금 × ${p} · 가스비 facilitator 부담"), { b: count(r.x402.billableCalls), p: MICRO.x402.feePerTxUsd })
+      : tpl(tr("mxRailFreeTpl", "이번 달 {f}건 무료 · 이후 건당 ${p}"), { f: count(r.x402.freeCalls), p: MICRO.x402.feePerTxUsd });
+  } else if (r.effectiveRail === "gateway") {
+    mx.railFeeS.textContent = tr("mxRailZero", "건당 $0 · 가스비 $0 (배치 정산)");
+  } else if (r.effectiveRail === "card") {
+    mx.railFeeS.textContent = tpl(tr("mxCardPerTxTpl", "건당 ${p} — {v}"), {
+      p: r.card.perTxUsd.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""),
+      v: r.card.viable ? tr("mxCardViable", "성립") : tr("mxCardNotViable", "이 단가에서는 성립하지 않음"),
+    });
+  } else {
+    mx.railFeeS.textContent = tr("mxRailPrepaid", "건당 $0 · 선불 충전 잔액에서 차감");
+  }
+
+  mx.orch.textContent = money(r.orchFeeUsd);
+  mx.card.textContent = money(r.card.feeUsd);
+  mx.cardS.textContent = tpl(tr("mxCardPerTxTpl", "건당 ${p} — {v}"), {
+    p: r.card.perTxUsd.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""),
+    v: r.card.viable ? tr("mxCardViable", "성립") : tr("mxCardNotViable", "이 단가에서는 성립하지 않음"),
+  });
+  mx.x402.textContent = money(r.x402.feeUsd);
+  mx.x402S.textContent = tpl(tr("mxX402SubTpl", "{f}건 무료 + {b}건 × ${p}"), {
+    f: count(r.x402.freeCalls),
+    b: count(r.x402.billableCalls),
+    p: MICRO.x402.feePerTxUsd,
+  });
+  mx.nano.textContent = money(r.nano.feeUsd);
+  mx.nanoS.textContent = tr("mxNanoSub", "건당 $0 · 가스비 $0 · 배치 정산");
+
+  mx.net.textContent = money(r.netUsd);
+  const feeShare = r.grossUsd > 0 ? ((r.totalFeeUsd / r.grossUsd) * 100).toFixed(1) : "0.0";
+  mx.netMeta.textContent = tpl(tr("mxNetMetaTpl", "매출의 {p}%가 비용"), { p: feeShare });
+  mx.save.textContent = money(r.savingsUsd);
+  const saveShare = r.grossUsd > 0 ? ((r.savingsUsd / r.grossUsd) * 100).toFixed(1) : "0.0";
+  mx.saveS.textContent = tpl(tr("mxSaveSubTpl", "매출의 {p}% 절감 · 카드 수수료 대비 −{r}%"), { p: saveShare, r: r.savingsPct.toFixed(1) });
+  mx.min.textContent = money(r.cardMinUnitUsd);
+}
+
+function syncMicro(from) {
+  if (from === "unitRange" && mx.unitRange) mx.unit.value = String(clampMicroUnit(mx.unitRange.value));
+  else if (mx.unit) mx.unit.value = String(clampMicroUnit(mx.unit.value));
+  if (from === "callsRange" && mx.callsRange) mx.calls.value = String(clampMicroCalls(mx.callsRange.value));
+  else if (mx.calls) mx.calls.value = String(clampMicroCalls(mx.calls.value));
+  if (mx.unit && mx.unitRange) mx.unitRange.value = String(clampMicroUnit(mx.unit.value));
+  if (mx.calls && mx.callsRange) mx.callsRange.value = String(clampMicroCalls(mx.calls.value));
+  renderMicro();
+}
+
+if (mx.unit && mx.calls) {
+  ["input", "change"].forEach((ev) => {
+    mx.unit.addEventListener(ev, () => syncMicro("unit"));
+    mx.calls.addEventListener(ev, () => syncMicro("calls"));
+    if (mx.unitRange) mx.unitRange.addEventListener(ev, () => syncMicro("unitRange"));
+    if (mx.callsRange) mx.callsRange.addEventListener(ev, () => syncMicro("callsRange"));
+    if (mx.rail) mx.rail.addEventListener(ev, renderMicro);
+    if (mx.entity) mx.entity.addEventListener(ev, renderMicro);
+  });
+
+  document.querySelectorAll("[data-mxpreset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.getAttribute("data-mxpreset");
+      if (preset === "nano") {
+        mx.unit.value = "0.001";
+        mx.calls.value = "500000";
+        mx.rail.value = "gateway";
+        mx.entity.value = "HK";
+      } else {
+        mx.unit.value = "0.02";
+        mx.calls.value = "200000";
+        mx.rail.value = "x402";
+        mx.entity.value = "HK";
+      }
+      syncMicro("preset");
+    });
+  });
+}
+
+/* ---------- calculator mode tabs ---------- */
+const tabB2B = document.getElementById("tabB2B");
+const tabMicro = document.getElementById("tabMicro");
+const panelB2B = document.getElementById("panelB2B");
+const panelMicro = document.getElementById("panelMicro");
+
+function showMode(mode) {
+  const microOn = mode === "micro";
+  if (tabB2B) tabB2B.setAttribute("aria-selected", microOn ? "false" : "true");
+  if (tabMicro) tabMicro.setAttribute("aria-selected", microOn ? "true" : "false");
+  if (panelB2B) panelB2B.hidden = microOn;
+  if (panelMicro) panelMicro.hidden = !microOn;
+  if (microOn) renderMicro();
+  else renderSim();
+}
+
+if (tabB2B) tabB2B.addEventListener("click", () => showMode("b2b"));
+if (tabMicro) tabMicro.addEventListener("click", () => showMode("micro"));
+
+const openMicroBtn = document.getElementById("openMicro");
+if (openMicroBtn) {
+  openMicroBtn.addEventListener("click", () => {
+    showMode("micro");
+    const fee = document.getElementById("fee");
+    if (fee) fee.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
@@ -428,3 +633,4 @@ try {
 } catch (e) {}
 applyLang(saved);
 renderSim();
+renderMicro();

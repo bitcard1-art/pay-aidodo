@@ -284,5 +284,59 @@
     "simulatorMinUsd": 1000,
     "simulatorMaxUsd": 500000,
     "minChargeMinorUsd": 100
+  },
+  "micropayments": {
+    "entity": "HK",
+    "card": {
+      "ratePct": 2.9,
+      "fixedUsd": 0.3
+    },
+    "domesticCardRatePct": 2.2,
+    "x402": {
+      "id": "x402_cdp",
+      "labelKo": "x402 — HTTP 402 · USDC (Base · Solana)",
+      "labelEn": "x402 — HTTP 402 · USDC (Base · Solana)",
+      "freeTxPerMonth": 1000,
+      "feePerTxUsd": 0.001,
+      "batchFeePerVoucherUsd": 0.0001,
+      "minUnitUsd": 0.001,
+      "gasPaidBy": "facilitator",
+      "networks": [
+        "Base",
+        "Solana",
+        "Polygon",
+        "Arbitrum",
+        "World"
+      ]
+    },
+    "gateway": {
+      "id": "circle_gateway_nanopayments",
+      "labelKo": "Circle Nanopayments — 배치 정산 · 가스비 0",
+      "labelEn": "Circle Nanopayments — batched settlement · no gas",
+      "feePerTxUsd": 0,
+      "gasUsd": 0,
+      "minUnitUsd": 0.000001,
+      "settlement": "batched"
+    },
+    "orchestration": {
+      "ratePct": 0.5,
+      "minMonthlyUsd": 1,
+      "basis": "monthly_aggregate"
+    },
+    "simulator": {
+      "unitMinUsd": 0.001,
+      "unitMaxUsd": 1,
+      "unitStepUsd": 0.001,
+      "callsMin": 1000,
+      "callsMax": 1000000,
+      "callsStep": 1000
+    },
+    "entitySplit": {
+      "guard": "KR_DIRECT_CRYPTO_BLOCKED",
+      "overseasRail": "hk_x402",
+      "domesticRail": "kr_prepaid_credit"
+    },
+    "noteKo": "x402·Circle Nanopayments 요율은 사업자 공개 표시 가격(2026-12)이며 제안·추정치입니다. 국내 사업자는 초소액 USDC 직접 수취 대신 선불 충전 크레딧·월말 0.5% 정산으로 분기합니다.",
+    "noteEn": "x402 and Circle Nanopayments rates are the providers' published list prices (checked 2026-12) and are indicative. A Korean payee is routed to prepaid credits and the monthly 0.5% settlement instead of direct USDC receipt."
   }
 }

@@ -5,7 +5,7 @@
 
 - 라이브: **https://pay.aidodo.kr/** (GitHub Pages, 이 저장소 `main` 루트)
 - 저장소: `bitcard1-art/pay-aidodo` (Public)
-- 엔진: `engine/` — 독립 Node.js 패키지, `npm test` 94개
+- 엔진: `engine/` — 독립 Node.js 패키지, `npm test` 102개
 
 ## 구조
 

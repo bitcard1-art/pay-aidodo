@@ -647,3 +647,28 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
 /* ---------- PANC card inside a light panel (needs its own dark ground) ---------- */
 .panel .panc-card{background:linear-gradient(160deg,#182642,#0F172A);border-color:rgba(255,255,255,.14);padding:18px;grid-template-columns:118px 1fr;gap:16px;}
 .panel .panc-card:hover{background:linear-gradient(160deg,#1E2E4E,#121F35);border-color:var(--gold);}
+
+/* ============================================================
+   AI 에이전트 초소액 결제(x402) — 계산기 모드 탭 · 초소액 섹션
+   ============================================================ */
+.sim-mode-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;}
+.sim-mode-note b{color:var(--navy);font-weight:680;}
+.sim-tabs{display:inline-flex;gap:4px;padding:4px;margin:24px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);}
+.sim-tab{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:680;color:var(--slate);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;}
+.sim-tab:hover{color:var(--navy);background:var(--soft-2);}
+.sim-tab[aria-selected="true"]{background:var(--navy);color:#fff;}
+.sim-panel[hidden]{display:none !important;}
+.sim-grid.mx-grid-2{grid-template-columns:repeat(2,1fr);}
+table.tbl td small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.5;}
+table.tbl.tbl-wide{min-width:780px;}
+.note-dark{color:#8FA0BA !important;}
+.note-dark a{color:#C8B08A;text-underline-offset:2px;}
+.note-dark a:hover{color:#E3C89E;}
+.x4-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;}
+.x4-cta-note{font-size:12.5px;line-height:1.6;color:#93A1B5;}
+@media (max-width:640px){
+  .sim-tabs{display:flex;width:100%;}
+  .sim-tab{flex:1 1 0;padding:10px 8px;font-size:12px;text-align:center;}
+  .sim-grid.mx-grid-2{grid-template-columns:1fr;}
+  .x4-cta .btn{width:100%;}
+}

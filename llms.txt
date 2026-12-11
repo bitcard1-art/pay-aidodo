@@ -23,6 +23,30 @@
 - 엔진 응답 필드: `fee.orchestration_fee_bps: 50`, `fee.aidodo_saas_fee_rate: 0.005`, `fee.orchestrationFeeMinor`,
   `fee.allInMinor`, `fee.allInRatePct`, `netAfterAllFeesMinor`.
 
+## AI 에이전트 초소액 결제 (x402 · Circle Nanopayments) — 2026-12 추가
+
+- **두 번째 정산 레일**입니다. B2B 월말 인보이스(0.5%) 구조는 그대로 두고, 건당 `$0.001~$1` 규모의
+  에이전트 호출을 호출 시점에 결제합니다: 유료 엔드포인트 요청 → `402 Payment Required`(단가·수취 주소)
+  → 지갑이 USDC 지급 승인(EIP-3009)에 오프체인 서명 → 즉시 응답 → 온체인 정산은 배치로 확정.
+- **x402 (CDP Facilitator)**: HTTP 402 표준. Coinbase가 개발해 2026-04 Linux Foundation 산하 x402 Foundation으로
+  이관되었습니다. Base·Solana·Polygon·Arbitrum·World의 USDC를 쓰며, **월 1,000건 온체인 정산 무료, 이후 건당 $0.001**.
+  facilitator-managed batch-settlement는 바우처당 `$0.0001`. 가스비는 facilitator가 부담하고 구매자는 0원입니다.
+  실질 최소 결제 단위는 `$0.001`입니다.
+- **Circle Nanopayments (Gateway)**: 배치 정산으로 **가스비 0·건당 수수료 0**, 최소 결제 단위 **`$0.000001`**.
+  2026-04 메인넷 가동, 11개 체인 지원. 비수탁 구조이며 구매자가 Gateway 잔액에 USDC를 예치한 뒤 지급 승인에 서명합니다.
+- **카드 비교**: `2.9% + $0.30`. 건당 `$0.30` 고정수수료 때문에 단가 약 `$0.31` 미만은 정산액이 0 이하로 성립하지 않습니다.
+- **국내 분기 가드 (`KR_DIRECT_CRYPTO_BLOCKED`)**: 초소액 USDC 직접 수취는 **홍콩 법인의 해외 정산 레일에서만** 활성됩니다.
+  대한민국이 당사자인 거래·국내 사업자는 카드, 국내 정식 PG(2.2%), **선불 충전 크레딧**으로 분기하고
+  정산은 월말 0.5% 인보이스로 처리합니다. AIDODO는 자금을 보관·수취하지 않습니다.
+- **AIDODO 정산 이용료(초소액)**: 월 정산 합계의 0.5%, **최소 월 $1** — 월말 인보이스로 별도 청구합니다.
+- **적용 접점 6개**(단가는 설계 예시): `panc`(명함·AI 접수 $0.001~$0.01) · `kamf`(매장 검증·예약 $0.01~$0.07) ·
+  `aidodo`(진단 열람·재질의 $0.01) · `b2b`(API 호출당 $0.002~$0.01) · `cloud`(호출당 $0.001~$0.01) ·
+  `bpo`(마이크로 태스크 $0.005~$0.02).
+- **계산기**: 수수료 섹션의 탭 `AI 초소액 (x402)` — 단가 `$0.001~$1.00`, 월 `1,000~1,000,000`건, 레일(x402·Nanopayments·카드),
+  수취 주체(홍콩 법인/국내 사업자)를 고르면 월 매출·레일 비용·0.5% 이용료·정산 예상액·카드 대비 절감액을 계산합니다.
+- 엔진 요금표 `engine/src/fees.js`의 `MICROPAYMENT` → `assets/fees-data.js`의 `FEES.micropayments`,
+  계산 모듈 `assets/micro.js`, 테스트 `engine/test/micro.test.js`. 요율은 각 사업자의 공개 표시 가격(2026-12 확인)이며 추정치입니다.
+
 ## 라우팅 (엔진이 강제하는 규칙)
 
 | 상황 | 경로 | 엔티티 | 추정 요율 (파트너 + AIDODO 0.5%) |
@@ -32,6 +56,7 @@
 | 해외 기업 ↔ 해외 기업 | Stripe Hong Kong 카드, USDC/USDT → USD/HKD, Airwallex·Statrys USD | HK | 1.35 ~ 4.0% |
 | 국내 수취인 · 스테이블코인 직접 | **차단** (KR_DIRECT_CRYPTO_BLOCKED) | — | — |
 | 미확인 관할 · 해외 스테이블코인 | **보류** (STABLECOIN_JURISDICTION_REVIEW) | — | — |
+| AI 초소액(x402·Nanopayments) | 홍콩 법인 해외 레일에서만 — 국내 당사자는 카드·국내 PG·선불 충전 크레딧으로 분기 | HK | 레일별 (카드 2.9% + $0.30 / x402 건당 $0.001 / Nanopayments $0) |
 
 ## 법적 경계 (2026-12 기준)
 
@@ -45,9 +70,10 @@
 
 ## 사이트
 
-- https://pay.aidodo.kr/ — KO/EN, 수수료 시뮬레이터($1,000~$500,000), 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
+- https://pay.aidodo.kr/ — KO/EN, 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
+- 수수료 시뮬레이터 두 모드: B2B 정산($1,000~$500,000) · AI 초소액(x402)($0.001~$1.00 × 월 1,000~1,000,000건)
 - AIDODO 생태계(같은 팀·같은 엔진, 5개 사이트): https://aidodo.kr/ · https://b2b.aidodo.kr/ · https://cloud.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/
-- 엔진 API·테스트: 저장소 `engine/` (`npm test` 88개)
+- 엔진 API·테스트: 저장소 `engine/` (`npm test` 102개)
 
 ## 크롤러 안내
 

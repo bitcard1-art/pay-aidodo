@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDODO Pay — 비수탁 B2B 결제 오케스트레이션 · pay.aidodo.kr</title>
-<meta name="description" content="AIDODO Pay는 가상자산을 직접 수취·보관하지 않는 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG), 해외 바이어의 인허가 파트너 원화 정산, 홍콩 법인의 Stripe HK 카드·USDC→USD/HKD 정산을 라우팅합니다. AIDODO는 VASP·PG·외국환업자가 아니며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다.">
+<meta name="description" content="AIDODO Pay는 가상자산을 직접 수취·보관하지 않는 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG), 해외 바이어의 인허가 파트너 원화 정산, 홍콩 법인의 Stripe HK 카드·USDC→USD/HKD 정산을 라우팅합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 홍콩 법인의 해외 정산 레일에서만 열립니다. AIDODO는 VASP·PG·외국환업자가 아니며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다.">
 <meta name="author" content="Youngdo Lee · KRSYS Inc.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pay.aidodo.kr/">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="AIDODO Pay — 비수탁 B2B 결제 오케스트레이션">
-<meta property="og:description" content="인보이스 하나로 맞는 결제 경로로. 국내 원화·해외 바이어 원화 정산·홍콩 법인 USD/HKD 정산. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
+<meta property="og:description" content="인보이스 하나로 맞는 결제 경로로. 국내 원화·해외 바이어 원화 정산·홍콩 법인 USD/HKD 정산, 그리고 AI 에이전트 초소액 결제(x402)까지. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
 <meta property="og:url" content="https://pay.aidodo.kr/">
 <meta property="og:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AIDODO Pay — non-custodial B2B payment orchestration">
-<meta name="twitter:description" content="One invoice, routed to the right rail: KRW rails in Korea, licensed-partner KRW payout for overseas buyers, and Stripe Hong Kong USD/HKD settlement for overseas-to-overseas. AIDODO is not a VASP, PG or FX business.">
+<meta name="twitter:description" content="One invoice, routed to the right rail: KRW rails in Korea, licensed-partner KRW payout for overseas buyers, Stripe Hong Kong USD/HKD settlement, and AI-agent micropayments (x402) on the Hong Kong rail. AIDODO is not a VASP, PG or FX business.">
 <meta name="twitter:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -82,13 +82,18 @@
           "@type": "Question",
           "name": "AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구합니다. 계산기의 총 비용은 파트너 원가와 AIDODO 이용료 0.5%를 합한 금액입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지원합니다. x402(HTTP 402 표준)는 Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열리며, 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED)." }
         }
       ]
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261211e">
+<link rel="stylesheet" href="assets/pay.css?v=20261212a">
 </head>
 <body>
 
@@ -104,6 +109,7 @@
     <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="navAria">
       <a href="#how" data-i18n="navHow">구조</a>
       <a href="#fee" data-i18n="navFee">수수료 비교</a>
+      <a href="#x402" data-i18n="navX402">초소액</a>
       <a href="#routes" data-i18n="navRoutes">라우팅</a>
       <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
       <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
@@ -217,8 +223,14 @@
       <span class="kicker" data-i18n="feeKicker">수수료 비교</span>
       <h2 class="sec-h" data-i18n="feeH">같은 금액, 어느 경로로 보내느냐에 따라<br>남는 돈이 다릅니다</h2>
       <p class="sec-lead" data-i18n="feeLead">금액과 결제자·수취인 관할을 넣으면 엔진과 같은 규칙으로 경로와 비용을 계산합니다. 비용은 <b>인허가 파트너 원가</b>와 <b>AIDODO 오케스트레이션 이용료 0.5%</b>로 나누어 보여 주며, 스테이블코인·인허가 파트너 경유 시 총 <b>1.5~2.0%</b>(달러 수취계좌 경유 1.35%)로 기존 해외 카드·송금(3.5~4.5%, 중간값 4.0%)의 절반 이하입니다. 표시 금액은 <b>추정치</b>이며 실제 수수료는 인허가 파트너 계약 조건으로 확정됩니다.</p>
+      <p class="sim-mode-note" data-i18n="feeModeNote">탭으로 두 레일을 전환합니다 — <b>B2B 정산</b>(월말 0.5% 인보이스)과 <b>AI 초소액</b>(x402 · Circle Nanopayments).</p>
     </div>
-    <div class="sim reveal">
+    <div class="sim-tabs reveal" role="tablist" aria-label="계산기 모드" data-i18n-aria="simTabsAria">
+      <button class="sim-tab" id="tabB2B" type="button" role="tab" aria-selected="true" aria-controls="panelB2B" data-i18n="tabB2B">B2B 정산 (월말 0.5%)</button>
+      <button class="sim-tab" id="tabMicro" type="button" role="tab" aria-selected="false" aria-controls="panelMicro" data-i18n="tabMicro">AI 초소액 (x402)</button>
+    </div>
+    <div class="sim-panel" id="panelB2B" role="tabpanel" aria-labelledby="tabB2B">
+    <div class="sim">
       <div class="sim-controls">
         <div class="sim-head">
           <h3 data-i18n="simTitle">결제 조건</h3>
@@ -327,6 +339,224 @@
         </div>
         <p class="sim-note" data-i18n="simNote">추정치입니다. 실제 수수료·환율·정산 주기는 인허가 파트너와의 계약 조건으로 확정되며, 고정 수수료는 통화에 따라 달라집니다.</p>
       </div>
+    </div>
+    </div>
+
+    <div class="sim-panel" id="panelMicro" role="tabpanel" aria-labelledby="tabMicro" hidden>
+      <div class="sim">
+        <div class="sim-controls">
+          <div class="sim-head">
+            <h3 data-i18n="mxTitle">AI 초소액 결제 조건</h3>
+            <div class="sim-presets">
+              <button class="chip" type="button" data-mxpreset="agent" data-i18n="mxPresetAgent">에이전트 API 호출</button>
+              <button class="chip" type="button" data-mxpreset="nano" data-i18n="mxPresetNano">나노 결제</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mxUnit" data-i18n="mxUnitL">건당 단가 (USD)</label>
+            <div class="amount-row">
+              <span class="cur">$</span>
+              <input id="mxUnit" type="number" min="0.001" max="1" step="0.001" value="0.02" inputmode="decimal" aria-describedby="mxUnitHint">
+            </div>
+            <input id="mxUnitRange" class="sim-range" type="range" min="0.001" max="1" step="0.001" value="0.02" aria-label="건당 단가" data-i18n-aria="mxUnitRangeAria">
+            <div class="hint" id="mxUnitHint" data-i18n="mxUnitHint">$0.001 ~ $1.00 · 1,000분의 1달러 단위</div>
+          </div>
+          <div class="field">
+            <label for="mxCalls" data-i18n="mxCallsL">월 호출 건수</label>
+            <div class="amount-row">
+              <span class="cur">#</span>
+              <input id="mxCalls" type="number" min="1000" max="1000000" step="1000" value="200000" inputmode="numeric" aria-describedby="mxCallsHint">
+            </div>
+            <input id="mxCallsRange" class="sim-range" type="range" min="1000" max="1000000" step="1000" value="200000" aria-label="월 호출 건수" data-i18n-aria="mxCallsRangeAria">
+            <div class="hint" id="mxCallsHint" data-i18n="mxCallsHint">1,000 ~ 1,000,000건 · 1,000건 단위</div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="mxRail" data-i18n="mxRailL">결제 레일</label>
+              <select id="mxRail">
+                <option value="x402" data-i18n="mxRailX402">x402 (CDP Facilitator)</option>
+                <option value="gateway" data-i18n="mxRailGw">Circle Nanopayments</option>
+                <option value="card" data-i18n="mxRailCard">카드 (2.9% + $0.30)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mxEntity" data-i18n="mxEntityL">수취 주체</label>
+              <select id="mxEntity">
+                <option value="HK" data-i18n="mxEntHk">홍콩 법인 (해외 정산 레일)</option>
+                <option value="KR" data-i18n="mxEntKr">국내 사업자 (선불 충전·월말 정산)</option>
+              </select>
+            </div>
+          </div>
+          <div class="sim-entity">
+            <span class="k" data-i18n="simEntityK">정산 엔티티</span>
+            <span class="badge" id="mxEntityBadge">—</span>
+          </div>
+        </div>
+
+        <div class="sim-out" aria-live="polite">
+          <div class="sim-rail">
+            <span class="k" data-i18n="mxRailK">선택한 레일</span>
+            <strong id="mxRailOut">—</strong>
+            <span class="sim-meta" id="mxMeta"></span>
+          </div>
+          <p class="sim-block" id="mxBlock" hidden></p>
+          <div class="sim-bd">
+            <div class="sim-bd-row">
+              <span class="k" data-i18n="mxGrossK">월 매출 (단가 × 호출)</span>
+              <span class="s" id="mxGrossSub"></span>
+              <span class="v" id="mxGross">—</span>
+            </div>
+            <div class="sim-bd-row">
+              <span class="k" data-i18n="mxRailFeeK">레일 비용</span>
+              <span class="s" id="mxRailFeeS"></span>
+              <span class="v" id="mxRailFee">—</span>
+            </div>
+            <div class="sim-bd-row is-aidodo">
+              <span class="k" data-i18n="mxOrchK">AIDODO 정산 이용료 (0.5% · 최소 월 $1)</span>
+              <span class="s" data-i18n="mxOrchS">월 정산 합계 기준 · 월말 인보이스 별도 청구</span>
+              <span class="v" id="mxOrchFee">—</span>
+            </div>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-cell">
+              <span class="k" data-i18n="mxCardK">카드 (2.9% + $0.30)</span>
+              <span class="v muted" id="mxCard">—</span>
+              <span class="s" id="mxCardS"></span>
+            </div>
+            <div class="sim-cell">
+              <span class="k" data-i18n="mxX402K">x402 월 비용</span>
+              <span class="v" id="mxX402">—</span>
+              <span class="s" id="mxX402S"></span>
+            </div>
+            <div class="sim-cell">
+              <span class="k" data-i18n="mxNanoK">Nanopayments 월 비용</span>
+              <span class="v" id="mxNano">—</span>
+              <span class="s" id="mxNanoS"></span>
+            </div>
+          </div>
+          <div class="sim-payout">
+            <span class="k" data-i18n="mxNetK">월 정산 예상액 (레일 비용·이용료 차감 후)</span>
+            <span class="v" id="mxNet">—</span>
+            <span class="s" id="mxNetMeta"></span>
+          </div>
+          <div class="sim-grid mx-grid-2">
+            <div class="sim-cell is-saving">
+              <span class="k" data-i18n="mxSaveK">카드 대비 절감액</span>
+              <span class="v" id="mxSave">—</span>
+              <span class="s" id="mxSaveS"></span>
+            </div>
+            <div class="sim-cell">
+              <span class="k" data-i18n="mxMinK">카드로 성립하는 최소 단가</span>
+              <span class="v" id="mxMin">—</span>
+              <span class="s" data-i18n="mxMinS">건당 $0.30 고정수수료 · 이 아래는 정산액이 0 이하</span>
+            </div>
+          </div>
+          <p class="sim-note" data-i18n="mxNote">x402·Circle Nanopayments 요율은 각 사업자의 공개 표시 가격(2026-12 확인)이며 추정치입니다. 국내 사업자는 초소액 USDC 직접 수취 대신 선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ X402 MICROPAYMENTS ============ -->
+<section class="sec dark" id="x402">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="x4Kicker">두 번째 정산 레일</span>
+      <h2 class="sec-h" data-i18n="x4H">AI 에이전트가 1센트 미만을<br>스스로 결제합니다</h2>
+      <p class="sec-lead" data-i18n="x4Lead">월말 인보이스로 정산하는 B2B 0.5% 레일 옆에 <b>호출할 때마다 그 자리에서 끝나는 초소액 레일</b>을 놓았습니다. 에이전트가 유료 엔드포인트(조회·검증·예약)를 부르면 서버가 <code>402 Payment Required</code>로 단가를 알리고, 지갑이 USDC 지급 승인에 서명하면 응답은 바로 나갑니다. 온체인 정산은 x402 facilitator나 Circle Gateway가 배치로 묶어 처리하고, AIDODO는 단가·잔액·정산 기록만 남깁니다.</p>
+    </div>
+    <ul class="flow reveal">
+      <li><span class="st">01</span><span class="tt" data-i18n="x4f1t">요청</span><span class="dd" data-i18n="x4f1d">에이전트가 유료 API·검증·예약 엔드포인트를 호출합니다.</span></li>
+      <li><span class="st">02</span><span class="tt" data-i18n="x4f2t">402 Payment Required</span><span class="dd" data-i18n="x4f2d">서버가 단가·통화·수취 주소와 결제 조건을 응답합니다.</span></li>
+      <li><span class="st">03</span><span class="tt" data-i18n="x4f3t">서명하고 다시 요청</span><span class="dd" data-i18n="x4f3d">지갑이 USDC 지급 승인(EIP-3009)에 오프체인 서명 · 구매자 가스비 0원.</span></li>
+      <li><span class="st">04</span><span class="tt" data-i18n="x4f4t">즉시 응답 · 배치 정산</span><span class="dd" data-i18n="x4f4d">응답은 그 자리에서, 온체인 정산은 배치로 묶어 수분 내 확정합니다.</span></li>
+    </ul>
+    <div class="tbl-wrap reveal" style="margin-top:22px">
+      <table class="tbl tbl-wide">
+        <thead>
+          <tr>
+            <th data-i18n="x4Th1">레일</th>
+            <th data-i18n="x4Th2">최소 결제 단위</th>
+            <th data-i18n="x4Th3">건당 비용</th>
+            <th data-i18n="x4Th4">가스비 · 정산</th>
+            <th data-i18n="x4Th5">국내 수취</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="x4R1c1">카드 (Visa·Master · PG)</td>
+            <td data-i18n="x4R1c2">약 $0.31<small>건당 $0.30 고정수수료</small></td>
+            <td class="price" data-i18n="x4R1c3">2.9% + $0.30</td>
+            <td data-i18n="x4R1c4">가스비 없음 · D+2~D+7</td>
+            <td data-i18n="x4R1c5">가능 (국내 PG 2.2%)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="x4R2c1">x402 (CDP Facilitator · Base·Solana)</td>
+            <td data-i18n="x4R2c2">$0.001</td>
+            <td class="price" data-i18n="x4R2c3">월 1,000건 무료<small>이후 건당 $0.001 · 배치 바우처 $0.0001</small></td>
+            <td data-i18n="x4R2c4">구매자 0원 (facilitator 부담) · 건별 온체인, 수분 내</td>
+            <td data-i18n="x4R2c5">불가 — 홍콩 법인 해외 레일</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="x4R3c1">Circle Nanopayments (Gateway)</td>
+            <td data-i18n="x4R3c2">$0.000001</td>
+            <td class="price" data-i18n="x4R3c3">건당 $0<small>배치 정산 · 가스비 0</small></td>
+            <td data-i18n="x4R3c4">가스비 0원 · 배치(하루 여러 차례 확정)</td>
+            <td data-i18n="x4R3c5">불가 — 홍콩 법인 해외 레일</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sim-note note-dark" style="margin-top:12px" data-i18n="x4Note">출처: x402는 Coinbase가 개발해 2026-04 Linux Foundation 산하 x402 Foundation으로 넘긴 HTTP 402 표준이고, CDP Facilitator 가격은 2026-12 확인 기준입니다(<a href="https://docs.cdp.coinbase.com/x402/seller/facilitator" target="_blank" rel="noopener">문서</a>). Circle Nanopayments는 2026-04 메인넷 가동, Gateway 배치 정산으로 가스비 0·최소 $0.000001입니다(<a href="https://developers.circle.com/gateway-nanopayments" target="_blank" rel="noopener">문서</a>). 표시 값은 제안·추정치이며 실제 비용은 계약 조건으로 확정됩니다.</p>
+    <div class="callout callout-dark reveal" style="margin-top:22px" data-i18n="x4Guard"><b>초소액 USDC 직접 수취는 홍콩 법인의 해외 정산 레일에서만 열립니다.</b> 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧으로 분기하고, 국내 사업자의 정산은 월말 0.5% 인보이스로 처리합니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). AIDODO는 자금을 보관하지 않으며, 수취·정산은 x402 facilitator와 Circle Gateway가 자기 명의로 수행합니다.</div>
+
+    <div class="sec-head reveal" style="margin-top:48px">
+      <span class="kicker" data-i18n="x4PfKicker">적용 예시</span>
+      <h2 class="sec-h" data-i18n="x4PfH">여섯 개 접점이<br>같은 초소액 레일을 씁니다</h2>
+      <p class="sec-lead" data-i18n="x4PfLead">월말 인보이스로 정산하던 네 플랫폼(aidodo·b2b·cloud·bpo)에 판크·KAMF 두 접점을 더했습니다. 아래 단가는 설계 예시이며, 실제 과금은 각 서비스의 호출 단가표로 확정합니다.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <div class="card">
+        <span class="num">panc</span>
+        <h3 data-i18n="x4Pf1h">판크 명함 · AI 접수</h3>
+        <p data-i18n="x4Pf1d">명함 조회·요청 접수·회신 확인 같은 AI 호출에 건당 과금합니다.</p>
+        <div class="who"><span data-i18n="x4Price">건당</span><b>$0.001 ~ $0.01</b></div>
+      </div>
+      <div class="card">
+        <span class="num">kamf</span>
+        <h3 data-i18n="x4Pf2h">KAMF 공식 챗봇</h3>
+        <p data-i18n="x4Pf2d">매장 검증·방문 안내·예약 확정 호출에 건당 소액을 과금합니다.</p>
+        <div class="who"><span data-i18n="x4Price">건당</span><b>$0.01 ~ $0.07</b></div>
+      </div>
+      <div class="card">
+        <span class="num">aidodo</span>
+        <h3 data-i18n="x4Pf3h">AX 경영진단</h3>
+        <p data-i18n="x4Pf3d">진단 리포트 열람·에이전트 재질의 호출을 건당 과금합니다.</p>
+        <div class="who"><span data-i18n="x4Price">건당</span><b>$0.01</b></div>
+      </div>
+      <div class="card">
+        <span class="num">b2b</span>
+        <h3 data-i18n="x4Pf4h">글로벌 트레이드</h3>
+        <p data-i18n="x4Pf4d">바이어·공급사 조회와 견적 계산 API 호출당 과금합니다.</p>
+        <div class="who"><span data-i18n="x4PerCall">API 호출당</span><b>$0.002 ~ $0.01</b></div>
+      </div>
+      <div class="card">
+        <span class="num">cloud</span>
+        <h3 data-i18n="x4Pf5h">KR AX Cloud</h3>
+        <p data-i18n="x4Pf5d">고객사 에이전트가 우리 엔진을 호출할 때 호출당 과금합니다.</p>
+        <div class="who"><span data-i18n="x4PerCall">API 호출당</span><b>$0.001 ~ $0.01</b></div>
+      </div>
+      <div class="card">
+        <span class="num">bpo</span>
+        <h3 data-i18n="x4Pf6h">AI 아웃소싱</h3>
+        <p data-i18n="x4Pf6d">문서 분류·정산 대조 같은 마이크로 태스크를 완료 건당 정산합니다.</p>
+        <div class="who"><span data-i18n="x4PerTask">태스크당</span><b>$0.005 ~ $0.02</b></div>
+      </div>
+    </div>
+    <div class="x4-cta reveal">
+      <button class="btn btn-light" type="button" id="openMicro" data-i18n="x4Cta">초소액 계산기 열기</button>
+      <span class="x4-cta-note" data-i18n="x4CtaNote">단가 $0.001~$1.00 · 월 1,000~1,000,000건으로 바로 계산합니다.</span>
     </div>
   </div>
 </section>
@@ -497,7 +727,7 @@
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="engKicker">엔진</span>
       <h2 class="sec-h" data-i18n="engH">오케스트레이션 코어는<br>테스트로 증명합니다</h2>
-      <p class="sec-lead" data-i18n="engLead">사이트 뒤에는 독립 Node.js 패키지 <code>work/pay-aidodo/engine</code>이 있습니다. 결제 인텐트, 라우팅, 웹훅, TRACE, PPR을 외부 의존성 없이 구현했고 <code>npm test</code> 94개가 전부 통과합니다. 파트너 어댑터는 자격증명이 없으면 열리지 않습니다(fail closed).</p>
+      <p class="sec-lead" data-i18n="engLead">사이트 뒤에는 독립 Node.js 패키지 <code>work/pay-aidodo/engine</code>이 있습니다. 결제 인텐트, 라우팅, 웹훅, TRACE, PPR을 외부 의존성 없이 구현했고 <code>npm test</code> 102개가 전부 통과합니다. 파트너 어댑터는 자격증명이 없으면 열리지 않습니다(fail closed).</p>
     </div>
     <div class="grid g2 reveal">
       <pre class="code"><code>import { createOrchestrator } from "@aidodo/pay-orchestration-engine";
@@ -584,7 +814,7 @@ intent.entity;     // "KR"</code></pre>
   <div class="container">
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="faqKicker">자주 묻는 질문</span>
-      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 다섯 가지</h2>
+      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 여섯 가지</h2>
     </div>
     <div class="qa reveal">
       <details>
@@ -606,6 +836,10 @@ intent.entity;     // "KR"</code></pre>
       <details>
         <summary data-i18n="q5">AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?</summary>
         <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Stripe HK 카드 3.5%, USDC→USD 1.1%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">AI 에이전트가 1센트 미만을 결제하려면 어떻게 하나요?</summary>
+        <p data-i18n="a6">x402(HTTP 402 표준)와 Circle Nanopayments를 쓰면 됩니다. x402는 월 1,000건까지 무료, 이후 건당 $0.001에 USDC(Base·Solana)로 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 국내 수취인·국내 사업자 거래에는 이 레일을 열지 않고(KR_DIRECT_CRYPTO_BLOCKED), 선불 충전 크레딧과 월말 0.5% 정산 또는 국내 PG로 분기합니다.</p>
       </details>
     </div>
   </div>
@@ -653,6 +887,7 @@ intent.entity;     // "KR"</code></pre>
                 <option value="kr-inbound" data-i18n="optKrIn">해외 바이어 → 국내 원화 정산</option>
                 <option value="hk-global" data-i18n="optHk">홍콩 법인 USD/HKD 정산 (카드·스테이블코인)</option>
                 <option value="platform" data-i18n="optPlatform">플랫폼 연동 (aidodo · b2b · cloud · bpo)</option>
+                <option value="micro" data-i18n="optMicro">AI 초소액 결제 (x402 · 호출당 과금)</option>
                 <option value="other" data-i18n="optOther">기타</option>
               </select>
             </div>
@@ -754,6 +989,7 @@ intent.entity;     // "KR"</code></pre>
       <div class="foot-links">
         <a href="#how" data-i18n="navHow">구조</a>
         <a href="#fee" data-i18n="navFee">수수료 비교</a>
+        <a href="#x402" data-i18n="navX402">초소액</a>
         <a href="#routes" data-i18n="navRoutes">라우팅</a>
         <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
         <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
@@ -771,7 +1007,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261211g"></script>
-<script type="module" src="assets/pay.js?v=20261211c"></script>
+<script src="assets/pay-en.js?v=20261212a"></script>
+<script type="module" src="assets/pay.js?v=20261212a"></script>
 </body>
 </html>

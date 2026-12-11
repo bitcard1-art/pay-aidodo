@@ -32,6 +32,68 @@ export const LEGACY_BENCHMARK = {
 };
 
 /**
+ * AI 에이전트 초소액 결제 레일 (x402 · Circle Nanopayments).
+ *
+ * B2B 월말 인보이스 정산(ORCHESTRATION_FEE 0.5%)과 나란히 서는 두 번째 레일이다.
+ * 건당 $0.001~$1 규모의 API 호출·예약·검증을 결제 시점에 정산하므로, 건당
+ * 고정수수료가 붙는 카드(PG)로는 성립하지 않는 구간을 담당한다.
+ *
+ * 아래 값은 각 사업자가 공개한 표시 가격(2026-12 확인)이며, 이 저장소의 다른
+ * 요율과 마찬가지로 제안·추정치다. 실제 비용은 계약 조건으로 확정된다.
+ *  - x402 / CDP Facilitator: 월 1,000건 온체인 정산 무료, 이후 건당 $0.001.
+ *    facilitator-managed batch-settlement 는 바우처당 $0.0001. 가스비는 facilitator 부담.
+ *  - Circle Gateway Nanopayments: 배치 정산, 가스비 0, 건당 수수료 0, 최소 $0.000001.
+ *  - 카드: 2.9% + $0.30. 건당 $0.30 고정수수료 때문에 단가 $0.31 미만은 정산액이 0 이하다.
+ *
+ * 대한민국이 당사자인 거래에는 이 레일을 열지 않는다(KR_DIRECT_CRYPTO_BLOCKED).
+ * 국내 사업자는 선불 충전 크레딧에서 차감하고 월말 0.5% 인보이스로 정산한다.
+ * crypto 레일이므로 정산 엔티티는 홍콩 법인(HK)이다.
+ */
+export const MICROPAYMENT = {
+  entity: "HK",
+  card: { ratePct: 2.9, fixedUsd: 0.3 },
+  domesticCardRatePct: 2.2,
+  x402: {
+    id: "x402_cdp",
+    labelKo: "x402 — HTTP 402 · USDC (Base · Solana)",
+    labelEn: "x402 — HTTP 402 · USDC (Base · Solana)",
+    freeTxPerMonth: 1000,
+    feePerTxUsd: 0.001,
+    batchFeePerVoucherUsd: 0.0001,
+    minUnitUsd: 0.001,
+    gasPaidBy: "facilitator",
+    networks: ["Base", "Solana", "Polygon", "Arbitrum", "World"],
+  },
+  gateway: {
+    id: "circle_gateway_nanopayments",
+    labelKo: "Circle Nanopayments — 배치 정산 · 가스비 0",
+    labelEn: "Circle Nanopayments — batched settlement · no gas",
+    feePerTxUsd: 0,
+    gasUsd: 0,
+    minUnitUsd: 0.000001,
+    settlement: "batched",
+  },
+  orchestration: {
+    ratePct: ORCHESTRATION_FEE.ratePct,
+    minMonthlyUsd: 1,
+    basis: "monthly_aggregate",
+  },
+  simulator: {
+    unitMinUsd: 0.001,
+    unitMaxUsd: 1,
+    unitStepUsd: 0.001,
+    callsMin: 1000,
+    callsMax: 1000000,
+    callsStep: 1000,
+  },
+  entitySplit: {
+    guard: "KR_DIRECT_CRYPTO_BLOCKED",
+    overseasRail: "hk_x402",
+    domesticRail: "kr_prepaid_credit",
+  },
+};
+
+/**
  * kind:
  *   - "fiat"   : 법정화폐 정산 (은행·PG·인허가 파트너)
  *   - "crypto" : 스테이블코인 직접 수취(온체인 지갑)
@@ -311,6 +373,13 @@ export function exportFeeTable() {
       simulatorMinUsd: 1000,
       simulatorMaxUsd: 500000,
       minChargeMinorUsd: 100,
+    },
+    micropayments: {
+      ...MICROPAYMENT,
+      noteKo:
+        "x402·Circle Nanopayments 요율은 사업자 공개 표시 가격(2026-12)이며 제안·추정치입니다. 국내 사업자는 초소액 USDC 직접 수취 대신 선불 충전 크레딧·월말 0.5% 정산으로 분기합니다.",
+      noteEn:
+        "x402 and Circle Nanopayments rates are the providers' published list prices (checked 2026-12) and are indicative. A Korean payee is routed to prepaid credits and the monthly 0.5% settlement instead of direct USDC receipt.",
     },
   };
 }
