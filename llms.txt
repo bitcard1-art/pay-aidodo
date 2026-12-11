@@ -35,6 +35,7 @@
 ## 사이트
 
 - https://pay.aidodo.kr/ — KO/EN, 수수료 시뮬레이터($1,000~$500,000), 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
+- AIDODO 생태계(같은 팀·같은 엔진, 5개 사이트): https://aidodo.kr/ · https://b2b.aidodo.kr/ · https://cloud.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/
 - 엔진 API·테스트: 저장소 `engine/` (`npm test` 88개)
 
 ## 크롤러 안내
