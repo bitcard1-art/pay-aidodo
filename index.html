@@ -52,7 +52,7 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "description": "Indicative orchestration pricing: Korean KRW rails 0–2.2%, licensed-partner KRW payout 2.0%, Hong Kong USD rails 0.85–3.5%, stablecoin-to-USD settlement 1.1%. Final pricing depends on the licensed partner contract."
+        "description": "Indicative orchestration pricing: AIDODO orchestration SaaS fee 0.5% on settled transactions, billed monthly as a separate invoice and never deducted from funds. Partner cost: Korean KRW rails 0–2.2%, licensed-partner KRW payout 1.5%, Hong Kong USD rails 0.85–3.5%, stablecoin-to-USD settlement 1.1%. All-in for licensed-partner and stablecoin routes is 1.5–2.0%, less than half of the 3.5–4.5% legacy card/wire benchmark. Final pricing depends on the licensed partner contract."
       }
     },
     {
@@ -77,13 +77,18 @@
           "@type": "Question",
           "name": "표시된 수수료가 확정 금액인가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 사이트와 엔진의 요율은 제안·추정치이며, 실제 수수료는 인허가 파트너와의 계약 조건으로 확정됩니다. 견적 단계에서 파트너 조건과 통화·정산 주기를 함께 확인합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구합니다. 계산기의 총 비용은 파트너 원가와 AIDODO 이용료 0.5%를 합한 금액입니다." }
         }
       ]
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261211c">
+<link rel="stylesheet" href="assets/pay.css?v=20261211d">
 </head>
 <body>
 
@@ -207,7 +212,7 @@
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="feeKicker">수수료 비교</span>
       <h2 class="sec-h" data-i18n="feeH">같은 금액, 어느 경로로 보내느냐에 따라<br>남는 돈이 다릅니다</h2>
-      <p class="sec-lead" data-i18n="feeLead">금액과 결제자·수취인 관할을 넣으면 엔진과 같은 규칙으로 경로와 비용을 계산합니다. 기존 해외 카드·송금(3.5~4.5%)과 비교해 보세요. 표시 금액은 <b>추정치</b>이며 실제 수수료는 인허가 파트너 계약 조건으로 확정됩니다.</p>
+      <p class="sec-lead" data-i18n="feeLead">금액과 결제자·수취인 관할을 넣으면 엔진과 같은 규칙으로 경로와 비용을 계산합니다. 비용은 <b>인허가 파트너 원가</b>와 <b>AIDODO 오케스트레이션 이용료 0.5%</b>로 나누어 보여 주며, 스테이블코인·인허가 파트너 경유 시 총 <b>1.5~2.0%</b>(달러 수취계좌 경유 1.35%)로 기존 해외 카드·송금(3.5~4.5%, 중간값 4.0%)의 절반 이하입니다. 표시 금액은 <b>추정치</b>이며 실제 수수료는 인허가 파트너 계약 조건으로 확정됩니다.</p>
     </div>
     <div class="sim reveal">
       <div class="sim-controls">
@@ -276,9 +281,21 @@
           <strong id="simRail">—</strong>
           <span class="sim-meta" id="simMeta"></span>
         </div>
+        <div class="sim-bd">
+          <div class="sim-bd-row">
+            <span class="k" data-i18n="simBdPartnerK">파트너 원가 (인허가 파트너)</span>
+            <span class="s" data-i18n="simBdPartnerS">Triple-A · Stripe HK · 수취계좌 — 파트너가 정산 시 공제</span>
+            <span class="v" id="simPartnerFee">—</span>
+          </div>
+          <div class="sim-bd-row is-aidodo">
+            <span class="k" data-i18n="simBdOrchK">AIDODO 오케스트레이션 이용료 (0.5%)</span>
+            <span class="s" data-i18n="simBdOrchS">자금에서 차감하지 않고 월말 인보이스로 별도 청구</span>
+            <span class="v" id="simOrchFee">—</span>
+          </div>
+        </div>
         <div class="sim-grid">
           <div class="sim-cell">
-            <span class="k" data-i18n="simFeeK">이 경로 비용</span>
+            <span class="k" data-i18n="simFeeK">총 비용 (파트너 + AIDODO)</span>
             <span class="v" id="simFee">—</span>
             <span class="s" id="simFeeRate"></span>
           </div>
@@ -294,10 +311,11 @@
           </div>
         </div>
         <div class="sim-payout">
-          <span class="k" data-i18n="simPayoutK">파트너 정산 후 수령액</span>
+          <span class="k" data-i18n="simPayoutK">실제 수령액 (파트너 원가 + AIDODO 이용료 차감 후)</span>
           <span class="v" id="simPayout">—</span>
           <span class="s" id="simPayoutMeta"></span>
         </div>
+        <p class="sim-billing" data-i18n="simBillingNote">AIDODO Pay는 자금에서 직접 수수료를 공제(차감)하지 않으며, 정산 완료 건 기준으로 <b>월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 위 총 비용은 파트너 원가와 AIDODO 이용료를 합한 고객 부담액입니다.</p>
         <p class="sim-block" id="simBlock" hidden></p>
         <div class="sim-alt">
           <span class="k" data-i18n="simAltK">대체 경로</span>
@@ -334,21 +352,21 @@
             <td data-i18n="rt1c2">세금계산서 + 원화 계좌이체 · 국내 정식 PG 카드</td>
             <td>KR</td>
             <td data-i18n="rt1c4">원화 · D+0~D+3</td>
-            <td class="price" data-i18n="rt1c5">0 ~ 2.2%</td>
+            <td class="price" data-i18n="rt1c5">0.5 ~ 2.7%</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="rt2c1">해외 바이어 → 국내 기업</td>
             <td data-i18n="rt2c2">인허가 파트너(Triple-A) 법정화폐 정산 → 외국환은행 계좌 원화 입금, 또는 외국환은행 T/T</td>
             <td>KR</td>
             <td data-i18n="rt2c4">원화 · D+1 (T/T 1~3 영업일)</td>
-            <td class="price" data-i18n="rt2c5">2.0% / 0.9% + $30</td>
+            <td class="price" data-i18n="rt2c5">2.0% (파트너 1.5% + AIDODO 0.5%) / 1.4% + $30</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="rt3c1">해외 기업 ↔ 해외 기업</td>
             <td data-i18n="rt3c2">Stripe Hong Kong 카드 · USDC/USDT → USD/HKD, Airwallex·Statrys 달러 수취</td>
             <td>HK</td>
             <td data-i18n="rt3c4">USD · HKD · D+0~D+7</td>
-            <td class="price" data-i18n="rt3c5">0.85 ~ 3.5%</td>
+            <td class="price" data-i18n="rt3c5">1.35 ~ 4.0%</td>
           </tr>
           <tr class="is-blocked">
             <td class="rowh" data-i18n="rt4c1">국내 수취인 · 스테이블코인 직접 수취</td>
@@ -367,7 +385,7 @@
         </tbody>
       </table>
     </div>
-    <p class="sim-note" style="margin-top:14px" data-i18n="routesNote">요율은 제안·추정치입니다. 패널티·환율 스프레드·정산 주기는 파트너 계약에서 확정됩니다.</p>
+    <p class="sim-note" style="margin-top:14px" data-i18n="routesNote">표시 요율은 파트너 원가 + AIDODO 오케스트레이션 이용료(0.5%) 합계입니다. 요율은 제안·추정치이며 패널티·환율 스프레드·정산 주기는 파트너 계약에서 확정됩니다.</p>
   </div>
 </section>
 
@@ -385,7 +403,7 @@
         <p class="ent-role" data-i18n="ent1r">국내 거래와 해외 바이어의 원화 정산</p>
         <ul class="ent-list">
           <li data-i18n="ent1l1">국내 — 세금계산서 · 원화 계좌이체 · 국내 정식 PG</li>
-          <li data-i18n="ent1l2">해외 바이어 결제 — Triple-A 경유 법정화폐 정산 → 원화 D+1</li>
+          <li data-i18n="ent1l2">해외 바이어 결제 — Triple-A 경유 법정화폐 정산 → 원화 D+1 (파트너 1.5% + AIDODO 0.5%)</li>
           <li data-i18n="ent1l3">보조 — 외국환은행 T/T, USD 카드</li>
           <li class="is-no" data-i18n="ent1l4">스테이블코인 직접 수취 — 제공하지 않음 (KR_DIRECT_CRYPTO_BLOCKED)</li>
         </ul>
@@ -394,11 +412,12 @@
         <div class="ent-top"><span class="ent-flag">HK</span><span class="ent-name" data-i18n="ent2n">AIDODO 홍콩 법인 (글로벌 허브)</span></div>
         <p class="ent-role" data-i18n="ent2r">해외 기업·바이어 간 결제와 달러·홍콩달러 정산</p>
         <ul class="ent-list">
-          <li data-i18n="ent2l1">Stripe Hong Kong — 글로벌 카드(3.5%), USDC/USDT → USD/HKD(1.1%)</li>
-          <li data-i18n="ent2l2">Airwallex — 달러 수취 계좌 (1.0%)</li>
-          <li data-i18n="ent2l3">Statrys — 달러 수취 계좌 (0.85%, 자동 기본값)</li>
+          <li data-i18n="ent2l1">Stripe Hong Kong — 글로벌 카드(파트너 3.5%), USDC/USDT → USD/HKD(파트너 1.1%)</li>
+          <li data-i18n="ent2l2">Airwallex — 달러 수취 계좌 (파트너 1.0%)</li>
+          <li data-i18n="ent2l3">Statrys — 달러 수취 계좌 (파트너 0.85%, 자동 기본값)</li>
           <li class="is-no" data-i18n="ent2l4">대한민국이 당사자인 거래의 스테이블코인 — 홍콩 엔티티로도 열지 않음</li>
         </ul>
+        <p class="ent-fee" data-i18n="ent2fee">모든 해외 정산 건에 AIDODO 오케스트레이션 이용료 0.5%가 월말 인보이스로 별도 청구됩니다(자금에서 차감하지 않음).</p>
       </div>
     </div>
     <div class="callout callout-dark reveal" data-i18n="entCallout"><b>엔티티는 결제 인텐트에 기록됩니다.</b> 엔진은 <code>entity</code> 필드에 KR 또는 HK를 남기고, 국내 수취인이면 요청과 무관하게 KR로 고정합니다. 사후 감사에서 어느 법인이 어느 거래를 정산했는지 추적할 수 있습니다.</div>
@@ -561,7 +580,7 @@ intent.entity;     // "KR"</code></pre>
   <div class="container">
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="faqKicker">자주 묻는 질문</span>
-      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 네 가지</h2>
+      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 다섯 가지</h2>
     </div>
     <div class="qa reveal">
       <details>
@@ -579,6 +598,10 @@ intent.entity;     // "KR"</code></pre>
       <details>
         <summary data-i18n="q4">표시된 수수료가 확정 금액인가요?</summary>
         <p data-i18n="a4">아닙니다. 사이트와 엔진의 요율은 제안·추정치이며, 실제 수수료는 인허가 파트너와의 계약 조건으로 확정됩니다. 견적 단계에서 파트너 조건과 통화·정산 주기를 함께 확인합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?</summary>
+        <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Stripe HK 카드 3.5%, USDC→USD 1.1%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
       </details>
     </div>
   </div>
@@ -744,7 +767,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261211d"></script>
-<script type="module" src="assets/pay.js?v=20261211b"></script>
+<script src="assets/pay-en.js?v=20261211e"></script>
+<script type="module" src="assets/pay.js?v=20261211c"></script>
 </body>
 </html>

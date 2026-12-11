@@ -4,6 +4,15 @@ export const FEES = {
   "generatedFrom": "engine/src/fees.js",
   "note": "요율은 제안·추정치입니다. 실제 수수료는 인허가 파트너(Triple-A, Stripe, 국내 PG, 외국환은행) 계약 조건으로 확정됩니다.",
   "noteEn": "Rates are indicative. Final pricing is set by the licensed partner contract (Triple-A, Stripe, Korean PG, foreign-exchange bank).",
+  "orchestration": {
+    "bps": 50,
+    "ratePct": 0.5,
+    "billing": "monthly_invoice",
+    "labelKo": "AIDODO 오케스트레이션 SaaS 이용료",
+    "labelEn": "AIDODO orchestration SaaS fee",
+    "basisKo": "정산 완료 건 기준 · 월말 인보이스 별도 청구",
+    "basisEn": "Per settled transaction · invoiced monthly, separately from partner fees"
+  },
   "legacy": {
     "id": "legacy_card_wire",
     "labelKo": "기존 해외 카드·송금(VATM·스프레드 포함)",
@@ -22,6 +31,7 @@ export const FEES = {
       "settlementCurrency": "KRW",
       "settlementEta": "D+0 ~ D+3 (외상 조건)",
       "ratePct": 0,
+      "allInRatePct": 0.5,
       "fixed": {
         "KRW": 0
       },
@@ -42,6 +52,7 @@ export const FEES = {
       "settlementCurrency": "KRW",
       "settlementEta": "D+0",
       "ratePct": 0.3,
+      "allInRatePct": 0.8,
       "fixed": {
         "KRW": 0
       },
@@ -62,6 +73,7 @@ export const FEES = {
       "settlementCurrency": "KRW",
       "settlementEta": "D+2 ~ D+5",
       "ratePct": 2.2,
+      "allInRatePct": 2.7,
       "fixed": {
         "KRW": 0
       },
@@ -81,7 +93,8 @@ export const FEES = {
       "partner": "triplea",
       "settlementCurrency": "KRW",
       "settlementEta": "D+1",
-      "ratePct": 2,
+      "ratePct": 1.5,
+      "allInRatePct": 2,
       "fixed": {
         "KRW": 0,
         "USD": 0
@@ -103,6 +116,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "1 ~ 3 영업일",
       "ratePct": 0.9,
+      "allInRatePct": 1.4,
       "fixed": {
         "USD": 3000,
         "KRW": 0
@@ -124,6 +138,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "D+2 ~ D+7",
       "ratePct": 3.9,
+      "allInRatePct": 4.4,
       "fixed": {
         "USD": 0
       },
@@ -143,7 +158,8 @@ export const FEES = {
       "partner": "triplea",
       "settlementCurrency": "USD",
       "settlementEta": "D+0 ~ D+1",
-      "ratePct": 1.8,
+      "ratePct": 1.5,
+      "allInRatePct": 2,
       "fixed": {
         "USD": 0
       },
@@ -164,6 +180,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "수분 ~ D+1",
       "ratePct": 1.1,
+      "allInRatePct": 1.6,
       "fixed": {
         "USD": 0,
         "USDC": 0,
@@ -187,6 +204,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "D+2 ~ D+7",
       "ratePct": 3.5,
+      "allInRatePct": 4,
       "fixed": {
         "USD": 0,
         "HKD": 0
@@ -208,6 +226,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "D+1 ~ D+2",
       "ratePct": 1,
+      "allInRatePct": 1.5,
       "fixed": {
         "USD": 0
       },
@@ -228,6 +247,7 @@ export const FEES = {
       "settlementCurrency": "USD",
       "settlementEta": "D+1 ~ D+2",
       "ratePct": 0.85,
+      "allInRatePct": 1.35,
       "fixed": {
         "USD": 0
       },
@@ -248,6 +268,7 @@ export const FEES = {
       "settlementCurrency": "USDC",
       "settlementEta": "수분 내",
       "ratePct": 1.25,
+      "allInRatePct": 1.75,
       "fixed": {
         "USD": 0,
         "USDC": 0,

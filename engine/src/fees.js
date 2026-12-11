@@ -9,6 +9,20 @@
 
 import { bpsOf, isSupportedCurrency, currencyOf } from "./money.js";
 
+// AIDODO 오케스트레이션 SaaS 이용료 — 파트너 원가(RAILS[].rateBps)와 별도로 부과한다.
+//
+// AIDODO 는 비수탁(VASP·PG·외국환업자 아님)이므로 고객 자금에서 직접 차감하지 않는다.
+// 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO 는 정산 완료 건을 기준으로
+// 이용료를 월말 인보이스로 별도 발행·청구한다(orchestrationBilling = "monthly_invoice").
+// 사이트 계산기·요금표는 "파트너 원가 + AIDODO 0.5%" 두 줄로 나누어 보여 준다.
+export const ORCHESTRATION_FEE = {
+  bps: 50,
+  ratePct: 0.5,
+  billing: "monthly_invoice",
+  basisKo: "정산 완료 건 기준 · 월말 인보이스 별도 청구",
+  basisEn: "Per settled transaction · invoiced monthly, separately from partner fees",
+};
+
 export const LEGACY_BENCHMARK = {
   id: "legacy_card_wire",
   labelKo: "기존 해외 카드·송금(VATM·스프레드 포함)",
@@ -84,7 +98,8 @@ export const RAILS = {
     payerRegions: ["*"],
     payeeRegions: ["KR"],
     // 해외 바이어가 USD/현지통화로 결제 → 파트너가 오프램프·환전 → 외국환은행 계좌로 원화 입금.
-    rateBps: 200,
+    // rateBps 는 파트너 원가만. AIDODO 0.5%(ORCHESTRATION_FEE)를 더해 고객 총 2.0%.
+    rateBps: 150,
     fixed: { KRW: 0, USD: 0 },
   },
   usd_wire_tt: {
@@ -126,7 +141,8 @@ export const RAILS = {
     settlementEta: "D+0 ~ D+1",
     payerRegions: ["*"],
     payeeRegions: ["*"],
-    rateBps: 180,
+    // 파트너 원가 1.5% + AIDODO 0.5% = 고객 총 2.0%.
+    rateBps: 150,
     fixed: { USD: 0 },
   },
   stripe_hk_stablecoin: {
@@ -213,19 +229,38 @@ export function railOf(railId) {
   return rail;
 }
 
-/** 파트너 정산 한 건의 수수료(최소단위 정수). */
+/** AIDODO 오케스트레이션 이용료(최소단위 정수). */
+export function orchestrationFee(amountMinor) {
+  return bpsOf(amountMinor, ORCHESTRATION_FEE.bps);
+}
+
+/**
+ * 파트너 정산 한 건의 수수료(최소단위 정수).
+ *
+ * partnerFeeMinor 는 인허가 파트너가 떼는 원가이고, orchestrationFeeMinor 는
+ * AIDODO 가 월말 인보이스로 따로 청구하는 이용료다. totalFeeMinor 가 고객이
+ * 실제로 부담하는 합계다. `feeMinor` 는 파트너 원가의 옛 이름(하위 호환).
+ */
 export function quoteFee(railId, amountMinor, currency) {
   const rail = railOf(railId);
   if (!isSupportedCurrency(currency)) currencyOf(currency); // throws with code
   const c = currencyOf(currency);
   const fixed = rail.fixed[c.code] || 0;
+  const partnerFeeMinor = bpsOf(amountMinor, rail.rateBps) + fixed;
+  const orchestrationFeeMinor = orchestrationFee(amountMinor);
   return {
     railId: rail.id,
     rateBps: rail.rateBps,
     ratePct: rail.rateBps / 100,
     variableMinor: bpsOf(amountMinor, rail.rateBps),
     fixedMinor: fixed,
-    feeMinor: bpsOf(amountMinor, rail.rateBps) + fixed,
+    partnerFeeMinor,
+    feeMinor: partnerFeeMinor,
+    orchestration_fee_bps: ORCHESTRATION_FEE.bps,
+    aidodo_saas_fee_rate: ORCHESTRATION_FEE.bps / 10000,
+    orchestrationFeeMinor,
+    totalFeeMinor: partnerFeeMinor + orchestrationFeeMinor,
+    totalRatePct: rail.rateBps / 100 + ORCHESTRATION_FEE.ratePct,
     currency: c.code,
   };
 }
@@ -238,6 +273,15 @@ export function exportFeeTable() {
       "요율은 제안·추정치입니다. 실제 수수료는 인허가 파트너(Triple-A, Stripe, 국내 PG, 외국환은행) 계약 조건으로 확정됩니다.",
     noteEn:
       "Rates are indicative. Final pricing is set by the licensed partner contract (Triple-A, Stripe, Korean PG, foreign-exchange bank).",
+    orchestration: {
+      bps: ORCHESTRATION_FEE.bps,
+      ratePct: ORCHESTRATION_FEE.ratePct,
+      billing: ORCHESTRATION_FEE.billing,
+      labelKo: "AIDODO 오케스트레이션 SaaS 이용료",
+      labelEn: "AIDODO orchestration SaaS fee",
+      basisKo: ORCHESTRATION_FEE.basisKo,
+      basisEn: ORCHESTRATION_FEE.basisEn,
+    },
     legacy: {
       id: LEGACY_BENCHMARK.id,
       labelKo: LEGACY_BENCHMARK.labelKo,
@@ -257,6 +301,7 @@ export function exportFeeTable() {
         settlementCurrency: r.settlementCurrency,
         settlementEta: r.settlementEta,
         ratePct: r.rateBps / 100,
+        allInRatePct: r.rateBps / 100 + ORCHESTRATION_FEE.ratePct,
         fixed: r.fixed,
         payerRegions: r.payerRegions,
         payeeRegions: r.payeeRegions,

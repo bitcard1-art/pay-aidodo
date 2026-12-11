@@ -2,7 +2,7 @@
    Korean is the source text in the HTML; window.PAY_EN holds the English text.
    Loaded as an ES module; the simulator maths live in ./sim.js (shared with engine tests). */
 
-import { quote } from "./sim.js";
+import { quote, ORCHESTRATION_PCT } from "./sim.js";
 
 const EN = window.PAY_EN || {};
 
@@ -113,6 +113,8 @@ const out = {
   entity: document.getElementById("simEntity"),
   rail: document.getElementById("simRail"),
   meta: document.getElementById("simMeta"),
+  partnerFee: document.getElementById("simPartnerFee"),
+  orchFee: document.getElementById("simOrchFee"),
   fee: document.getElementById("simFee"),
   feeRate: document.getElementById("simFeeRate"),
   legacy: document.getElementById("simLegacy"),
@@ -171,8 +173,13 @@ function renderSim() {
   out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인") : tr("simEntityHk", "AIDODO 홍콩 법인");
   out.rail.textContent = current === "en" ? r.labelEn : r.labelKo;
   out.meta.textContent = `${tr("simPartner", "파트너")} ${r.partner} · ${r.settlementEta} · ${r.settlementCurrency}`;
-  out.fee.textContent = usd(r.feeUsd);
-  out.feeRate.textContent = `${tr("simRate", "요율")} ${r.ratePct}%`;
+  out.partnerFee.textContent = `${usd(r.partnerFeeUsd)} · ${r.ratePct}%`;
+  out.orchFee.textContent = `${usd(r.orchestrationFeeUsd)} · ${r.orchestrationPct}%`;
+  out.fee.textContent = usd(r.totalFeeUsd);
+  out.feeRate.textContent = tr("simRateTpl", "요율 {p}% (파트너 {a}% + AIDODO {b}%)")
+    .replace("{p}", r.allInRatePct)
+    .replace("{a}", r.ratePct)
+    .replace("{b}", ORCHESTRATION_PCT);
   out.legacy.textContent = r.legacyApplicable ? `${usd(r.legacy.lowUsd)} ~ ${usd(r.legacy.highUsd)}` : tr("simNa", "해당 없음");
   out.saving.textContent = r.legacyApplicable ? usd(r.savings.midUsd) : "—";
   out.savingPct.textContent = r.legacyApplicable
@@ -199,7 +206,8 @@ function renderSim() {
   } else {
     r.alternatives.forEach((a) => {
       const li = document.createElement("li");
-      li.textContent = `${current === "en" ? a.labelEn : a.labelKo} · ${a.ratePct}%`;
+      const allIn = Math.round((a.ratePct + ORCHESTRATION_PCT) * 100) / 100;
+      li.textContent = `${current === "en" ? a.labelEn : a.labelKo} · ${allIn}%`;
       out.alts.appendChild(li);
     });
   }

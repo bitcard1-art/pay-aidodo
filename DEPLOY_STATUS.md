@@ -5,7 +5,7 @@
 - **라이브**: https://pay.aidodo.kr/ — HTTP 200 (HTTPS), `http://` → 301 → `https://`
 - **저장소**: `bitcard1-art/pay-aidodo` (Public) · GitHub Pages `main` / 루트
 - **도메인**: `pay.aidodo.kr` CNAME → `bitcard1-art.github.io` (사용자 uhost 등록) · Pages Custom domain `pay.aidodo.kr` · Enforce HTTPS 켬
-- **엔진**: `work/pay-aidodo/engine` — `npm test` **88개 전부 통과** (Node 20, 외부 의존성 0)
+- **엔진**: `work/pay-aidodo/engine` — `npm test` **94개 전부 통과** (Node 20, 외부 의존성 0)
 
 ## 사이트 구성 (KO/EN 동시)
 
@@ -20,11 +20,11 @@
 | 컴플라이언스 | 하는 일 4 / 하지 않는 일 4, 법령별 처리 표(외환법 2026-12-03, 특금법·전자금융거래법, GENIUS Act 2026-01-18, 홍콩) |
 | 엔진 | 코드 예시 + 라우팅·웹훅·TRACE·PPR 4개 특징, "참조 구현·fail closed" 고지 |
 | 연동 | aidodo.kr /pro/(40만~150만 원) · b2b.aidodo.kr(FOB·에스크로) · cloud(월 SaaS) · bpo(월 위탁 정산) |
-| FAQ | 국내법인 스테이블코인 / 자금 보관 / USDC 결제 / 수수료 확정 여부 |
+| FAQ | 국내법인 스테이블코인 / 자금 보관 / USDC 결제 / 수수료 확정 여부 / AIDODO 이용료(0.5%) 청구 방식 |
 | 문의 | `POST b2b-aidodo-api.onrender.com/api/rfq` (`vertical: "AIDODO Pay Orchestration"`), 판크 명함 카드, CORS 실패 시 메일 대체 |
 | 푸터 | AIDODO 생태계 5개 사이트(aidodo·b2b·cloud·bpo·pay) |
 
-- KO/EN: `data-i18n` 키 **267개** 전부 영문 사전 존재(누락 0). 전환 시 `<title>`·meta description·aria-label도 교체.
+- KO/EN: `data-i18n` 키 **266개** 전부 영문 사전 존재(누락 0). 전환 시 `<title>`·meta description·aria-label도 교체.
 - 자산: `robots.txt`·`sitemap.xml`·`llms.txt`·JSON-LD(Organization + Service + FAQPage)·OG 이미지 모두 `https://pay.aidodo.kr/` 기준.
 
 ## 엔진 요약
@@ -43,7 +43,7 @@ engine/src/
   adapters/       domestic_bank · kr_pg · triplea · stripe · stripe_hk · airwallex · statrys · wire_bank
 ```
 
-### 테스트 (88)
+### 테스트 (94)
 
 | 파일 | 검증 |
 |---|---|
@@ -69,8 +69,8 @@ engine/src/
 | `http://pay.aidodo.kr/` | 301 → https |
 | `assets/*` (css·js·sim·fees·og·사진) | 전부 200 |
 | `robots.txt` / `sitemap.xml` / `llms.txt` | 200 |
-| KO/EN | 267키 전부 대응, 전환 동작 확인 |
-| 시뮬레이터 | US→KR $50,000 = 2.0% · $1,000 · 절감 $1,000(−50%) / DE→US $100,000 stablecoin = 1.1% · $1,100 · 절감 $2,900(−72.5%) / KR 수취+stablecoin = 차단 안내 |
+| KO/EN | 266키 전부 대응, 전환 동작 확인 |
+| 시뮬레이터 | US→KR $50,000 = 파트너 $750(1.5%) + AIDODO $250(0.5%) = 총 $1,000 · 절감 $1,000(−50%) / DE→US $100,000 stablecoin = 파트너 $1,100 + AIDODO $500 = 총 $1,600(1.6%) · 절감 $2,400(−60%) / KR 수취+stablecoin = 차단 안내 |
 | 모바일 390px | iframe 하네스로 히어로·수수료 섹션 확인(가로 넘침 없음) 후 하네스 제거 |
 | API POST | `201`, id `de444cdd-f470-4092-9720-34dba1e68add`, `stored:true`, `mail:{admin:true,confirmation:true}` → **테스트 행 삭제 완료**(조회 결과 `[]`) |
 

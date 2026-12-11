@@ -36,6 +36,28 @@ test("KRW 계좌이체 선호 — 0.30% 수수료", async () => {
   assert.equal(intent.payoutMinor, 1_196_400);
 });
 
+test("인텐트 응답에 AIDODO 오케스트레이션 이용료(0.5%) 필드가 실린다", async () => {
+  const { intent } = await first({
+    platform: "cloud-aidodo",
+    tenantId: "orch-fee",
+    amount: 10_000,
+    currency: "USD",
+    payerRegion: "US",
+    payeeRegion: "KR",
+  });
+  assert.equal(intent.railId, "partner_fiat_kr");
+  assert.equal(intent.fee.ratePct, 1.5); // 파트너 원가
+  assert.equal(intent.fee.totalMinor, 15_000); // $150
+  assert.equal(intent.fee.orchestration_fee_bps, 50);
+  assert.equal(intent.fee.aidodo_saas_fee_rate, 0.005);
+  assert.equal(intent.fee.orchestrationFeeMinor, 5_000); // $50
+  assert.equal(intent.fee.orchestrationBilling, "monthly_invoice");
+  assert.equal(intent.fee.allInMinor, 20_000); // $200 = 2.0%
+  assert.equal(intent.fee.allInRatePct, 2);
+  assert.equal(intent.payoutMinor, 985_000); // 파트너 정산 후
+  assert.equal(intent.netAfterAllFeesMinor, 980_000); // AIDODO 이용료 포함
+});
+
 test("USD 카드 — 홍콩 법인 Stripe HK 3.50%", async () => {
   const { intent } = await first({
     platform: "cloud-aidodo",

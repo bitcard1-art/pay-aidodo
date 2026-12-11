@@ -79,7 +79,7 @@ window.PAY_EN = {
   feeKicker: "Fee comparison",
   feeH: "Same amount, a different rail —<br>a different amount left over",
   feeLead:
-    "Enter an amount and both jurisdictions and the page calculates the route and cost with the same rules as the engine, then compares it with a legacy international card or wire (3.5–4.5%). Amounts are <b>indicative</b>; final pricing is set by the licensed partner contract.",
+    "Enter an amount and both jurisdictions and the page calculates the route and cost with the same rules as the engine. The cost is split into the <b>licensed partner cost</b> and the <b>AIDODO orchestration fee of 0.5%</b>; on stablecoin and licensed-partner routes the all-in cost is <b>1.5–2.0%</b> (1.35% via a USD receiving account), half or less of the 3.5–4.5% legacy international card or wire (4.0% midpoint). Amounts are <b>indicative</b>; final pricing is set by the licensed partner contract.",
   simTitle: "Payment terms",
   presetKr: "Overseas buyer → Korea",
   presetOv: "Overseas ↔ overseas",
@@ -103,11 +103,17 @@ window.PAY_EN = {
   mPartner: "Licensed-partner settlement",
   simEntityK: "Settlement entity",
   simRailK: "Recommended rail",
-  simFeeK: "Cost on this rail",
+  simFeeK: "Total cost (partner + AIDODO)",
   simLegacyK: "Legacy card / wire (3.5–4.5%)",
   simLegacyS: "Card fee plus FX spread",
   simSavingK: "Saved (midpoint basis)",
-  simPayoutK: "Net after partner settlement",
+  simPayoutK: "Net received (after partner cost and AIDODO fee)",
+  simBdPartnerK: "Partner cost (licensed partner)",
+  simBdPartnerS: "Triple-A · Stripe HK · receiving accounts — deducted by the partner at settlement",
+  simBdOrchK: "AIDODO orchestration fee (0.5%)",
+  simBdOrchS: "Never deducted from funds — invoiced monthly, separately",
+  simBillingNote:
+    "AIDODO Pay never deducts its fee from customer funds. Settlement is performed by the licensed partner in its own name, and AIDODO issues a separate <b>monthly SaaS orchestration fee invoice (0.5%) on settled transactions</b>. The total cost above is the partner cost plus the AIDODO fee.",
   simAltK: "Alternative rails",
   simNote:
     "Indicative only. Final fees, FX rate and settlement timing are fixed by the licensed partner contract; fixed fees vary by currency.",
@@ -125,15 +131,14 @@ window.PAY_EN = {
   rt1c1: "Korean company ↔ Korean company",
   rt1c2: "Tax invoice + KRW bank transfer · licensed Korean PG card",
   rt1c4: "KRW · D+0 to D+3",
-  rt1c5: "0 – 2.2%",
-  rt2c1: "Overseas buyer → Korean company",
+  rt1c5: "0.5 – 2.7%",  rt2c1: "Overseas buyer → Korean company",
   rt2c2: "Licensed partner (Triple-A) fiat settlement into a foreign-exchange bank account in KRW, or a bank T/T wire",
   rt2c4: "KRW · D+1 (T/T 1–3 business days)",
-  rt2c5: "2.0% / 0.9% + $30",
+  rt2c5: "2.0% (partner 1.5% + AIDODO 0.5%) / 1.4% + $30",
   rt3c1: "Overseas company ↔ overseas company",
   rt3c2: "Stripe Hong Kong card · USDC/USDT → USD/HKD, Airwallex and Statrys USD receipt",
   rt3c4: "USD · HKD · D+0 to D+7",
-  rt3c5: "0.85 – 3.5%",
+  rt3c5: "1.35 – 4.0%",
   rt4c1: "Korean payee · direct stablecoin receipt",
   rt4c2: "<b>Blocked</b> — replaced by KRW transfer, tax invoice, Korean PG or partner fiat settlement",
   rt4c4: "Fiat only",
@@ -142,7 +147,7 @@ window.PAY_EN = {
   rt5c2: "<b>On hold</b> — opened after the licensed partner's compliance review",
   rt5c4: "USD fiat",
   rt5c5: "STABLECOIN_JURISDICTION_REVIEW",
-  routesNote: "Rates are indicative proposals. Penalties, FX spread and settlement timing are fixed in the partner contract.",
+  routesNote: "Rates shown are the partner cost plus the AIDODO orchestration fee (0.5%). They are indicative proposals; penalties, FX spread and settlement timing are fixed in the partner contract.",
 
   /* entities */
   entKicker: "Dual settlement entity",
@@ -152,15 +157,17 @@ window.PAY_EN = {
   ent1n: "AIDODO Korea entity",
   ent1r: "Domestic payments and KRW settlement for overseas buyers",
   ent1l1: "Domestic — tax invoice · KRW bank transfer · licensed Korean PG",
-  ent1l2: "Overseas buyer — fiat settlement via Triple-A → KRW D+1",
+  ent1l2: "Overseas buyer — fiat settlement via Triple-A → KRW D+1 (partner 1.5% + AIDODO 0.5%)",
   ent1l3: "Secondary — foreign-exchange bank T/T, USD card",
   ent1l4: "Direct stablecoin receipt — not offered (KR_DIRECT_CRYPTO_BLOCKED)",
   ent2n: "AIDODO Hong Kong entity (global hub)",
   ent2r: "Overseas-to-overseas payments with USD and HKD settlement",
-  ent2l1: "Stripe Hong Kong — global card (3.5%), USDC/USDT → USD/HKD (1.1%)",
+  ent2l1: "Stripe Hong Kong — global card (partner 3.5%), USDC/USDT → USD/HKD (partner 1.1%)",
   ent2l2: "Airwallex — USD receiving account (1.0%)",
   ent2l3: "Statrys — USD receiving account (0.85%, automatic default)",
   ent2l4: "Stablecoin where Korea is a party — not opened through the Hong Kong entity either",
+  ent2fee:
+    "Every settled overseas transaction carries the AIDODO orchestration fee of 0.5%, invoiced monthly and never deducted from funds.",
   entCallout:
     "<b>The entity is recorded on the payment intent.</b> The engine writes KR or HK into the <code>entity</code> field and pins a Korean payee to KR regardless of the request, so an audit can tell which entity settled which payment.",
 
@@ -237,7 +244,7 @@ window.PAY_EN = {
 
   /* faq */
   faqKicker: "FAQ",
-  faqH: "Four things to check first",
+  faqH: "Five things to check first",
   q1: "Can a Korean company receive a trade payment in stablecoin?",
   a1: "No. Under the amended Foreign Exchange Transactions Act in force 3 December 2026, trade payments cannot be received or converted directly in stablecoin. For a Korean payee the engine routes only KRW bank transfer, tax invoice, a licensed Korean PG, or for overseas buyers licensed-partner KRW settlement (D+1) and a bank T/T.",
   q2: "Does AIDODO hold customer money?",
@@ -246,6 +253,8 @@ window.PAY_EN = {
   a3: "If the payee is a Korean company, the licensed partner converts to fiat locally and pays KRW into the foreign-exchange bank account (D+1). Only for overseas-to-overseas deals in an eligible payee jurisdiction does Stripe Hong Kong settle USDC/USDT to USD or HKD. Direct receipt by a Korean entity is never opened.",
   q4: "Are the displayed fees final?",
   a4: "No. Rates on the site and in the engine are proposals and estimates; the actual fee is fixed by the licensed partner contract. In a quote we confirm partner terms together with currency and settlement timing.",
+  q5: "How is the AIDODO Pay fee (0.5%) charged?",
+  a5: "AIDODO Pay never deducts its fee from customer funds. Settlement is performed by the licensed partner in its own name, and AIDODO issues a separate <b>monthly SaaS orchestration fee invoice (0.5%) on settled transactions</b>. The calculator's total is the partner cost (for example Triple-A 1.5%, Stripe HK card 3.5%, USDC→USD 1.1%) plus the AIDODO fee of 0.5%.",
 
   /* inquiry */
   iqKicker: "Inquiry",
@@ -329,6 +338,7 @@ window.PAY_EN = {
   mailFallbackBtn: "Send by email",
   simPartner: "partner",
   simRate: "Rate",
+  simRateTpl: "{p}% total (partner {a}% + AIDODO {b}%)",
   simNa: "n/a",
   simSavingPctTpl: "−{p}% vs legacy",
   simDomestic: "A domestic KRW payment is not compared with an international wire or card.",

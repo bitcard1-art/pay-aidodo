@@ -36,6 +36,10 @@ export const LEGACY = {
   midPct: (FEES.legacy.rateLowPct + FEES.legacy.rateHighPct) / 2,
 };
 
+/** AIDODO 오케스트레이션 SaaS 이용료(0.5%). 엔진 `ORCHESTRATION_FEE` 와 같은 값. */
+export const ORCHESTRATION_BPS = FEES.orchestration.bps;
+export const ORCHESTRATION_PCT = FEES.orchestration.ratePct;
+
 export function entityFor(payeeRegion) {
   return payeeRegion === "KR" ? "KR" : "HK";
 }
@@ -59,11 +63,19 @@ function feeUsd(railId, amount) {
   return Math.round((amount * (rail.ratePct / 100) + fixedUsd) * 100) / 100;
 }
 
+/** AIDODO 이용료(USD, 센트 단위 반올림). 엔진은 최소단위 올림이므로 1센트 안에서 같다. */
+function orchestrationUsd(amount) {
+  return Math.round(amount * (ORCHESTRATION_PCT / 100) * 100) / 100;
+}
+
 /**
  * @param {{amount:number, payerRegion:string, payeeRegion:string, methodPreference?:string}} input
  * @returns {{
  *   entity: "KR"|"HK", railId: string, labelKo: string, labelEn: string,
  *   ratePct: number, feeUsd: number, payoutUsd: number,
+ *   partnerFeeUsd: number, orchestrationFeeUsd: number,
+ *   orchestrationBps: number, orchestrationPct: number,
+ *   totalFeeUsd: number, allInRatePct: number, netAfterAllFeesUsd: number,
  *   legacyApplicable: boolean,
  *   legacy: {lowUsd:number, midUsd:number, highUsd:number},
  *   savings: {lowUsd:number, midUsd:number, highUsd:number},
@@ -101,14 +113,16 @@ export function quote({ amount, payerRegion, payeeRegion, methodPreference = "au
 
   const railId = ids[0];
   const rail = RAILS[railId];
-  const fee = feeUsd(railId, value);
+  const partnerFee = feeUsd(railId, value);
+  const orchestrationFee = orchestrationUsd(value);
+  const totalFee = Math.round((partnerFee + orchestrationFee) * 100) / 100;
   const legacyApplicable = !(payer === "KR" && payee === "KR");
   const legacyLow = Math.round(value * (LEGACY.lowPct / 100) * 100) / 100;
   const legacyHigh = Math.round(value * (LEGACY.highPct / 100) * 100) / 100;
   const legacyMid = Math.round(value * (LEGACY.midPct / 100) * 100) / 100;
-  const savingsLow = legacyHigh - fee;
-  const savingsMid = legacyMid - fee;
-  const savingsHigh = legacyLow - fee;
+  const savingsLow = legacyHigh - totalFee;
+  const savingsMid = legacyMid - totalFee;
+  const savingsHigh = legacyLow - totalFee;
 
   return {
     entity,
@@ -119,8 +133,15 @@ export function quote({ amount, payerRegion, payeeRegion, methodPreference = "au
     settlementCurrency: rail.settlementCurrency,
     settlementEta: rail.settlementEta,
     ratePct: rail.ratePct,
-    feeUsd: fee,
-    payoutUsd: value - fee,
+    feeUsd: partnerFee,
+    partnerFeeUsd: partnerFee,
+    orchestrationFeeUsd: orchestrationFee,
+    orchestrationBps: ORCHESTRATION_BPS,
+    orchestrationPct: ORCHESTRATION_PCT,
+    totalFeeUsd: totalFee,
+    allInRatePct: Math.round((rail.ratePct + ORCHESTRATION_PCT) * 100) / 100,
+    payoutUsd: value - totalFee,
+    netAfterAllFeesUsd: value - totalFee,
     legacyApplicable,
     legacy: { lowUsd: legacyLow, midUsd: legacyMid, highUsd: legacyHigh },
     savings: { lowUsd: savingsLow, midUsd: savingsMid, highUsd: savingsHigh },

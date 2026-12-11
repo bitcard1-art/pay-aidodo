@@ -518,6 +518,18 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 .sim-rail .k,.sim-cell .k,.sim-payout .k,.sim-alt .k{display:block;font-size:10.5px;font-weight:780;letter-spacing:.11em;text-transform:uppercase;color:var(--muted-2);}
 .sim-rail strong{display:block;margin-top:6px;font-size:19px;letter-spacing:-.025em;color:var(--navy);line-height:1.35;}
 .sim-meta{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);}
+.sim-bd{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.sim-bd-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k v" "s v";align-items:center;gap:2px 14px;padding:11px 14px;}
+.sim-bd-row + .sim-bd-row{border-top:1px solid var(--line-2);}
+.sim-bd-row .k{grid-area:k;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.sim-bd-row .s{grid-area:s;font-size:11.5px;color:var(--muted-2);line-height:1.5;}
+.sim-bd-row .v{grid-area:v;font-size:16px;font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;}
+.sim-bd-row.is-aidodo{background:linear-gradient(90deg,rgba(184,146,42,.10),rgba(184,146,42,.02));}
+.sim-bd-row.is-aidodo .k{color:#8A6A16;}
+.sim-bd-row.is-aidodo .v{color:#8A6A16;}
+.sim-billing{margin:0;font-size:12px;line-height:1.7;color:var(--slate);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;}
+.sim-billing b{color:var(--navy);}
+.ent-fee{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.65;color:rgba(255,255,255,.72);}
 .sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 .sim-cell{padding:16px 14px 16px 0;}
 .sim-cell + .sim-cell{border-left:1px solid var(--line-2);padding-left:16px;}
@@ -602,6 +614,8 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
 @media (max-width:820px){
   .grid.g4{grid-template-columns:repeat(2,1fr);}
   .sim-grid{grid-template-columns:1fr;}
+  .sim-bd-row{grid-template-columns:1fr;grid-template-areas:"k" "s" "v";gap:3px;}
+  .sim-bd-row .v{text-align:left;margin-top:2px;}
   .sim-cell{padding:14px 0;}
   .sim-cell + .sim-cell{border-left:0;border-top:1px solid var(--line-2);padding-left:0;}
   .legal-band .legal-h{font-size:14.5px;}

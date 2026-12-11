@@ -4,7 +4,7 @@
 //                       methodPreference, invoiceNumber, dueAt, description, ... })
 //   → 라우팅 결정 + 수수료 견적 + 법적 가드 + PPR 요건이 붙은 intent 객체
 
-import { RAILS, quoteFee, railOf } from "./fees.js";
+import { RAILS, quoteFee, railOf, ORCHESTRATION_FEE } from "./fees.js";
 import { isSupportedCurrency, currencyOf, assertPositiveMinor } from "./money.js";
 import { resolveRoutes } from "./routing.js";
 import { ENTITY_IDS } from "./entities.js";
@@ -168,9 +168,22 @@ export function buildIntentDraft(input, { id, now = new Date(), limits = DEFAULT
       ratePct: fee.ratePct,
       variableMinor: fee.variableMinor,
       fixedMinor: fee.fixedMinor,
+      // 인허가 파트너가 떼는 원가.
+      partnerTotalMinor: fee.partnerFeeMinor,
       totalMinor: fee.feeMinor,
+      // AIDODO 오케스트레이션 SaaS 이용료(0.5%) — 자금에서 차감하지 않고 월말 인보이스로 별도 청구.
+      orchestration_fee_bps: fee.orchestration_fee_bps,
+      aidodo_saas_fee_rate: fee.aidodo_saas_fee_rate,
+      orchestrationFeeMinor: fee.orchestrationFeeMinor,
+      orchestrationBilling: ORCHESTRATION_FEE.billing,
+      // 고객이 실제로 부담하는 합계(파트너 원가 + AIDODO 이용료).
+      allInMinor: fee.totalFeeMinor,
+      allInRatePct: fee.totalRatePct,
     },
+    // 파트너 정산 후 입금액(파트너 원가 차감). AIDODO 이용료는 월말 별도 청구라 여기서 빼지 않는다.
     payoutMinor: v.amountMinor - fee.feeMinor,
+    // AIDODO 이용료까지 반영한 순수령액.
+    netAfterAllFeesMinor: v.amountMinor - fee.totalFeeMinor,
     legalGuard: routes.blocked.length ? routes.blocked[0].guard : null,
     legalGuards: routes.guards,
     blockedRails: routes.blocked,

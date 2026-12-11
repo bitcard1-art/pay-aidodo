@@ -5,7 +5,7 @@
 
 - 라이브: **https://pay.aidodo.kr/** (GitHub Pages, 이 저장소 `main` 루트)
 - 저장소: `bitcard1-art/pay-aidodo` (Public)
-- 엔진: `engine/` — 독립 Node.js 패키지, `npm test` 88개
+- 엔진: `engine/` — 독립 Node.js 패키지, `npm test` 94개
 
 ## 구조
 
@@ -35,7 +35,7 @@ cd engine && npm test            # 표가 어긋나면 fees.test.js 가 실패
 
 ```
 cd engine
-npm test          # 88 tests
+npm test          # 94 tests
 npm run demo      # 선택: 샌드박스 시나리오 출력
 ```
 
