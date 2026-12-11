@@ -5,7 +5,7 @@
 - **라이브**: https://pay.aidodo.kr/ — HTTP 200 (HTTPS), `http://` → 301 → `https://`
 - **저장소**: `bitcard1-art/pay-aidodo` (Public) · GitHub Pages `main` / 루트
 - **도메인**: `pay.aidodo.kr` CNAME → `bitcard1-art.github.io` (사용자 uhost 등록) · Pages Custom domain `pay.aidodo.kr` · Enforce HTTPS 켬
-- **엔진**: `work/pay-aidodo/engine` — `npm test` **94개 전부 통과** (Node 20, 외부 의존성 0)
+- **엔진**: `work/pay-aidodo/engine` — `npm test` **102개 전부 통과** (Node 20, 외부 의존성 0)
 
 ## 사이트 구성 (KO/EN 동시)
 
@@ -59,7 +59,7 @@ engine/src/
 
 ## 배포 커밋
 
-`042b0ed` 사이트+엔진 최초 → `pay: email fallback…` → `pay: panc card contrast…` (main) → `5289177` 4개 사이트 역방향 연결 → `2ac2ffa` 0.5% 오케스트레이션 이용료 반영 → `70ab779` 테스트 수 94개 표기
+`042b0ed` 사이트+엔진 최초 → `pay: email fallback…` → `pay: panc card contrast…` (main) → `5289177` 4개 사이트 역방향 연결 → `2ac2ffa` 0.5% 오케스트레이션 이용료 반영 → `70ab779` 테스트 수 94개 표기 → `61c3b00` x402 초소액 레일·계산기 탭 → `4612c4b` 문구·390px QA 하네스 → `bb5c895` 390px 헤더 잘림 수정 → `1907ebc` 사람 결제/AI 결제 구분 → `7a1cc9d` 레일 라벨 축약
 
 ## 검증
 
@@ -85,6 +85,22 @@ ALLOWED_ORIGINS=https://b2b.aidodo.kr,https://aidodo.kr,https://cloud.aidodo.kr,
 ```
 
 이 작업에서는 Render 대시보드 편집기가 스크립트 입력을 받지 않아 값을 바꾸지 못했고, Render API 키도 없었습니다(다른 값은 건드리지 않았습니다).
+
+## AI 에이전트 초소액 결제(x402 · Circle Nanopayments) 반영 (2026-12-12)
+
+B2B 월말 인보이스(0.5%) 구조는 그대로 두고, **AI 에이전트 전용 초소액 레일**을 두 번째 정산 레일로 추가했습니다. 상세 기록은 `docs/x402-micropayments.md`.
+
+| 항목 | 반영 내용 |
+|---|---|
+| 용도 구분 | 사용자 지시(2026-12-12): x402는 매장에서 사람이 내는 결제가 아니라 **AI가 초 단위로 조회·API 호출할 때 건당 과금하는 AI 전용 결제**. `#x402` 리드·두 카드·비교표 「사용 주체」 열·KAMF 문구·FAQ·JSON-LD·llms.txt에 명시 |
+| `#x402` 섹션 | 4단계 흐름, 카드(2.9% + $0.30) vs x402(월 1,000건 무료 → $0.001, 최소 $0.001) vs Circle Nanopayments(가스비 0, 최소 $0.000001) 비교표, 출처 링크, 가드레일 콜아웃, 6개 접점 카드 |
+| 수수료 계산기 | 탭 `B2B 정산 (월말 0.5%)` / `AI 초소액 (x402)`. 초소액 탭: 단가 `$0.001~$1.00` × 월 `1,000~1,000,000`건, 레일(x402·Nanopayments·카드), 수취 주체(홍콩/국내) → 월 매출·레일 비용·0.5%(최소 $1)·정산액·카드 대비 절감·카드 최소 단가 |
+| 엔진 | `MICROPAYMENT` 표(단일 기준) + `exportFeeTable().micropayments`, `assets/micro.js` 계산 모듈, `engine/test/micro.test.js` 8개 → **총 102개 통과** |
+| 가드레일 | `KR_DIRECT_CRYPTO_BLOCKED` 유지 — 초소액 USDC 직접 수취는 홍콩 법인 해외 레일에서만. 국내 사업자는 카드·국내 PG·선불 충전 크레딧 + 월말 0.5% 정산 |
+| 문서 | `llms.txt`(스펙·최소 금액·분기), `docs/x402-micropayments.md` |
+| 390px 수정 | 기존 헤더 `도입 문의` 버튼이 13px 잘리던 문제 수정(`max-width:430px`), 하네스에서 `scrollWidth == clientWidth` 확인 |
+
+검증(2026-12-12 07:05 ICT): `https://pay.aidodo.kr/` 200, `assets/micro.js`·`pay.js`·`pay.css`·`pay-en.js` 모두 200, KO/EN 키 376개 대응(누락 0), 계산기 기본값($0.02×200,000 x402, 홍콩) = 매출 $4,000 · 레일 $199 · AIDODO $20 · 정산 $3,781 · 카드 $60,116(성립 불가) · 절감 $59,897(−99.6%), 모바일 390×844 가로 넘침 0.
 
 ## AIDODO 오케스트레이션 SaaS 이용료 0.5% 반영 (2026-12-11)
 
@@ -122,6 +138,7 @@ Triple-A 정산 두 레일을 "파트너 원가"로 다시 잡았습니다. 기�
 
 01 KO 히어로 · 02 KO 수수료(해외 바이어→국내) · 03 KO 수수료(HK 스테이블코인) · 04 KO 수수료(국내 수취 차단) · 05 KO 라우팅 표 · 06 KO 듀얼 엔티티 · 07 KO 컴플라이언스 · 08 KO 문의·판크 카드 · 09 KO 문의 CORS 대체 안내 · 10 EN 히어로 · 11 EN 수수료 · 12 모바일 390px
 13~17 기존 4개 사이트의 생태계 밴드·정산 안내 역방향 연결(2026-12-11): 13 aidodo.kr KO · 14 b2b.aidodo.kr EN · 15 cloud.aidodo.kr EN · 16 bpo.aidodo.kr KO · 17 cloud 요금 안내의 결제·정산 줄
+18~26 AI 초소액(x402) 반영(2026-12-12): 18 데스크톱 KO 계산기 x402 탭 · 19 데스크톱 KO x402 섹션(사람/AI 구분) · 20 데스크톱 KO 비교표(사용 주체) · 21 데스크톱 KO 6개 접점 · 22 데스크톱 EN x402 섹션 · 23~26 모바일 390×844(히어로·계산기 입력·계산 결과·사람/AI 구분 카드)
 
 ## 역방향 연결 — 기존 4개 사이트 → pay.aidodo.kr (2026-12-11)
 
