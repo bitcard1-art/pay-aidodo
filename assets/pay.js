@@ -25,6 +25,12 @@ altNodes.forEach((el) => {
   ALT_KO[el.getAttribute("data-i18n-alt")] = el.getAttribute("alt") || "";
 });
 
+const ariaNodes = Array.from(document.querySelectorAll("[data-i18n-aria]"));
+const ARIA_KO = {};
+ariaNodes.forEach((el) => {
+  ARIA_KO[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label") || "";
+});
+
 const koTitle = document.title;
 const descEl = document.querySelector('meta[name="description"]');
 const koDesc = descEl ? descEl.getAttribute("content") : "";
@@ -53,6 +59,11 @@ function applyLang(lang) {
     const k = el.getAttribute("data-i18n-alt");
     const v = current === "en" && typeof EN[k] === "string" ? EN[k] : ALT_KO[k];
     if (typeof v === "string") el.setAttribute("alt", v);
+  });
+  ariaNodes.forEach((el) => {
+    const k = el.getAttribute("data-i18n-aria");
+    const v = current === "en" && typeof EN[k] === "string" ? EN[k] : ARIA_KO[k];
+    if (typeof v === "string") el.setAttribute("aria-label", v);
   });
   document.documentElement.setAttribute("lang", current);
   document.title = current === "en" && EN.metaTitle ? EN.metaTitle : koTitle;
@@ -239,6 +250,8 @@ const resultEl = document.getElementById("result");
 const refEl = document.getElementById("refNo");
 const submitBtn = document.getElementById("submitBtn");
 const againBtn = document.getElementById("againBtn");
+const fallbackEl = document.getElementById("mailFallback");
+const fallbackLink = document.getElementById("mailFallbackLink");
 let lastId = null;
 
 function pad(n) {
@@ -271,6 +284,30 @@ function showResult(id) {
   }
 }
 
+function hideMailFallback() {
+  if (fallbackEl) fallbackEl.hidden = true;
+}
+
+/* 접수 API가 CORS·네트워크로 막힐 때 같은 내용을 메일로 보낼 수 있게 한다. */
+function showMailFallback(d) {
+  if (!fallbackEl || !fallbackLink) return;
+  const subject = `[AIDODO Pay] 도입 문의 — ${d.company || ""}`;
+  const body = [
+    `회사명: ${d.company}`,
+    `담당자: ${d.name}`,
+    `이메일: ${d.email}`,
+    `업종·거래 형태: ${d.market}`,
+    `관심 정산 경로: ${d.category}`,
+    `월 거래 건수·금액: ${d.quantity}`,
+    "",
+    d.message,
+    "",
+    `보낸 곳: ${location.href}`,
+  ].join("\n");
+  fallbackLink.href = `mailto:bitcard1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  fallbackEl.hidden = false;
+}
+
 function collect() {
   const cat = document.getElementById("f_category");
   return {
@@ -289,6 +326,7 @@ if (form) {
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     clearErr();
+    hideMailFallback();
     const d = collect();
     if (!d.company || !d.email) {
       showErr(tr("errRequired", "회사명과 이메일을 입력해 주세요."));
@@ -337,6 +375,7 @@ if (form) {
           showResult(r.body && r.body.id ? r.body.id : null);
         } else if (r.status === 429) {
           showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+          showMailFallback(d);
         } else if (r.status === 400) {
           const fields = (r.body && r.body.fields) || {};
           if (fields.email) showErr(tr("errEmail", "이메일 주소를 확인해 주세요."));
@@ -344,10 +383,12 @@ if (form) {
           else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
         } else {
           showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+          showMailFallback(d);
         }
       })
       .catch(() => {
         showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+        showMailFallback(d);
       })
       .then(() => {
         if (submitBtn) {
@@ -366,6 +407,7 @@ if (againBtn) {
       form.reset();
     }
     clearErr();
+    hideMailFallback();
     const c = document.getElementById("f_company");
     if (c) c.focus();
   });

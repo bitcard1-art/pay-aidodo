@@ -322,6 +322,11 @@ window.PAY_EN = {
   /* runtime strings (simulator + form) */
   simEntityKr: "AIDODO Korea entity",
   simEntityHk: "AIDODO Hong Kong entity",
+  navAria: "Main menu",
+  hcAria: "Settlement structure summary",
+  simRangeAria: "Transaction amount slider",
+  mailFallbackText: "The inquiry API could not be reached from the browser. You can send the same details by email.",
+  mailFallbackBtn: "Send by email",
   simPartner: "partner",
   simRate: "rate",
   simNa: "n/a",

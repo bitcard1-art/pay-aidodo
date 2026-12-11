@@ -83,7 +83,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261211a">
+<link rel="stylesheet" href="assets/pay.css?v=20261211b">
 </head>
 <body>
 
@@ -96,7 +96,7 @@
         <span class="brand-sub">Non-custodial orchestration</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="주요 메뉴">
+    <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="navAria">
       <a href="#how" data-i18n="navHow">구조</a>
       <a href="#fee" data-i18n="navFee">수수료 비교</a>
       <a href="#routes" data-i18n="navRoutes">라우팅</a>
@@ -130,7 +130,7 @@
         </div>
         <p class="hero-note" data-i18n="heroNote">판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:bitcard1@gmail.com">bitcard1@gmail.com</a></p>
       </div>
-      <aside class="hero-card" aria-label="정산 구조 요약">
+      <aside class="hero-card" aria-label="정산 구조 요약" data-i18n-aria="hcAria">
         <h2 data-i18n="hcKicker">한 장의 인보이스, 세 개의 정산선</h2>
         <p class="hc-title" data-i18n="hcTitle">한국 법인 · 홍콩 법인 · 인허가 파트너</p>
         <p class="hc-sub" data-i18n="hcSub">결제자의 관할, 수취인의 관할, 통화와 결제수단을 보고 엔진이 경로를 정합니다. 사람이 승인해야 할 일은 승인선으로 넘깁니다.</p>
@@ -224,7 +224,7 @@
             <span class="cur">$</span>
             <input id="simAmount" type="number" min="1000" max="500000" step="500" value="50000" inputmode="numeric" aria-describedby="simAmountHint">
           </div>
-          <input id="simRange" class="sim-range" type="range" min="1000" max="500000" step="500" value="50000" aria-label="거래 금액 슬라이더">
+          <input id="simRange" class="sim-range" type="range" min="1000" max="500000" step="500" value="50000" aria-label="거래 금액 슬라이더" data-i18n-aria="simRangeAria">
           <div class="hint" id="simAmountHint" data-i18n="simAmountHint">$1,000 ~ $500,000 · 500달러 단위</div>
         </div>
         <div class="frow">
@@ -649,6 +649,10 @@ intent.entity;     // "KR"</code></pre>
           </div>
           <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 도입 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
           <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요.</p>
+          <p class="mail-fallback" id="mailFallback" hidden>
+            <span data-i18n="mailFallbackText">브라우저에서 접수 API로 바로 보내지 못했습니다. 같은 내용을 이메일로 보낼 수 있습니다.</span>
+            <a class="btn btn-outline btn-sm" id="mailFallbackLink" href="mailto:bitcard1@gmail.com" data-i18n="mailFallbackBtn">이메일로 보내기</a>
+          </p>
         </form>
         <div class="result" id="result" role="status" aria-live="polite">
           <h4 data-i18n="resH">문의가 접수되었습니다</h4>
@@ -740,7 +744,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261211a"></script>
-<script type="module" src="assets/pay.js?v=20261211a"></script>
+<script src="assets/pay-en.js?v=20261211b"></script>
+<script type="module" src="assets/pay.js?v=20261211b"></script>
 </body>
 </html>
