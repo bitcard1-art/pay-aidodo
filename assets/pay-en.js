@@ -17,6 +17,7 @@ window.PAY_EN = {
   navEngine: "Engine",
   navPlatforms: "Integrations",
   navCta: "Talk to us",
+  navAccount: "Account",
 
   /* hero */
   heroEyebrow: "KRSYS Inc. · B2B payment orchestration SaaS",
