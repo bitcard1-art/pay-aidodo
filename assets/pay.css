@@ -672,3 +672,17 @@ table.tbl.tbl-wide{min-width:780px;}
   .sim-grid.mx-grid-2{grid-template-columns:1fr;}
   .x4-cta .btn{width:100%;}
 }
+
+/* 390px급 좁은 화면: 헤더 요소를 줄여 ‘도입 문의’ 버튼이 잘리지 않게 한다 */
+@media (max-width:430px){
+  .nav-inner{padding:0 12px;gap:6px;height:58px;}
+  .brand-mark{width:22px;height:22px;}
+  .brand{gap:7px;}
+  .brand-name{font-size:12px;letter-spacing:.06em;}
+  .lang-switch{padding:2px;}
+  .lang-btn{font-size:10px;padding:5px 6px;letter-spacing:.04em;}
+  .nav-account{padding:7px 8px;}
+  .nav-account .nav-acc-ico{width:13px;height:13px;}
+  .nav-cta{padding:8px 10px;font-size:12px;border-radius:8px;}
+  .container,.hero-in,.fact-strip .container{padding-left:16px;padding-right:16px;}
+}
