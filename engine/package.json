@@ -1,0 +1,21 @@
+{
+  "name": "@aidodo/pay-orchestration-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Non-custodial B2B payment orchestration core for pay.aidodo.kr — invoice/payment-intent creation, jurisdiction-aware smart routing, webhook verification with idempotency, TRACE audit chain and PPR approval guardrails.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sync-fees": "node scripts/export-fees.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "author": "KRSYS Inc. <bitcard1@gmail.com>",
+  "license": "UNLICENSED"
+}
