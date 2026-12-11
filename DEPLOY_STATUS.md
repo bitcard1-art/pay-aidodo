@@ -59,7 +59,7 @@ engine/src/
 
 ## 배포 커밋
 
-`042b0ed` 사이트+엔진 최초 → `pay: email fallback…` → `pay: panc card contrast…` (main)
+`042b0ed` 사이트+엔진 최초 → `pay: email fallback…` → `pay: panc card contrast…` (main) → `5289177` 4개 사이트 역방향 연결 → `2ac2ffa` 0.5% 오케스트레이션 이용료 반영 → `70ab779` 테스트 수 94개 표기
 
 ## 검증
 
@@ -85,6 +85,38 @@ ALLOWED_ORIGINS=https://b2b.aidodo.kr,https://aidodo.kr,https://cloud.aidodo.kr,
 ```
 
 이 작업에서는 Render 대시보드 편집기가 스크립트 입력을 받지 않아 값을 바꾸지 못했고, Render API 키도 없었습니다(다른 값은 건드리지 않았습니다).
+
+## AIDODO 오케스트레이션 SaaS 이용료 0.5% 반영 (2026-12-11)
+
+대표 선택: **0.5% 표준형 — 고객 총 1.5~2.0%(기존 절반 이하), 1억당 50만 원 수익**. 파트너 원가 위에 AIDODO 이용료를 **별도 줄**로 표시하고, 자금에서 차감하지 않고 월말 인보이스로 청구하는 비수탁 구조를 명시했습니다.
+
+| 항목 | 반영 내용 |
+|---|---|
+| 수수료 계산기 | `파트너 원가` / `AIDODO 오케스트레이션 이용료 (0.5%)` / `총 비용 (파트너 + AIDODO)` 3줄 분리. 실제 수령액은 **파트너 원가 + AIDODO 이용료 차감 후**로 변경. 요율 표기는 `2% (파트너 1.5% + AIDODO 0.5%)` |
+| 청구 문구(법적 안전) | "AIDODO Pay는 자금에서 직접 수수료를 공제(차감)하지 않으며, 정산 완료 건 기준으로 **월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구**합니다" — 계산기 하단 + FAQ |
+| 라우팅 표 | 국내 0.5~2.7% · 해외 바이어→국내 `2.0% (파트너 1.5% + AIDODO 0.5%) / 1.4% + $30` · 해외↔해외 1.35~4.0% |
+| FAQ | 5번째 항목 「AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?」 추가(KO/EN), 제목 「먼저 확인하는 다섯 가지」 |
+| 엔진 | `ORCHESTRATION_FEE`(50bp·monthly_invoice), `quoteFee`가 `partnerFeeMinor`·`orchestrationFeeMinor`·`totalFeeMinor`·`totalRatePct` 반환. 인텐트 응답 `fee.orchestration_fee_bps: 50`, `fee.aidodo_saas_fee_rate: 0.005`, `fee.allInMinor`, `netAfterAllFeesMinor` |
+| llms.txt | 요금 구조 절 신설(이용료 0.5%·청구 방식·파트너 원가·총비용 1.5~2.0%·엔진 필드) |
+
+### 파트너 원가 재기준화 (고객 총가격은 유지)
+
+Triple-A 정산 두 레일을 "파트너 원가"로 다시 잡았습니다. 기존 값은 AIDODO 마진이 섞인 고객가였습니다.
+
+| 레일 | 기존 | 변경(파트너 원가) | 고객 총비용 |
+|---|---|---|---|
+| `partner_fiat_kr` (해외 바이어 → 원화 D+1) | 2.0% | **1.5%** | 2.0% (변동 없음) |
+| `partner_fiat_global` (해외↔해외 Triple-A) | 1.8% | **1.5%** | 2.0% (+0.2%p) |
+
+나머지 레일(Stripe HK 카드 3.5%, USDC→USD 1.1%, Airwallex 1.0%, Statrys 0.85%, T/T 0.9% + $30, 국내 0~2.2%)은 **파트너 원가로 그대로** 두고 0.5%를 더했습니다.
+
+### 검증 (2026-12-11 23:03 ICT)
+
+- `https://pay.aidodo.kr/` **HTTP 200**, `0.5%` 문자열 12회 노출(curl, 캐시 갱신 후)
+- 브라우저: KO·EN 모두 계산기에서 US→KR $50,000 = 파트너 $750(1.5%) + AIDODO $250(0.5%) = **총 $1,000(2.0%)**, 절감 $1,000(−50.0%), 실제 수령 $49,000 표시 확인
+- FAQ 5번째 항목 열림·본문 확인(KO/EN)
+- `npm test` **94개 전부 통과** (Node 22, 신규 6개: 이용료 분리·청구 방식·총비용 밴드 1.5~2.0%·중간값 대비 절반 이하·요금표 내보내기·인텐트 응답 필드)
+- 스크린샷: `screenshots/04-fee-05pct.png`
 
 ## 스크린샷 (`screenshots/`)
 
