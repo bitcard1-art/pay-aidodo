@@ -472,7 +472,7 @@ if (openMicroBtn) {
 }
 
 /* ---------- inquiry form ---------- */
-const ENDPOINT = window.AIDODO_PAY_ENDPOINT || "https://b2b-aidodo-api.onrender.com/api/rfq";
+const ENDPOINT = window.AIDODO_PAY_ENDPOINT || "https://api.aidodo.kr/api/rfq";
 const form = document.getElementById("rfqForm");
 const errEl = document.getElementById("formErr");
 const resultEl = document.getElementById("result");
@@ -590,8 +590,9 @@ if (form) {
     fetch(ENDPOINT, {
       method: "POST",
       mode: "cors",
+      credentials: "include", /* .aidodo.kr SSO 쿠키 → 로그인 회원 member_id 귀속 */
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(Object.assign({ site: "pay" }, payload)),
     })
       .then((res) =>
         res

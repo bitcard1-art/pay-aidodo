@@ -121,10 +121,7 @@
       <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true">KO</button>
       <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="내 계정 · Account">
-      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
-      <span class="lbl" data-i18n="navAccount">내 계정</span>
-    </a>
+      <div id="aidodoAccount" data-aidodo-account data-site="pay" data-theme="light"></div>
     <a class="btn btn-primary btn-sm nav-cta" href="#inquiry" data-i18n="navCta">도입 문의</a>
   </div>
 </header>
@@ -1036,6 +1033,7 @@ intent.entity;     // "KR"</code></pre>
 </footer>
 
 <script src="assets/pay-en.js?v=20261212h"></script>
-<script type="module" src="assets/pay.js?v=20261212h"></script>
+<script type="module" src="assets/pay.js?v=20261212sso1"></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212" defer></script>
 </body>
 </html>
