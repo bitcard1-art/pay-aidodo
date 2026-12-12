@@ -493,4 +493,11 @@ window.PAY_EN = {
   errRate: "Too many inquiries right now. Please retry shortly, or email bitcard1@gmail.com.",
   errNetwork: "No network response. Please retry, or email bitcard1@gmail.com.",
   sending: "Sending…",
+  bizName: "KRSYS Inc. · CEO Youngdo Lee",
+  bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
+  bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
+  bizContact: "Tel +82-2-1544-7668 · ydlee@krsys.net",
+  bizTerms: "Terms of Service",
+  bizPrivacy: "Privacy Policy",
+  bizInfo: "Business information",
 };
