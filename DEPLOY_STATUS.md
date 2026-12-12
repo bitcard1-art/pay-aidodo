@@ -1,5 +1,14 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 로그인 회원 인보이스·정산 바로가기 (2026-12-12)
+
+- `pay.aidodo.kr` 로그인 상태에서만 상단에 **「내 인보이스 확인」·「정산 계좌 확인」** 카드(`data-aidodo-member-only`) → `cloud.aidodo.kr/account/?tab=invoices|settlement`.
+- 공통 위젯 "내 공간" = **내 인보이스**, 추가 바로가기 정산 계좌·포인트 지갑 / 폼(`f_name`·`f_email`·`f_company`) 자동 채움 / 위젯 `?v=20261212w2`.
+- 검증: 로그인 후 카드 노출·문의 폼 3칸 프리필(이름·이메일·회사), 1440·390 콘솔 에러 0·가로 넘침 0.
+
+---
+
+
 ## 결과
 
 - **라이브**: https://pay.aidodo.kr/ — HTTP 200 (HTTPS), `http://` → 301 → `https://`
