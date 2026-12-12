@@ -613,8 +613,7 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
 .qa details[open] summary::after{content:"–";}
 .qa details p{padding:0 0 16px;font-size:13.5px;line-height:1.75;color:var(--slate);}
 
-/* ---------- 5-card ecosystem ---------- */
-.eco-grid.eco-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+/* ---------- ecosystem ---------- */
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
@@ -622,7 +621,6 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
   .sim-controls{border-right:0;border-bottom:1px solid var(--line);}
   .legal-in{grid-template-columns:1fr;gap:12px;}
   .legal-cta{justify-self:start;}
-  .eco-grid.eco-5{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media (max-width:820px){
   .grid.g4{grid-template-columns:repeat(2,1fr);}
@@ -635,7 +633,7 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
 }
 @media (max-width:640px){
   .sim-controls,.sim-out{padding:20px;}
-  .grid.g4,.eco-grid.eco-5{grid-template-columns:1fr;}
+  .grid.g4{grid-template-columns:1fr;}
   .sim-presets{width:100%;}
   .nav-links{display:none;}
 }

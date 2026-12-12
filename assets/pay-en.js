@@ -439,7 +439,7 @@ window.PAY_EN = {
 
   /* ecosystem + footer */
   ecoHead: "Related sites · AIDODO ecosystem",
-  ecoLead: "Five sites run by the same people on the same engine.",
+  ecoLead: "Eight sites run by the same people on the same engine.",
   ecoLinoName: "AIDODO · author Lino",
   ecoLinoRole: "Unattended AX diagnostic — one task, a four-page report by email within 24 hours",
   ecoB2bName: "AIDODO B2B · global trade",
@@ -451,6 +451,12 @@ window.PAY_EN = {
   ecoPayName: "AIDODO Pay",
   ecoBadge: "This site",
   ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
+  ecoProName: "AIDODO PRO · expert twin market",
+  ecoProRole: "Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA",
+  ecoShowcaseName: "AIDODO Showcase · life and judgement record",
+  ecoShowcaseRole: "One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches",
+  ecoKamfName: "KAMF · store AI manager",
+  ecoKamfRole: "Guest ↔ store — bookings, guidance, proof of visit; the owner’s SNS and tax assistant",
   footNote:
     "AIDODO Pay is the B2B payment orchestration SaaS of KRSYS Inc. It is not a VASP, payment gateway or foreign-exchange business and never takes, holds, converts or transmits customer funds or virtual assets; licensed partners perform payment and settlement. Rates are proposals and estimates until the scope is fixed.",
   footLegal: "No use of your information beyond answering this inquiry",
