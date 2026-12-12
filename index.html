@@ -128,6 +128,19 @@
 
 <main id="top">
 
+<!-- 로그인한 회원에게만 보이는 바로가기 (통합 회원 내 공간) -->
+<section class="sec" id="paySpace" hidden data-aidodo-member-only style="padding-top:18px;padding-bottom:0">
+  <div class="container">
+    <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px">
+      <b style="font-size:13.5px">AIDODO 통합 회원으로 로그인되어 있습니다</b>
+      <span style="font-size:12px;color:#5b6b86">내 인보이스와 정산 계좌를 계정 화면에서 바로 확인하세요.</span>
+      <span style="flex:1"></span>
+      <a class="btn btn-outline btn-sm" href="https://cloud.aidodo.kr/account/?tab=invoices">내 인보이스 확인</a>
+      <a class="btn btn-outline btn-sm" href="https://cloud.aidodo.kr/account/?tab=settlement">정산 계좌 확인</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-in container">
@@ -875,17 +888,17 @@ intent.entity;     // "KR"</code></pre>
           <div class="frow">
             <div class="field">
               <label for="f_company" data-i18n="lCompany">회사명 <span class="req">*</span></label>
-              <input id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
+              <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
             </div>
             <div class="field">
               <label for="f_name" data-i18n="lName">담당자명</label>
-              <input id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
+              <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
             </div>
           </div>
           <div class="frow">
             <div class="field">
               <label for="f_email" data-i18n="lEmail">이메일 <span class="req">*</span></label>
-              <input id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
+              <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
             </div>
             <div class="field">
               <label for="f_market" data-i18n="lMarket">업종·거래 형태</label>
@@ -1034,6 +1047,6 @@ intent.entity;     // "KR"</code></pre>
 
 <script src="assets/pay-en.js?v=20261212h"></script>
 <script type="module" src="assets/pay.js?v=20261212sso1"></script>
-<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 </body>
 </html>
