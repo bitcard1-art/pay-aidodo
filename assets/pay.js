@@ -130,10 +130,11 @@ const out = {
 
 function usd(value) {
   const n = Number(value) || 0;
+  const a = Math.abs(n);
   return (
-    "$" +
-    n.toLocaleString("en-US", {
-      minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    (n < 0 ? "-$" : "$") +
+    a.toLocaleString("en-US", {
+      minimumFractionDigits: Number.isInteger(a) ? 0 : 2,
       maximumFractionDigits: 2,
     })
   );
@@ -185,7 +186,9 @@ function renderSim() {
   out.legacy.textContent = r.legacyApplicable ? `${usd(r.legacy.lowUsd)} ~ ${usd(r.legacy.highUsd)}` : tr("simNa", "해당 없음");
   out.saving.textContent = r.legacyApplicable ? usd(r.savings.midUsd) : "—";
   out.savingPct.textContent = r.legacyApplicable
-    ? tr("simSavingPctTpl", "기존 대비 −{p}%").replace("{p}", r.savingsPct.toFixed(1))
+    ? (r.savingsPct >= 0
+      ? tr("simSavingPctTpl", "기존 대비 −{p}%").replace("{p}", r.savingsPct.toFixed(1))
+      : tr("simSavingPctCostTpl", "기존 대비 +{p}% (추가 비용)").replace("{p}", Math.abs(r.savingsPct).toFixed(1)))
     : tr("simDomestic", "국내 거래는 해외 송금·카드와 비교하지 않습니다.");
   out.payout.textContent = usd(r.payoutUsd);
   out.payoutMeta.textContent = r.legacyApplicable
@@ -278,6 +281,7 @@ const mx = {
   net: document.getElementById("mxNet"),
   netMeta: document.getElementById("mxNetMeta"),
   save: document.getElementById("mxSave"),
+  saveK: document.getElementById("mxSaveK"),
   saveS: document.getElementById("mxSaveS"),
   min: document.getElementById("mxMin"),
 };
@@ -294,13 +298,14 @@ function money(value) {
     min = 0;
     max = 0;
   } else if (a >= 1) {
-    min = Number.isInteger(n) ? 0 : 2;
+    min = Number.isInteger(a) ? 0 : 2;
     max = 2;
   } else if (a > 0) {
     min = 2;
     max = 6;
   }
-  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: max });
+  /* 부호는 '$' 앞에 한 번만 — 음수는 -$0.98 (예전에는 $-0.98) */
+  return (n < 0 ? "-$" : "$") + a.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: max });
 }
 
 function count(n) {
@@ -389,8 +394,13 @@ function renderMicro() {
   mx.net.textContent = money(r.netUsd);
   const feeShare = r.grossUsd > 0 ? ((r.totalFeeUsd / r.grossUsd) * 100).toFixed(1) : "0.0";
   mx.netMeta.textContent = tpl(tr("mxNetMetaTpl", "매출의 {p}%가 비용"), { p: feeShare });
+  /* 절감액이 음수면 '추가 비용'으로 표기하고 퍼센트 부호를 한 번만 쓴다 */
+  const overCard = r.savingsUsd < 0;
+  if (mx.saveK) mx.saveK.textContent = overCard ? tr("mxSaveKCost", "카드 대비 추가 비용") : tr("mxSaveK", "카드 대비 절감액");
   mx.save.textContent = money(r.savingsUsd);
-  mx.saveS.textContent = tpl(tr("mxSaveSubTpl", "카드 수수료 대비 −{r}%"), { r: r.savingsPct.toFixed(1) });
+  mx.saveS.textContent = overCard
+    ? tpl(tr("mxSaveSubCostTpl", "카드 수수료 대비 +{r}% (추가 비용)"), { r: Math.abs(r.savingsPct).toFixed(1) })
+    : tpl(tr("mxSaveSubTpl", "카드 수수료 대비 −{r}%"), { r: Math.abs(r.savingsPct).toFixed(1) });
   mx.min.textContent = money(r.cardMinUnitUsd);
 }
 

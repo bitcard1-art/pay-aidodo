@@ -150,6 +150,7 @@ window.PAY_EN = {
   mxNanoK: "Nanopayments monthly cost",
   mxNetK: "Net settled per month (after rail cost and fee)",
   mxSaveK: "Saved vs card",
+  mxSaveKCost: "Extra cost vs card",
   mxMinK: "Lowest price a card can carry",
   mxMinS: "$0.30 fixed fee per charge · below it the payout is zero or less",
   mxNote:
@@ -170,6 +171,7 @@ window.PAY_EN = {
   mxNanoSub: "$0 per payment · $0 gas · batched settlement",
   mxNetMetaTpl: "{p}% of revenue consumed by fees",
   mxSaveSubTpl: "−{r}% vs card fees",
+  mxSaveSubCostTpl: "+{r}% vs card fees (extra cost)",
 
   /* x402 micropayments */
   x4Kicker: "Second settlement rail",
@@ -476,6 +478,7 @@ window.PAY_EN = {
   simRateTpl: "{p}% total (partner {a}% + AIDODO {b}%)",
   simNa: "n/a",
   simSavingPctTpl: "−{p}% vs legacy",
+  simSavingPctCostTpl: "+{p}% vs legacy (extra cost)",
   simDomestic: "A domestic KRW payment is not compared with an international wire or card.",
   simPayoutMetaTpl: "{c} settlement · {e}",
   simPayoutMetaDom: "KRW settlement · partner account credit",
