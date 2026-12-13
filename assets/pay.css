@@ -75,17 +75,34 @@ section[id]{scroll-margin-top:80px;}
   .nav-account{padding:9px 10px;gap:0;}
   .nav-account .lbl{display:none;}
 }
-.lang-switch{
-  display:inline-flex;align-items:center;gap:2px;padding:3px;flex:0 0 auto;
+/* 언어 선택 — 지구본 + 현재 언어 코드 드롭다운 (전 화면 공통) */
+.lang-dd{
+  position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 7px 0 9px;
   border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);
+  color:var(--slate);flex:0 0 auto;cursor:pointer;
 }
-.lang-btn{
-  appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;
-  font-size:11px;font-weight:750;letter-spacing:.09em;line-height:1;color:var(--muted);
-  padding:6px 9px;border-radius:999px;transition:background .15s,color .15s;
+.lang-dd:hover{border-color:var(--navy);color:var(--navy);}
+.lang-dd:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
+.lang-dd-ic{width:14px;height:14px;flex:0 0 auto;}
+.lang-dd-arrow{width:11px;height:11px;flex:0 0 auto;opacity:.55;}
+.lang-dd-code{font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;}
+.lang-dd-sel{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;padding:0;opacity:0;
+  -webkit-appearance:none;appearance:none;font-size:16px;cursor:pointer;background:#fff;}
+
+/* 실제 가동 조건 — 첫 화면에서 바로 보이는 고지 띠 */
+.live-notice{
+  display:block;background:#FFF8E8;border-top:1px solid #F1DFB6;border-bottom:1px solid #F1DFB6;
+  color:#6B4E12;
 }
-.lang-btn:hover{color:var(--navy);background:var(--soft-2);}
-.lang-btn[aria-pressed="true"]{background:var(--navy);color:#fff;}
+.live-notice .ln-in{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  padding-top:11px;padding-bottom:11px;font-size:13px;line-height:1.65;
+}
+.live-notice b{color:#5A400B;font-weight:800;}
+.live-notice a{color:#8A5D10;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
+@media (max-width:560px){
+  .live-notice .ln-in{padding-top:10px;padding-bottom:10px;font-size:12.5px;line-height:1.6;}
+}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -528,7 +545,7 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
   .site-footer{padding:34px 0 26px;}
 }
 @media print{
-  .site-header,.hero-actions,.site-footer,.lang-switch{display:none;}
+  .site-header,.hero-actions,.site-footer,.lang-dd,.live-notice{display:none;}
   .reveal{opacity:1;transform:none;}
   body{font-size:11pt;}
 }
@@ -736,8 +753,6 @@ table.tbl.tbl-wide{min-width:780px;}
   .brand-mark{width:22px;height:22px;}
   .brand{gap:7px;}
   .brand-name{font-size:12px;letter-spacing:.06em;}
-  .lang-switch{padding:2px;}
-  .lang-btn{font-size:10px;padding:5px 6px;letter-spacing:.04em;}
   .nav-account{padding:7px 8px;}
   .nav-account .nav-acc-ico{width:13px;height:13px;}
   .nav-cta{padding:8px 10px;font-size:12px;border-radius:8px;}

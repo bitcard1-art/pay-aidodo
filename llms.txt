@@ -82,7 +82,7 @@
 
 - https://pay.aidodo.kr/ — KO/EN, 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
 - 수수료 시뮬레이터 두 모드: B2B 정산($1,000~$500,000) · AI 초소액(x402)($0.001~$1.00 × 월 1,000~1,000,000건)
-- AIDODO 생태계(같은 팀·같은 엔진, 8개 사이트): https://aidodo.kr/ · https://pro.aidodo.kr/ · https://showcase.aidodo.kr/ · https://b2b.aidodo.kr/ · https://cloud.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/ · https://kamf.aidodo.kr/
+- AIDODO 생태계(같은 팀·같은 엔진, 열 개 사이트): https://aidodo.kr/ · https://pro.aidodo.kr/ · https://showcase.aidodo.kr/ · https://b2b.aidodo.kr/ · https://cloud.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/ · https://kamf.aidodo.kr/
 - 신규 사이트 안내: https://pro.aidodo.kr/ — AIDODO PRO, 검증된 전문가 PANC 분신이 사람·AI 비서와 24시간 먼저 상담·사전 조율하는 전문가 분신 마켓(5개국어·PWA) · https://showcase.aidodo.kr/ — AIDODO Showcase, 메모 한 줄을 정리해 판단 사례·코호트 매칭으로 잇는 쇼케이스(5개국어·PWA)
 - 엔진 API·테스트: 저장소 `engine/` (`npm test` 102개)
 

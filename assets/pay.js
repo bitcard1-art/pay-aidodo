@@ -69,9 +69,10 @@ function applyLang(lang) {
   document.documentElement.setAttribute("lang", current);
   document.title = current === "en" && EN.metaTitle ? EN.metaTitle : koTitle;
   if (descEl) descEl.setAttribute("content", current === "en" && EN.metaDesc ? EN.metaDesc : koDesc);
-  document.querySelectorAll(".lang-btn").forEach((b) => {
-    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === current ? "true" : "false");
-  });
+  const langSel = document.querySelector("[data-lang-select]");
+  if (langSel) langSel.value = current;
+  const langCode = document.querySelector("[data-lang-code]");
+  if (langCode) langCode.textContent = current.toUpperCase();
   try {
     localStorage.setItem("aidodo-pay-lang", current);
   } catch (e) {}
@@ -79,9 +80,8 @@ function applyLang(lang) {
   renderMicro();
 }
 
-document.querySelectorAll(".lang-btn").forEach((b) => {
-  b.addEventListener("click", () => applyLang(b.getAttribute("data-lang")));
-});
+const langSelect = document.querySelector("[data-lang-select]");
+if (langSelect) langSelect.addEventListener("change", () => applyLang(langSelect.value));
 
 /* ---------- reveal on scroll ---------- */
 (() => {
