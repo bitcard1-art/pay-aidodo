@@ -1,4 +1,4 @@
-/* KR AX Cloud — KRSYS Inc. · enterprise cloud AX SaaS for Korean SMEs
+/* AX Cloud — KRSYS Inc. · enterprise cloud AX SaaS for Korean SMEs
    Same family of tokens as the KRSYS B2B desk: dark navy · gold · white. */
 :root{
   --navy:#0F172A;
@@ -588,9 +588,28 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 .sim-cell .v.muted{color:var(--muted);font-weight:700;}
 .sim-cell .s{display:block;margin-top:3px;font-size:11.5px;color:var(--muted-2);line-height:1.5;}
 .sim-cell.is-saving .v{color:#0F766E;}
-.sim-payout{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.sim-payout{display:block;}
 .sim-payout .v{font-size:20px;font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums;}
 .sim-payout .s{font-size:12px;color:var(--muted-2);}
+/* 추천 이유 한 줄 */
+.sim-reason{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--slate);background:rgba(184,146,42,.07);border-left:3px solid rgba(184,146,42,.55);border-radius:0 9px 9px 0;padding:9px 12px;}
+.sim-reason b{color:var(--navy);font-weight:750;}
+.sim-reason em{font-style:normal;color:#8A6A16;font-weight:750;}
+/* 환전 스프레드 비교 조건 안내 */
+.sim-basis{margin:12px 0 0;font-size:12px;line-height:1.75;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 13px;}
+.sim-basis b{color:var(--navy);font-weight:750;}
+.sim-basis .num{font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap;}
+/* 정산 입금액 vs 월말 이용료 분리 */
+.sim-pay-rows{margin-top:7px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.sim-pay-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k v" "s v";align-items:center;gap:2px 14px;padding:11px 14px;}
+.sim-pay-row + .sim-pay-row{border-top:1px solid var(--line-2);}
+.sim-pay-row .pk{grid-area:k;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.sim-pay-row .ps{grid-area:s;font-size:11.5px;color:var(--muted-2);line-height:1.55;}
+.sim-pay-row .pv{grid-area:v;font-size:17px;font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.sim-pay-row.is-orch{background:linear-gradient(90deg,rgba(184,146,42,.09),rgba(184,146,42,.01));}
+.sim-pay-row.is-orch .pk,.sim-pay-row.is-orch .pv{color:#8A6A16;}
+.sim-pay-row.is-net{background:var(--soft);}
+.sim-pay-row.is-net .pv{color:#0F766E;}
 .sim-block{margin:0;font-size:12.5px;line-height:1.65;color:#8A5A12;background:var(--warn-bg);border:1px solid #EBD9B4;border-radius:10px;padding:11px 13px;}
 .sim-alt .k{margin-bottom:6px;}
 .sim-alt ul{display:flex;flex-wrap:wrap;gap:6px;}
@@ -665,6 +684,8 @@ table.tbl tr.is-blocked .rowh{color:#8A5A12;}
   .sim-grid{grid-template-columns:1fr;}
   .sim-bd-row{grid-template-columns:1fr;grid-template-areas:"k" "s" "v";gap:3px;}
   .sim-bd-row .v{text-align:left;margin-top:2px;}
+  .sim-pay-row{grid-template-columns:1fr;grid-template-areas:"k" "s" "v";gap:3px;}
+  .sim-pay-row .pv{text-align:left;margin-top:2px;}
   .sim-cell{padding:14px 0;}
   .sim-cell + .sim-cell{border-left:0;border-top:1px solid var(--line-2);padding-left:0;}
   .legal-band .legal-h{font-size:14.5px;}

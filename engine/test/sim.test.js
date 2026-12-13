@@ -4,9 +4,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { quote, entityFor } from "../../assets/sim.js";
-import { resolveRoutes } from "../src/routing.js";
-import { quoteFee, ORCHESTRATION_FEE } from "../src/fees.js";
+import { quote, entityFor, candidateRails, CRITERIA } from "../../assets/sim.js";
+import { resolveRoutes, candidateRailIds } from "../src/routing.js";
+import { quoteFee, ORCHESTRATION_FEE, RAILS } from "../src/fees.js";
 
 const REGIONS = ["KR", "US", "DE", "SG", "HK"];
 const METHODS = ["auto", "tax_invoice", "transfer", "card", "wire", "stablecoin", "partner_fiat"];
@@ -96,6 +96,122 @@ test("해외 바이어 → 국내 수취인: 파트너 1.5% + AIDODO 0.5% = 총 
   assert.equal(sim.legacy.lowUsd, 1_750);
   assert.equal(sim.legacy.highUsd, 2_250);
   assert.equal(sim.savings.midUsd, 1_000); // 4.0% − 2.0%
+});
+
+/* ---------- 추천 기준(criterion) ---------- */
+
+/** 엔진 quoteFee 기준 한 레일의 USD 총비용(파트너 원가 + AIDODO 이용료). */
+function engineTotalUsd(railId, amountUsd) {
+  const q = quoteFee(railId, Math.round(amountUsd * 100), "USD");
+  return q.totalFeeMinor / 100;
+}
+
+test("US → KR $10,000 · 추천 기준별 경로와 금액이 정확하다", () => {
+  const base = { amount: 10_000, payerRegion: "US", payeeRegion: "KR" };
+  const balanced = quote({ ...base, criterion: "balanced" });
+  // 균형 추천: 인허가 파트너 원화 정산 1.5% + 0.5% = 2.0% = $200
+  assert.equal(balanced.railId, "partner_fiat_kr");
+  assert.equal(balanced.totalFeeUsd, 200);
+  assert.equal(balanced.partnerFeeUsd, 150);
+  assert.equal(balanced.orchestrationFeeUsd, 50);
+  assert.equal(balanced.partnerPayoutUsd, 9_850);
+  assert.equal(balanced.netAfterOrchestrationUsd, 9_800);
+  assert.equal(balanced.allInRatePct, 2);
+  assert.equal(balanced.reasonKey, "balanced");
+
+  // 최저 비용: 외국환은행 T/T 0.9% + $30 + 0.5% = 1.4% + $30 = $170
+  const cheapest = quote({ ...base, criterion: "cheapest" });
+  assert.equal(cheapest.railId, "usd_wire_tt");
+  assert.equal(cheapest.ratePct, 0.9);
+  assert.equal(cheapest.fixedUsd, 30);
+  assert.equal(cheapest.partnerFeeUsd, 120);
+  assert.equal(cheapest.totalFeeUsd, 170);
+  assert.equal(cheapest.partnerPayoutUsd, 9_880);
+  assert.equal(cheapest.netAfterOrchestrationUsd, 9_830);
+  assert.equal(cheapest.reasonKey, "cheapest");
+
+  // 빠른 정산·원화 수취: 둘 다 D+1 원화 입금 경로로 돌아온다.
+  for (const criterion of ["fastest", "krw"]) {
+    const r = quote({ ...base, criterion });
+    assert.equal(r.railId, "partner_fiat_kr", criterion);
+    assert.equal(r.settlementCurrency, "KRW", criterion);
+    assert.equal(r.partnerPayoutUsd, 9_850, criterion);
+    assert.equal(r.orchestrationFeeUsd, 50, criterion);
+    assert.equal(r.netAfterOrchestrationUsd, 9_800, criterion);
+    assert.equal(r.reasonKey, criterion);
+  }
+});
+
+test("추천 기준은 후보 중 약속한 최적 경로를 고른다 (모든 관할 조합)", () => {
+  const AMOUNT = 10_000;
+  for (const payerRegion of REGIONS) {
+    for (const payeeRegion of REGIONS) {
+      const ids = candidateRailIds({ payerRegion, payeeRegion });
+      assert.deepEqual(candidateRails({ payerRegion, payeeRegion }).slice().sort(), ids.slice().sort());
+      const label = `${payerRegion}->${payeeRegion}`;
+
+      const cheapest = quote({ amount: AMOUNT, payerRegion, payeeRegion, criterion: "cheapest" });
+      const minTotal = Math.min(...ids.map((id) => engineTotalUsd(id, AMOUNT)));
+      assert.ok(
+        Math.abs(cheapest.totalFeeUsd - minTotal) <= 0.02,
+        `${label}: cheapest ${cheapest.railId} $${cheapest.totalFeeUsd} vs min $${minTotal}`
+      );
+      assert.equal(cheapest.railId, cheapest.cheapest.railId, label);
+
+      const fastest = quote({ amount: AMOUNT, payerRegion, payeeRegion, criterion: "fastest" });
+      const minDays = Math.min(...ids.map((id) => RAILS[id].settlementDays));
+      assert.equal(fastest.settlementDays, minDays, `${label}: fastest ${fastest.railId}`);
+      assert.equal(fastest.railId, fastest.fastest.railId, label);
+
+      const krw = quote({ amount: AMOUNT, payerRegion, payeeRegion, criterion: "krw" });
+      const krwIds = ids.filter((id) => RAILS[id].settlementCurrency === "KRW");
+      if (krwIds.length) assert.equal(krw.settlementCurrency, "KRW", `${label}: krw ${krw.railId}`);
+      else assert.equal(krw.reasonKey, "krwFallback", label);
+    }
+  }
+});
+
+test("결제수단을 직접 고르면 추천 기준보다 그 수단이 우선한다", () => {
+  // 최저 비용 기준이면 T/T($170)가 1순위지만, 파트너 정산을 직접 고르면 그 수단이 남는다.
+  const r = quote({ amount: 10_000, payerRegion: "US", payeeRegion: "KR", methodPreference: "partner_fiat", criterion: "cheapest" });
+  assert.equal(r.railId, "partner_fiat_kr");
+  assert.equal(r.reasonKey, "manual");
+  assert.equal(r.pinned, true);
+});
+
+/* ---------- 입금액 vs 월말 이용료 분리 ---------- */
+
+test("파트너 입금액 · 월말 이용료 · 순액이 엔진 견적과 1센트 안에서 맞는다", () => {
+  const AMOUNT = 10_000;
+  for (const railId of ["partner_fiat_kr", "usd_wire_tt", "statrys_usd", "stripe_hk_stablecoin"]) {
+    const q = quoteFee(railId, AMOUNT * 100, "USD");
+    const partnerPayout = (AMOUNT * 100 - q.partnerFeeMinor) / 100;
+    const net = (AMOUNT * 100 - q.partnerFeeMinor - q.orchestrationFeeMinor) / 100;
+    // 파트너가 실제로 입금하는 금액과 순액의 차이는 정확히 월말 이용료다.
+    assert.equal(partnerPayout - net, q.orchestrationFeeMinor / 100, railId);
+    assert.equal(q.totalFeeMinor, q.partnerFeeMinor + q.orchestrationFeeMinor, railId);
+  }
+  const r = quote({ amount: AMOUNT, payerRegion: "US", payeeRegion: "KR", criterion: "balanced" });
+  assert.equal(r.partnerPayoutUsd - r.netAfterOrchestrationUsd, r.orchestrationFeeUsd);
+  assert.equal(r.partnerPayoutUsd, AMOUNT - r.partnerFeeUsd);
+  assert.equal(r.payoutUsd, r.netAfterOrchestrationUsd); // 하위 호환
+});
+
+test("예상 절감 범위는 기존 3.5~4.5% 범위에서 총비용을 뺀 값이다", () => {
+  const r = quote({ amount: 10_000, payerRegion: "US", payeeRegion: "KR", criterion: "balanced" });
+  assert.equal(r.legacy.lowUsd, 350);
+  assert.equal(r.legacy.highUsd, 450);
+  // $450 − $200 = $250, $350 − $200 = $150 → 범위 $150 ~ $250
+  assert.deepEqual([r.savings.lowUsd, r.savings.highUsd].sort((a, b) => a - b), [150, 250]);
+  assert.equal(r.savings.midUsd, 200); // 4.0% − 2.0%
+  for (const criterion of CRITERIA) {
+    const q = quote({ amount: 10_000, payerRegion: "US", payeeRegion: "KR", criterion });
+    const low = Math.min(q.savings.lowUsd, q.savings.highUsd);
+    const high = Math.max(q.savings.lowUsd, q.savings.highUsd);
+    assert.ok(low < high, criterion);
+    assert.ok(Math.abs(low - (350 - q.totalFeeUsd)) <= 0.02, criterion);
+    assert.ok(Math.abs(high - (450 - q.totalFeeUsd)) <= 0.02, criterion);
+  }
 });
 
 test("해외↔해외 스테이블코인 선호는 Stripe HK 파트너 1.10% + AIDODO 0.5%", () => {

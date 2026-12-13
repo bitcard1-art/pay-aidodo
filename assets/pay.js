@@ -111,10 +111,16 @@ const simRange = document.getElementById("simRange");
 const simPayer = document.getElementById("simPayer");
 const simPayee = document.getElementById("simPayee");
 const simMethod = document.getElementById("simMethod");
+const simCriterion = document.getElementById("simCriterion");
 const out = {
   entity: document.getElementById("simEntity"),
   rail: document.getElementById("simRail"),
   meta: document.getElementById("simMeta"),
+  reason: document.getElementById("simReason"),
+  basis: document.getElementById("simBasis"),
+  orchPayout: document.getElementById("simOrchPayout"),
+  netPayout: document.getElementById("simNetPayout"),
+  netMeta: document.getElementById("simNetMeta"),
   partnerFee: document.getElementById("simPartnerFee"),
   orchFee: document.getElementById("simOrchFee"),
   fee: document.getElementById("simFee"),
@@ -147,6 +153,70 @@ function clampAmount(raw) {
   return n;
 }
 
+/** 파트너 코드 → 화면에 보여 줄 이름. */
+function partnerName(code) {
+  const map = {
+    triplea: "Triple-A",
+    stripe_hk: "Stripe HK",
+    stripe: "Stripe",
+    wire_bank: tr("partnerWireBank", "외국환은행"),
+    statrys: "Statrys",
+    airwallex: "Airwallex",
+    domestic_bank: tr("partnerDomesticBank", "국내 은행"),
+    kr_pg: tr("partnerKrPg", "국내 PG"),
+  };
+  return map[code] || code;
+}
+
+/** 추천 이유 한 줄 — 기준 문장 + 이 경로의 정산 조건(통화·속도·고정비·환전). */
+function reasonHtml(r) {
+  const cur = r.settlementCurrency;
+  const curLabel = cur === "KRW" ? tr("simCurKrw", "원화(KRW)") : cur === "USDC" ? "USDC" : tr("simCurUsd", "달러(USD)");
+  const clause = {
+    balanced: tr("simReasonBalanced", "<b>균형 추천(D+1·원화)</b> — 속도와 비용을 함께 보는 기본 기준으로 골랐습니다."),
+    cheapest: tr("simReasonCheapest", "<b>최저 비용 우선</b> — 이 거래에서 총비용이 가장 낮습니다({fee})."),
+    fastest: tr("simReasonFastest", "<b>빠른 정산 우선</b> — 후보 중 입금이 가장 빠릅니다."),
+    krw: tr("simReasonKrw", "<b>원화 수취 우선</b> — 원화 계좌로 직접 입금되어 별도 환전이 필요 없습니다."),
+    krwFallback: tr("simReasonKrwFallback", "<b>원화 수취</b> — 이 관할 조합에는 원화 입금 경로가 없어 기본 추천으로 계산했습니다."),
+    manual: tr("simReasonManual", "<b>직접 선택</b> — 결제수단 선호에 따라 고른 경로입니다."),
+  }[r.reasonKey] || "";
+  const parts = [
+    tpl(tr("simReasonCurTpl", "{c} 정산 · {e}"), { c: curLabel, e: current === "en" ? r.settlementEtaEn : r.settlementEta }),
+    r.fixedUsd > 0
+      ? tpl(tr("simReasonFixedTpl", "고정 {f}"), { f: usd(r.fixedUsd) })
+      : tr("simReasonNoFixed", "고정 수수료 없음"),
+    cur === "KRW"
+      ? tr("simReasonFxNone", "별도 환전 없음(스프레드 별도)")
+      : tr("simReasonFxSeparate", "원화 전환 시 환전 스프레드·중개은행 수수료 별도"),
+  ];
+  const head = r.reasonKey === "cheapest" ? tpl(clause, { fee: usd(r.totalFeeUsd) }) : clause;
+  return `${head} <span class="d">${parts.join(" · ")}</span>`;
+}
+
+/** 비교 기준 차이와 예상 절감 범위 안내. */
+function basisHtml(r) {
+  if (!r.legacyApplicable) {
+    return tr(
+      "simBasisDom",
+      "<b>국내 거래입니다.</b> 해외 카드·송금(3.5~4.5%)과 비교하지 않고, 같은 국내 수단끼리 비용을 계산했습니다. AIDODO 이용료 0.5%는 자금에서 차감하지 않고 월말 인보이스로 별도 청구합니다."
+    );
+  }
+  const low = Math.min(r.savings.lowUsd, r.savings.highUsd);
+  const high = Math.max(r.savings.lowUsd, r.savings.highUsd);
+  return tpl(
+    tr(
+      "simBasisTpl",
+      "<b>비교 기준이 다릅니다.</b> 기존 카드·송금 <span class=\"num\">{l}</span>에는 카드 수수료와 <b>환전 스프레드·VATM</b>이 포함되어 있고, AIDODO <span class=\"num\">{f}</span>는 인허가 파트너 원가와 이용료만 담아 <b>환전 스프레드·중개은행 수수료는 별도</b>입니다. 그래서 절감액은 <b>예상 범위 <span class=\"num\">{s}</span></b>로 표시합니다(중간값 {m})."
+    ),
+    {
+      l: `${usd(r.legacy.lowUsd)} ~ ${usd(r.legacy.highUsd)}`,
+      f: usd(r.totalFeeUsd),
+      s: `${usd(low)} ~ ${usd(high)}`,
+      m: usd(r.savings.midUsd),
+    }
+  );
+}
+
 function blockMessage(code) {
   if (code === "KR_DIRECT_CRYPTO_BLOCKED") {
     return tr(
@@ -171,29 +241,48 @@ function renderSim() {
     payerRegion: simPayer ? simPayer.value : "US",
     payeeRegion: simPayee ? simPayee.value : "KR",
     methodPreference: simMethod ? simMethod.value : "auto",
+    criterion: simCriterion ? simCriterion.value : "balanced",
   });
 
   out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인") : tr("simEntityHk", "AIDODO 홍콩 법인");
   out.rail.textContent = current === "en" ? r.labelEn : r.labelKo;
-  out.meta.textContent = `${tr("simPartner", "파트너")} ${r.partner} · ${r.settlementEta} · ${r.settlementCurrency}`;
-  out.partnerFee.textContent = `${usd(r.partnerFeeUsd)} · ${r.ratePct}%`;
+  out.meta.textContent = `${tr("simPartner", "파트너")} ${partnerName(r.partner)} · ${current === "en" ? r.settlementEtaEn : r.settlementEta} · ${r.settlementCurrency}`;
+  out.partnerFee.textContent = `${usd(r.partnerFeeUsd)} · ${r.ratePct}%${r.fixedUsd > 0 ? ` + ${usd(r.fixedUsd)}` : ""}`;
   out.orchFee.textContent = `${usd(r.orchestrationFeeUsd)} · ${r.orchestrationPct}%`;
   out.fee.textContent = usd(r.totalFeeUsd);
-  out.feeRate.textContent = tr("simRateTpl", "요율 {p}% (파트너 {a}% + AIDODO {b}%)")
-    .replace("{p}", r.allInRatePct)
-    .replace("{a}", r.ratePct)
-    .replace("{b}", ORCHESTRATION_PCT);
+  out.feeRate.textContent =
+    tr("simRateTpl", "요율 {p}% (파트너 {a}% + AIDODO {b}%)")
+      .replace("{p}", r.allInRatePct)
+      .replace("{a}", r.ratePct)
+      .replace("{b}", ORCHESTRATION_PCT) +
+    (r.fixedUsd > 0 ? tpl(tr("simRateFixedTpl", " · 고정 {f} 포함"), { f: usd(r.fixedUsd) }) : "");
+  const saveLow = Math.min(r.savings.lowUsd, r.savings.highUsd);
+  const saveHigh = Math.max(r.savings.lowUsd, r.savings.highUsd);
   out.legacy.textContent = r.legacyApplicable ? `${usd(r.legacy.lowUsd)} ~ ${usd(r.legacy.highUsd)}` : tr("simNa", "해당 없음");
-  out.saving.textContent = r.legacyApplicable ? usd(r.savings.midUsd) : "—";
+  out.saving.textContent = r.legacyApplicable ? `${usd(saveLow)} ~ ${usd(saveHigh)}` : "—";
   out.savingPct.textContent = r.legacyApplicable
-    ? (r.savingsPct >= 0
-      ? tr("simSavingPctTpl", "기존 대비 −{p}%").replace("{p}", r.savingsPct.toFixed(1))
-      : tr("simSavingPctCostTpl", "기존 대비 +{p}% (추가 비용)").replace("{p}", Math.abs(r.savingsPct).toFixed(1)))
+    ? tpl(
+      r.savingsPct >= 0 ? tr("simSavingRangeTpl", "중간값 {m} · 기존 대비 −{p}%") : tr("simSavingRangeCostTpl", "중간값 {m} · 기존 대비 +{p}% (추가 비용)"),
+      { m: usd(r.savings.midUsd), p: Math.abs(r.savingsPct).toFixed(1) }
+    )
     : tr("simDomestic", "국내 거래는 해외 송금·카드와 비교하지 않습니다.");
-  out.payout.textContent = usd(r.payoutUsd);
-  out.payoutMeta.textContent = r.legacyApplicable
-    ? tr("simPayoutMetaTpl", "{c} 정산 · {e}").replace("{c}", r.settlementCurrency).replace("{e}", r.settlementEta)
-    : tr("simPayoutMetaDom", "원화 정산 · 파트너 계좌 입금");
+
+  out.reason.innerHTML = reasonHtml(r);
+  out.basis.innerHTML = basisHtml(r);
+
+  out.payout.textContent = usd(r.partnerPayoutUsd);
+  out.payoutMeta.textContent = tpl(tr("simPayoutMetaTpl2", "파트너가 정산·입금 · 원가 {f} 차감 후 · {c} {e}"), {
+    f: usd(r.partnerFeeUsd),
+    c: r.settlementCurrency,
+    e: current === "en" ? r.settlementEtaEn : r.settlementEta,
+  });
+  if (out.orchPayout) out.orchPayout.textContent = `−${usd(r.orchestrationFeeUsd)}`;
+  if (out.netPayout) out.netPayout.textContent = usd(r.netAfterOrchestrationUsd);
+  if (out.netMeta) {
+    out.netMeta.textContent = tpl(tr("simNetMetaTpl", "이용료를 별도 납부한 뒤 남는 금액 · {c} 기준"), {
+      c: r.settlementCurrency === "KRW" ? tr("simNetMetaKrw", "원화(USD 환산)") : r.settlementCurrency,
+    });
+  }
 
   if (r.blocked) {
     out.block.hidden = false;
@@ -232,6 +321,7 @@ if (simAmount && simRange) {
     simPayer.addEventListener(ev, renderSim);
     simPayee.addEventListener(ev, renderSim);
     simMethod.addEventListener(ev, renderSim);
+    if (simCriterion) simCriterion.addEventListener(ev, renderSim);
   });
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {

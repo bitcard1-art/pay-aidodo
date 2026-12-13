@@ -115,6 +115,8 @@ export const RAILS = {
     partner: "domestic_bank",
     settlementCurrency: "KRW",
     settlementEta: "D+0 ~ D+3 (외상 조건)",
+    settlementEtaEn: "D+0 – D+3 (credit terms)",
+    settlementDays: 1.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["KR"],
     payeeRegions: ["KR"],
     rateBps: 0,
@@ -129,6 +131,8 @@ export const RAILS = {
     partner: "domestic_bank",
     settlementCurrency: "KRW",
     settlementEta: "D+0",
+    settlementEtaEn: "D+0",
+    settlementDays: 0, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["KR"],
     payeeRegions: ["KR"],
     rateBps: 30,
@@ -143,6 +147,8 @@ export const RAILS = {
     partner: "kr_pg",
     settlementCurrency: "KRW",
     settlementEta: "D+2 ~ D+5",
+    settlementEtaEn: "D+2 – D+5",
+    settlementDays: 3.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["KR"],
     payeeRegions: ["KR"],
     rateBps: 220,
@@ -157,6 +163,8 @@ export const RAILS = {
     partner: "triplea",
     settlementCurrency: "KRW",
     settlementEta: "D+1",
+    settlementEtaEn: "D+1",
+    settlementDays: 1, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["KR"],
     // 해외 바이어가 USD/현지통화로 결제 → 파트너가 오프램프·환전 → 외국환은행 계좌로 원화 입금.
@@ -173,6 +181,8 @@ export const RAILS = {
     partner: "wire_bank",
     settlementCurrency: "USD",
     settlementEta: "1 ~ 3 영업일",
+    settlementEtaEn: "1–3 business days",
+    settlementDays: 2, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 90,
@@ -187,6 +197,8 @@ export const RAILS = {
     partner: "stripe",
     settlementCurrency: "USD",
     settlementEta: "D+2 ~ D+7",
+    settlementEtaEn: "D+2 – D+7",
+    settlementDays: 4.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 390,
@@ -201,6 +213,8 @@ export const RAILS = {
     partner: "triplea",
     settlementCurrency: "USD",
     settlementEta: "D+0 ~ D+1",
+    settlementEtaEn: "D+0 – D+1",
+    settlementDays: 0.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     // 파트너 원가 1.5% + AIDODO 0.5% = 고객 총 2.0%.
@@ -216,6 +230,8 @@ export const RAILS = {
     partner: "stripe_hk",
     settlementCurrency: "USD",
     settlementEta: "수분 ~ D+1",
+    settlementEtaEn: "Minutes – D+1",
+    settlementDays: 0.25, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 110,
@@ -230,6 +246,8 @@ export const RAILS = {
     partner: "stripe_hk",
     settlementCurrency: "USD",
     settlementEta: "D+2 ~ D+7",
+    settlementEtaEn: "D+2 – D+7",
+    settlementDays: 4.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 350,
@@ -244,6 +262,8 @@ export const RAILS = {
     partner: "airwallex",
     settlementCurrency: "USD",
     settlementEta: "D+1 ~ D+2",
+    settlementEtaEn: "D+1 – D+2",
+    settlementDays: 1.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 100,
@@ -258,6 +278,8 @@ export const RAILS = {
     partner: "statrys",
     settlementCurrency: "USD",
     settlementEta: "D+1 ~ D+2",
+    settlementEtaEn: "D+1 – D+2",
+    settlementDays: 1.5, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 85,
@@ -272,6 +294,8 @@ export const RAILS = {
     partner: "triplea",
     settlementCurrency: "USDC",
     settlementEta: "수분 내",
+    settlementEtaEn: "Within minutes",
+    settlementDays: 0.1, // 목표 도착일(일) — 빠른 정산 기준 정렬용. 추정치
     payerRegions: ["*"],
     payeeRegions: ["*"],
     rateBps: 125,
@@ -362,6 +386,8 @@ export function exportFeeTable() {
         partner: r.partner,
         settlementCurrency: r.settlementCurrency,
         settlementEta: r.settlementEta,
+        settlementEtaEn: r.settlementEtaEn,
+        settlementDays: r.settlementDays,
         ratePct: r.rateBps / 100,
         allInRatePct: r.rateBps / 100 + ORCHESTRATION_FEE.ratePct,
         fixed: r.fixed,

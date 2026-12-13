@@ -93,7 +93,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261212f">
+<link rel="stylesheet" href="assets/pay.css?v=20261213r1">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -341,6 +341,16 @@
           </div>
         </div>
         <div class="field">
+          <label for="simCriterion" data-i18n="simCriterionL">추천 기준</label>
+          <select id="simCriterion">
+            <option value="balanced" data-i18n="cBalanced">균형 추천 (D+1 · 원화)</option>
+            <option value="cheapest" data-i18n="cCheapest">최저 비용 우선</option>
+            <option value="fastest" data-i18n="cFastest">빠른 정산 우선</option>
+            <option value="krw" data-i18n="cKrw">원화 수취 우선</option>
+          </select>
+          <div class="hint" data-i18n="simCriterionHint">속도·비용·수취 통화 중 무엇을 먼저 볼지 정합니다. 결제수단 선호를 직접 고르면 그 수단이 우선합니다.</div>
+        </div>
+        <div class="field">
           <label for="simMethod" data-i18n="simMethodL">결제수단 선호</label>
           <select id="simMethod">
             <option value="auto" data-i18n="mAuto">자동 (가장 저렴한 법정화폐 경로)</option>
@@ -363,6 +373,7 @@
           <strong id="simRail">—</strong>
           <span class="sim-meta" id="simMeta"></span>
         </div>
+        <p class="sim-reason" id="simReason"></p>
         <div class="sim-bd">
           <div class="sim-bd-row">
             <span class="k" data-i18n="simBdPartnerK">파트너 원가 (인허가 파트너)</span>
@@ -384,18 +395,34 @@
           <div class="sim-cell">
             <span class="k" data-i18n="simLegacyK">기존 카드·송금 (3.5~4.5%)</span>
             <span class="v muted" id="simLegacy">—</span>
-            <span class="s" data-i18n="simLegacyS">카드 수수료 + 환전 스프레드</span>
+            <span class="s" data-i18n="simLegacyS">카드 수수료 + 환전 스프레드 포함</span>
           </div>
           <div class="sim-cell is-saving">
-            <span class="k" data-i18n="simSavingK">절감액 (중간값 기준)</span>
+            <span class="k" data-i18n="simSavingK">예상 절감 범위</span>
             <span class="v" id="simSaving">—</span>
             <span class="s" id="simSavingPct"></span>
           </div>
         </div>
+        <p class="sim-basis" id="simBasis"></p>
         <div class="sim-payout">
-          <span class="k" data-i18n="simPayoutK">실제 수령액 (파트너 원가 + AIDODO 이용료 차감 후)</span>
-          <span class="v" id="simPayout">—</span>
-          <span class="s" id="simPayoutMeta"></span>
+          <span class="k" data-i18n="simPayoutK">정산 입금액과 이용료 청구</span>
+          <div class="sim-pay-rows">
+            <div class="sim-pay-row">
+              <span class="pk" data-i18n="simPayPartnerK">파트너 정산 입금액</span>
+              <span class="pv" id="simPayout">—</span>
+              <span class="ps" id="simPayoutMeta"></span>
+            </div>
+            <div class="sim-pay-row is-orch">
+              <span class="pk" data-i18n="simPayOrchK">월말 AIDODO 이용료 (0.5%)</span>
+              <span class="pv" id="simOrchPayout">—</span>
+              <span class="ps" data-i18n="simPayOrchS">자금에서 차감하지 않고 월말 인보이스로 별도 청구</span>
+            </div>
+            <div class="sim-pay-row is-net">
+              <span class="pk" data-i18n="simPayNetK">이용료 반영 후 순액</span>
+              <span class="pv" id="simNetPayout">—</span>
+              <span class="ps" id="simNetMeta"></span>
+            </div>
+          </div>
         </div>
         <p class="sim-billing" data-i18n="simBillingNote">AIDODO Pay는 자금에서 직접 수수료를 공제(차감)하지 않으며, 정산 완료 건 기준으로 <b>월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 위 총 비용은 파트너 원가와 AIDODO 이용료를 합한 고객 부담액입니다.</p>
         <p class="sim-block" id="simBlock" hidden></p>
@@ -647,7 +674,7 @@
       </div>
       <div class="card">
         <span class="num">cloud</span>
-        <h3 data-i18n="x4Pf5h">KR AX Cloud</h3>
+        <h3 data-i18n="x4Pf5h">AX Cloud</h3>
         <p data-i18n="x4Pf5d">고객사 에이전트가 우리 엔진을 호출할 때 호출당 과금합니다.</p>
         <div class="who"><span data-i18n="x4PerCall">API 호출당</span><b>$0.001 ~ $0.01</b></div>
       </div>
@@ -1085,7 +1112,7 @@ intent.entity;     // "KR"</code></pre>
     <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoProName">AIDODO PRO · 전문가 분신 마켓</span></span><span class="eco-role"><span data-i18n="ecoProRole">검증된 전문가 PANC 분신이 24시간 상담·사전 조율 — 5개국어·PWA</span></span><span class="eco-dom">pro.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://showcase.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoShowcaseName">AIDODO Showcase · 생애·판단 기록</span></span><span class="eco-role"><span data-i18n="ecoShowcaseRole">메모 한 줄이면 정리·기록 — 판단 사례가 시장조사·채용 매칭으로</span></span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">KR AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
     <li><a class="eco-card is-current" href="https://pay.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 오케스트레이션 — 한국·홍콩 두 정산 엔티티</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
@@ -1129,8 +1156,8 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261213q1"></script>
-<script type="module" src="assets/pay.js?v=20261213q1"></script>
+<script src="assets/pay-en.js?v=20261213r1"></script>
+<script type="module" src="assets/pay.js?v=20261213r1"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script>
 /* 로그인 버튼 글자 라벨 — 좁은 화면(430px 이하)에서도 '로그인'을 유지한다 (T06) */

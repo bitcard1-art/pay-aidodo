@@ -30,6 +30,8 @@ export const FEES = {
       "partner": "domestic_bank",
       "settlementCurrency": "KRW",
       "settlementEta": "D+0 ~ D+3 (외상 조건)",
+      "settlementEtaEn": "D+0 – D+3 (credit terms)",
+      "settlementDays": 1.5,
       "ratePct": 0,
       "allInRatePct": 0.5,
       "fixed": {
@@ -51,6 +53,8 @@ export const FEES = {
       "partner": "domestic_bank",
       "settlementCurrency": "KRW",
       "settlementEta": "D+0",
+      "settlementEtaEn": "D+0",
+      "settlementDays": 0,
       "ratePct": 0.3,
       "allInRatePct": 0.8,
       "fixed": {
@@ -72,6 +76,8 @@ export const FEES = {
       "partner": "kr_pg",
       "settlementCurrency": "KRW",
       "settlementEta": "D+2 ~ D+5",
+      "settlementEtaEn": "D+2 – D+5",
+      "settlementDays": 3.5,
       "ratePct": 2.2,
       "allInRatePct": 2.7,
       "fixed": {
@@ -93,6 +99,8 @@ export const FEES = {
       "partner": "triplea",
       "settlementCurrency": "KRW",
       "settlementEta": "D+1",
+      "settlementEtaEn": "D+1",
+      "settlementDays": 1,
       "ratePct": 1.5,
       "allInRatePct": 2,
       "fixed": {
@@ -115,6 +123,8 @@ export const FEES = {
       "partner": "wire_bank",
       "settlementCurrency": "USD",
       "settlementEta": "1 ~ 3 영업일",
+      "settlementEtaEn": "1–3 business days",
+      "settlementDays": 2,
       "ratePct": 0.9,
       "allInRatePct": 1.4,
       "fixed": {
@@ -137,6 +147,8 @@ export const FEES = {
       "partner": "stripe",
       "settlementCurrency": "USD",
       "settlementEta": "D+2 ~ D+7",
+      "settlementEtaEn": "D+2 – D+7",
+      "settlementDays": 4.5,
       "ratePct": 3.9,
       "allInRatePct": 4.4,
       "fixed": {
@@ -158,6 +170,8 @@ export const FEES = {
       "partner": "triplea",
       "settlementCurrency": "USD",
       "settlementEta": "D+0 ~ D+1",
+      "settlementEtaEn": "D+0 – D+1",
+      "settlementDays": 0.5,
       "ratePct": 1.5,
       "allInRatePct": 2,
       "fixed": {
@@ -179,6 +193,8 @@ export const FEES = {
       "partner": "stripe_hk",
       "settlementCurrency": "USD",
       "settlementEta": "수분 ~ D+1",
+      "settlementEtaEn": "Minutes – D+1",
+      "settlementDays": 0.25,
       "ratePct": 1.1,
       "allInRatePct": 1.6,
       "fixed": {
@@ -203,6 +219,8 @@ export const FEES = {
       "partner": "stripe_hk",
       "settlementCurrency": "USD",
       "settlementEta": "D+2 ~ D+7",
+      "settlementEtaEn": "D+2 – D+7",
+      "settlementDays": 4.5,
       "ratePct": 3.5,
       "allInRatePct": 4,
       "fixed": {
@@ -225,6 +243,8 @@ export const FEES = {
       "partner": "airwallex",
       "settlementCurrency": "USD",
       "settlementEta": "D+1 ~ D+2",
+      "settlementEtaEn": "D+1 – D+2",
+      "settlementDays": 1.5,
       "ratePct": 1,
       "allInRatePct": 1.5,
       "fixed": {
@@ -246,6 +266,8 @@ export const FEES = {
       "partner": "statrys",
       "settlementCurrency": "USD",
       "settlementEta": "D+1 ~ D+2",
+      "settlementEtaEn": "D+1 – D+2",
+      "settlementDays": 1.5,
       "ratePct": 0.85,
       "allInRatePct": 1.35,
       "fixed": {
@@ -267,6 +289,8 @@ export const FEES = {
       "partner": "triplea",
       "settlementCurrency": "USDC",
       "settlementEta": "수분 내",
+      "settlementEtaEn": "Within minutes",
+      "settlementDays": 0.1,
       "ratePct": 1.25,
       "allInRatePct": 1.75,
       "fixed": {
