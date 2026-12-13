@@ -192,3 +192,8 @@ pay.aidodo.kr 푸터가 4개 사이트를 잇고 있던 것과 반대로, 기존
 - 그리드: 4열 → **5열**(1100px 이하 3열, 720px 이하 2열, 560px 이하 1열) · 캐시 토큰 갱신(b2b.css `v=20261211o`, ax.css `v=20261211j`, oss.css `v=20261211e`, site.css `v=20261211a`)
 - 라이브 검증(2026-12-11 22:47 ICT): `https://aidodo.kr/` · `/en/` · `/pro/` · `/b2b/` · `https://b2b.aidodo.kr/` · `/cosmetics/` · `/guide/` · `https://cloud.aidodo.kr/` · `https://bpo.aidodo.kr/` 모두 **HTTP 200**이며 `pay.aidodo.kr` 링크 노출 확인
 
+## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
+
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="pay" defer></script>` — 우측 하단 「AI 상담」 → Pay 상담 AI(10) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=pay`).
+- 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
+- 스크린샷: `work/cs-aidodo/.qa/embed8/pay-*.png`
