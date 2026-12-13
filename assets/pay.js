@@ -533,12 +533,13 @@ function showMailFallback(d) {
     "",
     `보낸 곳: ${location.href}`,
   ].join("\n");
-  fallbackLink.href = `mailto:bitcard1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  fallbackLink.href = `mailto:ydlee@krsys.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   fallbackEl.hidden = false;
 }
 
 function collect() {
   const cat = document.getElementById("f_category");
+  const consent = document.getElementById("f_consent");
   return {
     company: document.getElementById("f_company").value.trim(),
     name: document.getElementById("f_name").value.trim(),
@@ -547,11 +548,17 @@ function collect() {
     category: cat && cat.selectedIndex > 0 ? cat.options[cat.selectedIndex].text : "",
     quantity: document.getElementById("f_qty").value.trim(),
     message: document.getElementById("f_message").value.trim(),
+    consent: Boolean(consent && consent.checked),
     trap: document.getElementById("f_hp").value.trim(),
   };
 }
 
 if (form) {
+  const consentEl = document.getElementById("f_consent");
+  if (consentEl) consentEl.addEventListener("change", function () {
+    const lbl = consentEl.closest(".consent");
+    if (lbl && consentEl.checked) lbl.classList.remove("is-miss");
+  });
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     clearErr();
@@ -565,6 +572,16 @@ if (form) {
       showErr(tr("errEmail", "이메일 주소를 확인해 주세요."));
       return;
     }
+    /* 개인정보 수집·이용 동의는 접수 전 필수 */
+    const consentBox = document.getElementById("f_consent");
+    const consentLabel = consentBox ? consentBox.closest(".consent") : null;
+    if (!d.consent) {
+      if (consentLabel) consentLabel.classList.add("is-miss");
+      showErr(tr("errConsent", "개인정보 수집·이용에 동의해 주세요. 동의 없이는 문의를 접수할 수 없습니다."));
+      if (consentBox) consentBox.focus();
+      return;
+    }
+    if (consentLabel) consentLabel.classList.remove("is-miss");
 
     const payload = {
       company: d.company,
@@ -604,20 +621,20 @@ if (form) {
         if (r.status === 201 || r.status === 200) {
           showResult(r.body && r.body.id ? r.body.id : null);
         } else if (r.status === 429) {
-          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
           showMailFallback(d);
         } else if (r.status === 400) {
           const fields = (r.body && r.body.fields) || {};
           if (fields.email) showErr(tr("errEmail", "이메일 주소를 확인해 주세요."));
           else if (fields.company) showErr(tr("errRequired", "회사명과 이메일을 입력해 주세요."));
-          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
         } else {
-          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
           showMailFallback(d);
         }
       })
       .catch(() => {
-        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요."));
+        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
         showMailFallback(d);
       })
       .then(() => {

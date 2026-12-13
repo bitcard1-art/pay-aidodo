@@ -10,7 +10,7 @@
 - **정산 엔티티 두 곳**: 한국 법인(국내 원화·해외 바이어 원화 정산), 홍콩 법인(해외 기업 간 글로벌 허브)
 - **연동 플랫폼**: aidodo.kr /pro/ (AX 경영진단 40만~150만 원), b2b.aidodo.kr(FOB 중개·에스크로),
   cloud.aidodo.kr(월 SaaS), bpo.aidodo.kr(월 위탁 정산)
-- **문의**: 판크 명함 https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u · bitcard1@gmail.com
+- **문의**: 판크 명함(PANC) https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u · ydlee@krsys.net · 02-1544-7668
 
 ## 요금 구조 (2026-12 반영)
 

@@ -10,10 +10,10 @@ window.PAY_EN = {
 
   /* header */
   navHow: "Architecture",
-  navFee: "Fee comparison",
-  navX402: "Micropayments",
+  navFee: "Fees",
+  navX402: "x402",
   navRoutes: "Routing",
-  navEntities: "Settlement entities",
+  navEntities: "Entities",
   navLegal: "Compliance",
   navEngine: "Engine",
   navPlatforms: "Integrations",
@@ -28,7 +28,7 @@ window.PAY_EN = {
   btnFee: "Try the fee comparison",
   btnInquiry: "Start an inquiry",
   btnPanc: "Ask through the PANC card ↗",
-  heroNote: "The PANC card is open 24/7 · email <a href=\"mailto:bitcard1@gmail.com\">bitcard1@gmail.com</a>",
+  heroNote: "The PANC card is open 24/7 · email <a href=\"mailto:ydlee@krsys.net\">ydlee@krsys.net</a> · <a href=\"tel:+82215447668\">+82-2-1544-7668</a>",
   hcKicker: "One invoice, three settlement lines",
   hcTitle: "Korea entity · Hong Kong entity · licensed partners",
   hcSub:
@@ -57,6 +57,51 @@ window.PAY_EN = {
     "It is pure software that connects B2B invoices to payment links; it never receives, holds, converts or transmits customer funds or virtual assets. Direct stablecoin receipt by a Korean entity or Korean payee is never routed, and overseas stablecoin payment appears only for jurisdictions where it is legislated, through a licensed partner.",
   legalCta: "Read the compliance rules",
 
+  /* plain language (T11) */
+  plainKicker: "Start with these four words",
+  plainH: "Non-custodial, x402, 0.5% —<br>put back into plain words",
+  plainLead:
+    "Payment and settlement jargon makes the table and calculator below hard to read. If you are new here, read these four lines first.",
+  pl1h: "Non-custodial<span class=\"pl-en\">&nbsp;돈을 보관하지 않음</span>",
+  pl1p:
+    "<b>AIDODO never holds the money.</b> A licensed partner takes and settles it in its own name and its own account; AIDODO only issues the invoice and picks the route.",
+  pl2h: "Rail · orchestration<span class=\"pl-en\">&nbsp;결제 통로 · 연결 처리</span>",
+  pl2p:
+    "<b>A rail is the path the money actually travels</b> (bank transfer, card, USDC and so on). <b>Orchestration means connecting those paths so one invoice is handled end to end.</b>",
+  pl3h: "x402<span class=\"pl-en\">&nbsp;AI payment standard</span>",
+  pl3p:
+    "<b>A standard that lets an AI pay per call when it calls an API without a person.</b> It is not the card a person taps in a shop; it is the micropayment attached to lookup and verification calls.",
+  pl4h: "0.5% fee<span class=\"pl-en\">&nbsp;the only AIDODO fee</span>",
+  pl4p:
+    "<b>The only fee AIDODO charges.</b> It applies only to settled transactions, is never taken out of customer funds, and is invoiced separately at month end. The document listing those settled items is the <b>settlement statement</b>.",
+  plKrH: "Domestic KRW deal — partner fee + AIDODO 0.5%",
+  plKr1: "Tax invoice: partner 0% → <b>0.5% all-in</b>",
+  plKr2: "KRW bank transfer: partner 0.3% → <b>0.8% all-in</b>",
+  plKr3: "Licensed Korean PG card: partner 2.2% → <b>2.7% all-in</b>",
+  plKrP:
+    "A domestic KRW deal settles in KRW, so no FX applies. The 0.5% is invoiced monthly on settled transactions only.",
+  plGlH: "Global deal — partner cost + AIDODO 0.5%",
+  plGl1: "Licensed partner fiat settlement: 1.5% → <b>2.0% all-in</b>",
+  plGl2: "USDC/USDT → USD (Stripe HK): 1.1% → <b>1.6% all-in</b>",
+  plGl3: "USD receiving account (Statrys): 0.85% → <b>1.35% all-in</b>",
+  plGl4: "Hong Kong card payment: 3.5% → <b>4.0% all-in</b> (close to the 3.5–4.5% of legacy cards and wires)",
+  plGlP:
+    "A global deal carries the partner's cost for conversion and settlement. The rates above are proposals and estimates and are fixed by the partner contract.",
+
+  /* calculator cost scope (T11) */
+  cbInH: "Costs included in the result",
+  cbIn1: "Licensed-partner rates (e.g. Triple-A 1.5%, Stripe HK 1.1–3.5%, Korean PG 2.2%)",
+  cbIn2: "Fixed per-transaction fees shown in the table (e.g. $30 for a foreign-exchange bank T/T)",
+  cbIn3: "AIDODO orchestration fee of 0.5% (on settled transactions)",
+  cbOutH: "Costs NOT included — check separately",
+  cbOut1:
+    "FX spread and the rate applied on the day (set in the partner contract) — the ‘3.5–4.5% legacy card / wire’ comparison on the right does include it",
+  cbOut2: "Card fixed fee per charge (e.g. $0.30) and partner minimums such as a monthly minimum",
+  cbOut3: "VAT — shown separately on the 0.5% fee invoice",
+  cbOut4: "Bank intermediary and receiving fees, and cost from a delayed settlement",
+  cbFoot:
+    "That is why these figures are an <b>estimate</b>. The final amount is fixed by the transaction terms and the partner contract, and we confirm each line in a quote.",
+
   /* how */
   howKicker: "Architecture",
   howH: "One invoice meets<br>the right payment rail",
@@ -84,6 +129,7 @@ window.PAY_EN = {
     "Enter an amount and both jurisdictions and the page calculates the route and cost with the same rules as the engine. The cost is split into the <b>licensed partner cost</b> and the <b>AIDODO orchestration fee of 0.5%</b>; on stablecoin and licensed-partner routes the all-in cost is <b>1.5–2.0%</b> (1.35% via a USD receiving account), half or less of the 3.5–4.5% legacy international card or wire (4.0% midpoint). Amounts are <b>indicative</b>; final pricing is set by the licensed partner contract.",
   feeModeNote:
     "Two rails, one calculator — switch tabs between <b>B2B settlement</b> (monthly 0.5% invoice) and <b>AI micropayments</b> (x402 · Circle Nanopayments).",
+  feePlainLink: "New to the terms? Read non-custodial · rail · x402 · 0.5% in plain words first →",
   simTabsAria: "Calculator mode",
   tabB2B: "B2B settlement (monthly 0.5%)",
   tabMicro: "AI micropayments (x402)",
@@ -413,9 +459,13 @@ window.PAY_EN = {
   msgHint: "Countries and currencies of both parties help us answer precisely.",
   btnSubmit: "Send inquiry",
   btnMail: "Send by email",
+  lConsent:
+    "<b>[Required]</b> I agree to the collection and use of my personal data. Company name, contact name, email and message are used only to answer this inquiry and prepare a quote, and are deleted when that purpose ends. Details: <a href=\"/privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>",
+  lReply:
+    "We reply <b>within one business day</b> · direct: <a href=\"mailto:ydlee@krsys.net\">ydlee@krsys.net</a> · <a href=\"tel:+82215447668\">+82-2-1544-7668</a>",
   privacy:
     "The company, name, email and message you enter are used only to answer this inquiry and quote; they are deleted when that purpose ends. No third-party marketing disclosure.",
-  formErr: "The inquiry could not be sent. Please try again, or email bitcard1@gmail.com.",
+  formErr: "The inquiry could not be sent. Please try again, or email ydlee@krsys.net.",
   resH: "Your inquiry has been received",
   resP: "We will review it and reply. Quoting the reference number below helps us find it faster.",
   resAgain: "Write another inquiry",
@@ -425,13 +475,13 @@ window.PAY_EN = {
   ct1v: "KRSYS chairman's AI card ↗",
   ct1s: "AI intake 24/7 · a person confirms",
   ct2k: "Email",
-  ct2s: "Adoption and quotes",
+  ct2s: "Adoption and quotes · reply within 1 business day",
   ct3k: "Company",
   ct3s: "KRSYS Inc. · founder & chairman Youngdo Lee",
   ct4k: "Payment API",
   ct4s: "Inquiry intake API health",
   pcAlt: "Youngdo Lee — founder & chairman, KRSYS Inc.",
-  pcK: "PANCK · 24/7 inquiry window",
+  pcK: "PANC · 24/7 inquiry window",
   pcName: "Youngdo Lee",
   pcRole: "Founder & chairman, KRSYS Inc.",
   pcD: "The AI attached to the card takes inquiries 24 hours a day and answers within the approval line. Only what needs a person reaches a person.",
@@ -490,14 +540,16 @@ window.PAY_EN = {
   simBlockRail: "The selected method is not available for this jurisdiction pair; an alternative rail is shown.",
   errRequired: "Please enter the company name and email.",
   errEmail: "Please check the email address.",
-  errRate: "Too many inquiries right now. Please retry shortly, or email bitcard1@gmail.com.",
-  errNetwork: "No network response. Please retry, or email bitcard1@gmail.com.",
+  errRate: "Too many inquiries right now. Please retry shortly, or email ydlee@krsys.net.",
+  errNetwork: "No network response. Please retry, or email ydlee@krsys.net.",
+  errConsent: "Please tick the box agreeing to the collection and use of your personal data.",
   sending: "Sending…",
   bizName: "KRSYS Inc. · CEO Youngdo Lee",
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
   bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
   bizContact: "Tel +82-2-1544-7668 · ydlee@krsys.net",
   bizTerms: "Terms of Service",
+  bizAccount: "My account · delete account or personal data",
   bizPrivacy: "Privacy Policy",
   bizInfo: "Business information",
 };
