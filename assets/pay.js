@@ -758,3 +758,63 @@ try {
 applyLang(saved);
 renderSim();
 renderMicro();
+
+/* ---------- 정산 · TRACE — 공개 설정으로 PG 준비 상태를 읽어 표시 ---------- */
+const ST_LIVE_BADGE = document.getElementById("stLiveBadge");
+const ST_LIVE_TEXT = document.getElementById("stLiveText");
+let stStatus = null;
+
+async function loadTracePayStatus() {
+  if (!ST_LIVE_BADGE) return;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const res = await fetch("https://api.aidodo.kr/v1/platform/trace/pay/config", {
+      signal: ctrl.signal,
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    stStatus = await res.json();
+  } catch (err) {
+    stStatus = { offline: true };
+  }
+  renderTracePayStatus();
+}
+
+function renderTracePayStatus() {
+  if (!ST_LIVE_BADGE || !ST_LIVE_TEXT || !stStatus) return;
+  if (stStatus.offline) {
+    ST_LIVE_BADGE.className = "badge st-badge-off";
+    ST_LIVE_BADGE.textContent = tr("stLiveOffB", "상태 확인 실패");
+    ST_LIVE_TEXT.textContent = tr(
+      "stLiveOffT",
+      "지금은 정산 원장 상태를 읽지 못했습니다. 아래 요율·정산 흐름은 계약 전 기준값입니다."
+    );
+    return;
+  }
+  const pg = stStatus.pg || {};
+  const rates = Array.isArray(stStatus.rates) ? stStatus.rates : [];
+  const payRate = rates.find((r) => r.key === "domestic_pay");
+  if (pg.connected) {
+    ST_LIVE_BADGE.className = "badge st-badge-ok";
+    ST_LIVE_BADGE.textContent = tr("stLiveOnB", "PG 연동 중");
+    ST_LIVE_TEXT.textContent = tr(
+      "stLiveOnT",
+      "결제 확인을 받으면 원장이 결제 대기 → 결제 완료로 넘어가고, 정산 명세서 지급으로 정산 완료가 됩니다."
+    );
+    return;
+  }
+  ST_LIVE_BADGE.className = "badge st-badge-warn";
+  ST_LIVE_BADGE.textContent = tr("stLiveQueueB", "PG 미연동 · 에스크로 기록 단계");
+  const rateNote = payRate ? " · " + tr("stLiveRate", "국내 정산 이용료") + " " + payRate.ratePct + "%" : "";
+  ST_LIVE_TEXT.textContent =
+    tr(
+      "stLiveQueueT",
+      "지금은 카드 결제(PG)를 붙이지 않았습니다. 결제는 일어나지 않고, 실행 기록(TRACE)과 정산 예정액만 에스크로로 쌓입니다."
+    ) + rateNote;
+}
+
+if (langSelect) langSelect.addEventListener("change", () => renderTracePayStatus());
+loadTracePayStatus();

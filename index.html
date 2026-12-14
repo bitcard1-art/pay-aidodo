@@ -93,7 +93,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261213lang">
+<link rel="stylesheet" href="assets/pay.css?v=20261214settle">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -115,6 +115,7 @@
       <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
       <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
       <a href="#engine" data-i18n="navEngine">엔진</a>
+      <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
       <a href="#platforms" data-i18n="navPlatforms">연동</a>
     </nav>
     <label class="lang-dd" title="언어 선택 · Language">
@@ -917,6 +918,99 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </section>
 
+<!-- ============ SETTLEMENT × TRACE ============ -->
+<section class="sec soft" id="settle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="stKicker">정산 · TRACE</span>
+      <h2 class="sec-h" data-i18n="stH">수수료율은 한 곳에,<br>정산은 원장과 함께 남습니다</h2>
+      <p class="sec-lead" data-i18n="stLead">AIDODO Pay의 정산은 <b>실행 기록(TRACE)</b>과 <b>과금·정산 원장(PAY)</b>을 한 줄에서 대조합니다. AI 비서가 대신 실행한 예약·견적·상담은 누가 시켰고 누가 승인했는지, 얼마가 정산 예정인지 함께 남습니다. 수수료율은 아래 한 표가 기준이며, 정산 엔진의 최종 금액과 1원 단위로 맞춰집니다.</p>
+    </div>
+
+    <div class="st-live reveal" id="stLive" aria-live="polite">
+      <span class="badge" id="stLiveBadge" data-i18n="stLiveBadge">PG 연동 상태 확인 중…</span>
+      <span id="stLiveText" data-i18n="stLiveText">정산 원장 API(api.aidodo.kr)에서 지금 상태를 읽어옵니다.</span>
+    </div>
+
+    <div class="tbl-wrap reveal" style="margin-top:18px">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th data-i18n="stThKind">구분</th>
+            <th data-i18n="stThRate">수수료율</th>
+            <th data-i18n="stThBill">청구 방식</th>
+            <th data-i18n="stThSettle">정산 예정액</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="stR1k">국내 정산 이용료</td>
+            <td class="price"><b>0.5%</b><small data-i18n="stR1s">정산 완료 건 기준</small></td>
+            <td data-i18n="stR1b">월말 별도 인보이스 (자금에서 차감하지 않음)</td>
+            <td data-i18n="stR1d">거래액 그대로</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="stR2k">B2B 중개 성사 수수료</td>
+            <td class="price"><b>6%</b><small data-i18n="stR2s">계약으로 5~7% 확정</small></td>
+            <td data-i18n="stR2b">성사 금액 기준 별도 청구</td>
+            <td data-i18n="stR2d">성사 금액 그대로</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="stR3k">PRO 상담·건당 거래</td>
+            <td class="price"><b>15%</b><small data-i18n="stR3s">전문가가 정한 상담료에서 차감</small></td>
+            <td data-i18n="stR3b">수취인 몫에서 차감</td>
+            <td data-i18n="stR3d">거래액 − 수수료</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="stR4k">BPO 업무 정산</td>
+            <td class="price"><b data-i18n="stR4v">콜당 900~1,500원</b><small data-i18n="stR4s">산출물 단가로 계약</small></td>
+            <td data-i18n="stR4b">산출물 단위 별도 청구</td>
+            <td data-i18n="stR4d">금액 확정 전에는 0원</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sim-note" style="margin-top:12px" data-i18n="stRateNote">표시 요율은 확정된 값(0.5%·15%)과 계약 전 기준값(6%·BPO 단가)을 구분해 적었습니다. 실제 수수료는 계약 조건으로 최종 확정됩니다.</p>
+
+    <div class="grid g4 reveal" style="margin-top:26px">
+      <div class="card">
+        <span class="badge" data-i18n="stS1b">승인 대기</span>
+        <h3 data-i18n="stS1h">사람이 승인해야 넘어갑니다</h3>
+        <p data-i18n="stS1p">AI가 만든 예약·견적·상담은 승인 대기로 멈춥니다. 승인자가 확인하면 에스크로로 넘어가고, 그 승인자와 사유가 원장에 남습니다.</p>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="stS2b">에스크로</span>
+        <h3 data-i18n="stS2h">결제·정산 대기 큐</h3>
+        <p data-i18n="stS2p">공급가·수수료율·정산 예정액을 원장에 잡아 둡니다. 카드 PG 연동 전에는 이 상태로만 쌓이고, 실제 자금은 오가지 않습니다.</p>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="stS3b">정산 완료</span>
+        <h3 data-i18n="stS3h">명세서 지급으로 끝납니다</h3>
+        <p data-i18n="stS3p">정산 명세서가 지급되면 같은 줄이 정산 완료로 바뀝니다. gross → 수수료 → 세무 → 실지급액이 원장과 1원 단위로 맞습니다.</p>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="stS4b">취소</span>
+        <h3 data-i18n="stS4h">취소는 사유와 함께</h3>
+        <p data-i18n="stS4p">정산 전이면 사유를 남기고 취소합니다. 연결된 과금 이벤트도 함께 취소되어 두 번 청구되지 않습니다. 지급이 끝난 건은 명세서를 먼저 취소합니다.</p>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:34px;margin-bottom:14px">
+      <h2 class="sec-h" style="font-size:28px" data-i18n="stFlowH">업무 완료에서 정산까지 7단계</h2>
+    </div>
+    <ol class="flow reveal" style="list-style:none;padding:0;margin:0">
+      <li><span class="st">01</span><span class="tt" data-i18n="stF1t">업무 완료</span><span class="dd" data-i18n="stF1d">예약·견적·상담 종료</span></li>
+      <li><span class="st">02</span><span class="tt" data-i18n="stF2t">과금 이벤트</span><span class="dd" data-i18n="stF2d">공급가·수수료·수취인 몫 기록</span></li>
+      <li><span class="st">03</span><span class="tt" data-i18n="stF3t">배분 실행</span><span class="dd" data-i18n="stF3d">수취인 × 통화별 묶음</span></li>
+      <li><span class="st">04</span><span class="tt" data-i18n="stF4t">명세서 발행</span><span class="dd" data-i18n="stF4d">개인 3.3% · 사업자 VAT 10%</span></li>
+      <li><span class="st">05</span><span class="tt" data-i18n="stF5t">지급 확정</span><span class="dd" data-i18n="stF5d">계좌 없으면 보류(hold)</span></li>
+      <li><span class="st">06</span><span class="tt" data-i18n="stF6t">0.5% 청구</span><span class="dd" data-i18n="stF6d">월말 별도 인보이스</span></li>
+      <li><span class="st">07</span><span class="tt" data-i18n="stF7t">TRACE</span><span class="dd" data-i18n="stF7d">승인자·사유·해시 체인</span></li>
+    </ol>
+    <p class="sim-note" style="margin-top:14px" data-i18n="stAdminNote">정산 대조 화면은 관리자 전용입니다 — <a href="https://cloud.aidodo.kr/admin/#trace">cloud.aidodo.kr/admin/#trace</a> (TRACE × PAY) · <a href="https://cloud.aidodo.kr/admin/#settlement">정산 · 배분</a>. 회원은 계정 화면에서 내 정산 명세서와 정산 계좌를 확인합니다.</p>
+  </div>
+</section>
+
 <!-- ============ PLATFORMS ============ -->
 <section class="sec" id="platforms">
   <div class="container">
@@ -1151,6 +1245,7 @@ intent.entity;     // "KR"</code></pre>
         <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
         <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
         <a href="#engine" data-i18n="navEngine">엔진</a>
+        <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
         <a href="#inquiry" data-i18n="navCta">도입 문의</a>
         <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
       </div>
@@ -1172,8 +1267,8 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261213lang"></script>
-<script type="module" src="assets/pay.js?v=20261213lang"></script>
+<script src="assets/pay-en.js?v=20261214settle"></script>
+<script type="module" src="assets/pay.js?v=20261214settle"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script>
 /* 로그인 버튼 글자 라벨 — 좁은 화면(430px 이하)에서도 '로그인'을 유지한다 (T06) */
