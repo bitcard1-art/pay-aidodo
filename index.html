@@ -93,7 +93,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261214settle">
+<link rel="stylesheet" href="assets/pay.css?v=20261214settleb">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -933,7 +933,7 @@ intent.entity;     // "KR"</code></pre>
     </div>
 
     <div class="tbl-wrap reveal" style="margin-top:18px">
-      <table class="tbl">
+      <table class="tbl tbl-settle">
         <thead>
           <tr>
             <th data-i18n="stThKind">구분</th>
@@ -945,27 +945,27 @@ intent.entity;     // "KR"</code></pre>
         <tbody>
           <tr>
             <td class="rowh" data-i18n="stR1k">국내 정산 이용료</td>
-            <td class="price"><b>0.5%</b><small data-i18n="stR1s">정산 완료 건 기준</small></td>
-            <td data-i18n="stR1b">월말 별도 인보이스 (자금에서 차감하지 않음)</td>
-            <td data-i18n="stR1d">거래액 그대로</td>
+            <td class="price" data-label="수수료율"><b>0.5%</b><small data-i18n="stR1s">정산 완료 건 기준</small></td>
+            <td data-label="청구 방식" data-i18n="stR1b">월말 별도 인보이스 (자금에서 차감하지 않음)</td>
+            <td data-label="정산 예정액" data-i18n="stR1d">거래액 그대로</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="stR2k">B2B 중개 성사 수수료</td>
-            <td class="price"><b>6%</b><small data-i18n="stR2s">계약으로 5~7% 확정</small></td>
-            <td data-i18n="stR2b">성사 금액 기준 별도 청구</td>
-            <td data-i18n="stR2d">성사 금액 그대로</td>
+            <td class="price" data-label="수수료율"><b>6%</b><small data-i18n="stR2s">계약으로 5~7% 확정</small></td>
+            <td data-label="청구 방식" data-i18n="stR2b">성사 금액 기준 별도 청구</td>
+            <td data-label="정산 예정액" data-i18n="stR2d">성사 금액 그대로</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="stR3k">PRO 상담·건당 거래</td>
-            <td class="price"><b>15%</b><small data-i18n="stR3s">전문가가 정한 상담료에서 차감</small></td>
-            <td data-i18n="stR3b">수취인 몫에서 차감</td>
-            <td data-i18n="stR3d">거래액 − 수수료</td>
+            <td class="price" data-label="수수료율"><b>15%</b><small data-i18n="stR3s">전문가가 정한 상담료에서 차감</small></td>
+            <td data-label="청구 방식" data-i18n="stR3b">수취인 몫에서 차감</td>
+            <td data-label="정산 예정액" data-i18n="stR3d">거래액 − 수수료</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="stR4k">BPO 업무 정산</td>
-            <td class="price"><b data-i18n="stR4v">콜당 900~1,500원</b><small data-i18n="stR4s">산출물 단가로 계약</small></td>
-            <td data-i18n="stR4b">산출물 단위 별도 청구</td>
-            <td data-i18n="stR4d">금액 확정 전에는 0원</td>
+            <td class="price" data-label="수수료율"><b data-i18n="stR4v">콜당 900~1,500원</b><small data-i18n="stR4s">산출물 단가로 계약</small></td>
+            <td data-label="청구 방식" data-i18n="stR4b">산출물 단위 별도 청구</td>
+            <td data-label="정산 예정액" data-i18n="stR4d">금액 확정 전에는 0원</td>
           </tr>
         </tbody>
       </table>
@@ -998,7 +998,7 @@ intent.entity;     // "KR"</code></pre>
     <div class="sec-head reveal" style="margin-top:34px;margin-bottom:14px">
       <h2 class="sec-h" style="font-size:28px" data-i18n="stFlowH">업무 완료에서 정산까지 7단계</h2>
     </div>
-    <ol class="flow reveal" style="list-style:none;padding:0;margin:0">
+    <ol class="flow seven reveal" style="list-style:none;padding:0;margin:0">
       <li><span class="st">01</span><span class="tt" data-i18n="stF1t">업무 완료</span><span class="dd" data-i18n="stF1d">예약·견적·상담 종료</span></li>
       <li><span class="st">02</span><span class="tt" data-i18n="stF2t">과금 이벤트</span><span class="dd" data-i18n="stF2d">공급가·수수료·수취인 몫 기록</span></li>
       <li><span class="st">03</span><span class="tt" data-i18n="stF3t">배분 실행</span><span class="dd" data-i18n="stF3d">수취인 × 통화별 묶음</span></li>
