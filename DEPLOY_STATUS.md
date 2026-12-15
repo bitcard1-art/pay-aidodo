@@ -1,5 +1,12 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-15 — 운영 담당·문의 창구를 문서아 본부장으로 (커밋 `b2712bb`)
+
+- **담당**: 문서아 · **GEO AI검색·플랫폼 기술 본부장 (23년 차)** · 판크 명함 https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp · godori@aidodo.kr
+- **교체 범위**: 문의 메일 `ydlee@krsys.net` → `godori@aidodo.kr` 7개 파일(index·terms·privacy·404·pay.js·pay-en.js·llms.txt — 폼 대체·오류 문구·JSON-LD 이메일 포함), 판크 카드 4곳(사진 `assets/munseoa-panc.jpg`·이름 문서아·직함 「GEO AI검색·플랫폼 기술 본부장 · 23년 차」, 히어로 CTA·바로 연결 라벨 「문서아 · … AI 명함」), 푸터 「운영 책임 문서아 — GEO AI검색·플랫폼 기술 본부장 · 판크 명함 · godori@aidodo.kr」, 개인정보 보호책임자(privacy·terms), llms.txt 운영 주체.
+- **유지**: 법적 사업자 정보(주식회사 케이알시스 · 대표이사 이영도 · 사업자등록번호 · 주소 · 대표전화).
+- **라이브 검증(2026-12-15)**: `/`·`/privacy.html`·`/terms.html` × 1440×900·390×844 = **6회 로드 전부 200 · 콘솔 에러 0 · 페이지 가로 넘침 0px**(390에서 수수료 표는 표 내부 스크롤). 판크 카드·연결 목록에 문서아 본부장 노출, EN 전환 시 「Operated by Moon Seo-a — head of the GEO AI Search & Platform Technology Division」 표시, `ydlee@krsys.net` 잔존 0건.
+
 ## 2026-12-14 — 정산 · TRACE 섹션 (커밋 d8f5a31 → 폴리시)
 
 - **새 섹션 `#settle`** (`수수료율은 한 곳에, 정산은 원장과 함께 남습니다`): 정산을 실행 기록(TRACE)과 과금·정산 원장(PAY)의 대조로 설명하고, ① 수수료율 표 ② 정산 4상태(승인 대기·에스크로·정산 완료·취소) ③ 업무 완료 → 정산 7단계 흐름 ④ 관리자 대조 화면 링크를 담았다.
