@@ -623,7 +623,7 @@ function showMailFallback(d) {
     "",
     `보낸 곳: ${location.href}`,
   ].join("\n");
-  fallbackLink.href = `mailto:ydlee@krsys.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  fallbackLink.href = `mailto:godori@aidodo.kr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   fallbackEl.hidden = false;
 }
 
@@ -711,20 +711,20 @@ if (form) {
         if (r.status === 201 || r.status === 200) {
           showResult(r.body && r.body.id ? r.body.id : null);
         } else if (r.status === 429) {
-          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
           showMailFallback(d);
         } else if (r.status === 400) {
           const fields = (r.body && r.body.fields) || {};
           if (fields.email) showErr(tr("errEmail", "이메일 주소를 확인해 주세요."));
           else if (fields.company) showErr(tr("errRequired", "회사명과 이메일을 입력해 주세요."));
-          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
         } else {
-          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
           showMailFallback(d);
         }
       })
       .catch(() => {
-        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
         showMailFallback(d);
       })
       .then(() => {
