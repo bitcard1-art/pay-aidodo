@@ -769,7 +769,8 @@ table.tbl.tbl-wide{min-width:780px;}
    정산 · TRACE (settlement × trace) — 7단계 흐름 · PG 준비 상태
    ============================================================ */
 .st-live{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);font-size:13.5px;line-height:1.65;color:var(--slate);}
-.st-live .badge{flex:0 0 auto;}
+.st-live .badge{flex:0 0 auto;max-width:100%;white-space:normal;line-height:1.45;text-align:left;}
+.st-live #stLiveText{flex:1 1 220px;min-width:0;}
 .st-badge-warn{background:#FFF4E0;color:#9A5B00;}
 .st-badge-ok{background:#E6F6EC;color:#1B7A46;}
 .st-badge-off{background:#EEF1F6;color:#4C5B75;}
