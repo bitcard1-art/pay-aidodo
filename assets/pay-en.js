@@ -13,6 +13,7 @@ window.PAY_EN = {
   navFee: "Fees",
   navX402: "x402",
   navRoutes: "Routing",
+  navPartners: "Partners",
   navEntities: "Entities",
   navLegal: "Compliance",
   navEngine: "Engine",
@@ -20,17 +21,22 @@ window.PAY_EN = {
   navCta: "Talk to us",
   navAccount: "Account",
 
+  /* reference-implementation status band (2026-12-17) */
+  refBadge: "Reference · pilot (mock)",
+  refTx: "<b>Reference implementation · real-money payment goes live after partner contracts (not available now)</b> — the payment engine and fee calculator on this site are a published reference implementation, and no payment or settlement partner is under contract yet, so no real funds move today.",
+  refCta: "See partner status →",
+
   /* hero */
-  heroEyebrow: "KRSYS Inc. · B2B payment orchestration SaaS",
-  heroH: "We never hold the money.<br>One invoice, routed<br><em>to the right rail</em>",
+  heroEyebrow: "KRSYS Inc. · B2B payment orchestration SaaS · reference implementation",
+  heroH: "We never hold the money.<br>We design the right rail<br><em>for each invoice</em>",
   heroLead:
-    "AIDODO Pay is software that connects a B2B invoice or payment link to a <strong>licensed payment and settlement partner</strong>. Domestic Korean deals go to KRW bank transfer, tax invoice or a licensed Korean PG; overseas buyers settle in KRW through a licensed partner; overseas-to-overseas deals go through the Hong Kong entity's Stripe Hong Kong, Airwallex or Statrys rails. <strong>The partner takes, holds, converts and transmits the funds. AIDODO keeps the invoice, the routing, the status and the audit record.</strong>",
+    "AIDODO Pay is software designed to connect a B2B invoice or payment link to a <strong>licensed payment and settlement partner</strong>: Korean deals to KRW transfer, tax invoice or a licensed Korean PG, overseas buyers to a licensed partner's KRW payout, overseas-to-overseas deals to Stripe Hong Kong, Airwallex or Statrys. <strong>What is published today is a reference implementation, and no partner contract is signed yet, so no real payment or settlement takes place now.</strong> The 0.5% shown is AIDODO's own orchestration fee only — not the total cost — and partner fees (card network, PG, cross-border remittance) are charged separately.",
   btnFee: "Try the fee comparison",
   btnInquiry: "Start an inquiry",
   btnPanc: "Ask through the PANC card ↗",
-  liveB: "Current status — reference implementation",
-  liveTx: "The payment engine and fee calculator on this site are a published reference implementation. Real payment and settlement switch on only after a licensed partner contract and credentials are connected; until then no real funds move.",
-  liveCta: "See the operating conditions →",
+  liveB: "Current status — reference implementation · real-money payment goes live after partner contracts (not available now)",
+  liveTx: "The payment engine and fee calculator on this site are a published reference implementation. Real-money payment switches on only after a licensed partner contract and credentials are connected, and no partner is under contract yet, so no real funds move until then.",
+  liveCta: "See partner status →",
   heroNote: "The PANC card is open 24/7 · email <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a> · <a href=\"tel:+82215447668\">+82-2-1544-7668</a>",
   hcKicker: "One invoice, three settlement lines",
   hcTitle: "Korea entity · Hong Kong entity · licensed partners",
@@ -43,6 +49,7 @@ window.PAY_EN = {
   hc3t: "Human approval line",
   hc3d: "Refunds and manual settlement never run unattended",
   hcFlow: "<b>Path</b> invoice → routing → partner payment and settlement → webhook verification → TRACE record",
+  hcStatus: "<b>Status</b> reference implementation · 0 partners under contract → <a href=\"#partners\">partner status</a>",
 
   f1k: "Customer funds held",
   f1v: "None<small>Non-custodial · the licensed partner settles</small>",
@@ -74,9 +81,9 @@ window.PAY_EN = {
   pl3h: "x402<span class=\"pl-en\">&nbsp;AI payment standard</span>",
   pl3p:
     "<b>A standard that lets an AI pay per call when it calls an API without a person.</b> It is not the card a person taps in a shop; it is the micropayment attached to lookup and verification calls.",
-  pl4h: "0.5% fee<span class=\"pl-en\">&nbsp;the only AIDODO fee</span>",
+  pl4h: "0.5% fee<span class=\"pl-en\">&nbsp;AIDODO's own fee</span>",
   pl4p:
-    "<b>The only fee AIDODO charges.</b> It applies only to settled transactions, is never taken out of customer funds, and is invoiced separately at month end. The document listing those settled items is the <b>settlement statement</b>.",
+    "<b>The fee AIDODO charges directly.</b> It applies only to settled transactions, is never taken out of customer funds, and is invoiced separately at month end. It is <b>not the total cost</b> — partner fees (card network, PG, cross-border remittance) are added on top. The document listing those settled items is the <b>settlement statement</b>.",
   plKrH: "Domestic KRW deal — partner fee + AIDODO 0.5%",
   plKr1: "Tax invoice: partner 0% → <b>0.5% all-in</b>",
   plKr2: "KRW bank transfer: partner 0.3% → <b>0.8% all-in</b>",
@@ -133,6 +140,7 @@ window.PAY_EN = {
   feeModeNote:
     "Two rails, one calculator — switch tabs between <b>B2B settlement</b> (monthly 0.5% invoice) and <b>AI micropayments</b> (x402 · Circle Nanopayments).",
   feePlainLink: "New to the terms? Read non-custodial · rail · x402 · 0.5% in plain words first →",
+  feeScope: "<b>What 0.5% covers</b> — 0.5% is <b>AIDODO's own orchestration fee</b> only and <b>not the total cost</b>. <b>Partner fees are charged separately</b> — card network, PG, cross-border remittance and receiving-account charges — so the amount a customer actually pays adds the partner cost on top. VAT is separate as well.",
   simTabsAria: "Calculator mode",
   tabB2B: "B2B settlement (monthly 0.5%)",
   tabMicro: "AI micropayments (x402)",
@@ -362,7 +370,7 @@ window.PAY_EN = {
   rt5c2: "<b>On hold</b> — opened after the licensed partner's compliance review",
   rt5c4: "USD fiat",
   rt5c5: "STABLECOIN_JURISDICTION_REVIEW",
-  routesNote: "Rates shown are the partner cost plus the AIDODO orchestration fee (0.5%). They are indicative proposals; penalties, FX spread and settlement timing are fixed in the partner contract.",
+  routesNote: "Rates shown are the partner cost plus the AIDODO orchestration fee (0.5%). They are indicative proposals; penalties, FX spread and settlement timing are fixed in the partner contract. The 0.5% is AIDODO's own fee only, not the total cost, and the routes in the table are the design baseline — today this is a reference implementation, so no real-money payment runs.",
 
   /* entities */
   entKicker: "Dual settlement entity",
@@ -370,21 +378,48 @@ window.PAY_EN = {
   entLead:
     "Two settlement entities share the same AIDODO Pay. A Korean payee is always handled by the Korean entity; overseas-to-overseas deals are handled by the Hong Kong entity as the global hub. In both cases AIDODO holds no funds.",
   ent1n: "AIDODO Korea entity",
-  ent1r: "Domestic payments and KRW settlement for overseas buyers",
+  ent1r: 'Domestic payments and KRW settlement for overseas buyers — <span class="st st-wait">pending integration · pre-contract</span>',
   ent1l1: "Domestic — tax invoice · KRW bank transfer · licensed Korean PG",
   ent1l2: "Overseas buyer — fiat settlement via Triple-A → KRW D+1 (partner 1.5% + AIDODO 0.5%)",
   ent1l3: "Secondary — foreign-exchange bank T/T, USD card",
   ent1l4: "Direct stablecoin receipt — not offered (KR_DIRECT_CRYPTO_BLOCKED)",
   ent2n: "AIDODO Hong Kong entity (global hub)",
-  ent2r: "Overseas-to-overseas payments with USD and HKD settlement",
+  ent2r: 'Overseas-to-overseas payments with USD and HKD settlement — <span class="st st-wait">pending integration · pre-contract</span>',
   ent2l1: "Stripe Hong Kong — global card (partner 3.5%), USDC/USDT → USD/HKD (partner 1.1%)",
   ent2l2: "Airwallex — USD receiving account (1.0%)",
   ent2l3: "Statrys — USD receiving account (0.85%, automatic default)",
   ent2l4: "Stablecoin where Korea is a party — not opened through the Hong Kong entity either",
   ent2fee:
-    "Every settled overseas transaction carries the AIDODO orchestration fee of 0.5%, invoiced monthly and never deducted from funds.",
+    "Every settled overseas transaction carries the AIDODO orchestration fee of 0.5%, invoiced monthly and never deducted from funds. The 0.5% is AIDODO's own fee; partner costs are charged separately.",
   entCallout:
     "<b>The entity is recorded on the payment intent.</b> The engine writes KR or HK into the <code>entity</code> field and pins a Korean payee to KR regardless of the request, so an audit can tell which entity settled which payment.",
+
+  /* partner status */
+  ptKicker: "Partner status",
+  ptH: "0 partners under contract —<br>everything else is pending",
+  ptLead: "Payment and settlement are performed by a licensed partner in its own name and its own account. Below is the contract status as of 17 December 2026, with <b>under contract</b> and <b>pending contract or integration</b> shown apart. On any route without a signed partner, <b>no real-money payment runs</b> — today this is a reference implementation.",
+  ptDoneK: "Under contract",
+  ptDoneD: "No partner is live for real-money payment or settlement yet.",
+  ptWaitK: "Pending · integration",
+  ptWaitD: "Before contract and credentials — rates and settlement timing are fixed in the contract.",
+  ptTh1: "Partner",
+  ptTh2: "Role",
+  ptTh3: "Contract status",
+  ptTh4: "Real-money payment",
+  ptR1c1: "Korean card PG",
+  ptR1c2: "Domestic card payment and acquiring",
+  ptR2c1: "Korean KRW transfer · tax invoice (bank)",
+  ptR2c2: "KRW deposit and settlement",
+  ptR3c1: "Foreign-exchange bank T/T",
+  ptR3c2: "Overseas remittance and KRW conversion",
+  ptR4c2: "KRW payout (D+1) for overseas buyer payments",
+  ptR5c2: "Global card · USDC/USDT → USD/HKD settlement",
+  ptR6c2: "USD receiving account",
+  ptR7c2: "USD receiving account (automatic default)",
+  ptR8c2: "AI micropayments (Hong Kong entity overseas rail only)",
+  ptWaitTag: "Pending · integration",
+  ptNoTag: "Not available (pre-contract)",
+  ptNote: "Status as of 17 December 2026. When a partner contract completes, that row turns into <b>under contract</b> and real-money payment starts on that route. Until then this site is a reference implementation (pilot · mock): no payment takes place and only pending payment and settlement states are recorded in the ledger.",
 
   /* legal */
   legalKicker: "Compliance",
@@ -427,7 +462,7 @@ window.PAY_EN = {
   engKicker: "Engine",
   engH: "The orchestration core<br>is proven by tests",
   engLead:
-    "Behind the site is a standalone Node.js package, <code>work/pay-aidodo/engine</code>. Payment intents, routing, webhooks, TRACE and PPR are implemented without external dependencies, and all 102 <code>npm test</code> cases pass. Partner adapters fail closed without credentials.",
+    "Behind the site is a standalone Node.js package, <code>work/pay-aidodo/engine</code>. Payment intents, routing, webhooks, TRACE and PPR are implemented without external dependencies, and all 102 <code>npm test</code> cases pass. Partner adapters fail closed without credentials. This engine is a <b>reference implementation</b>; real settlement goes live once the partner contracts and credentials are connected.",
   eng1h: "Routing looks at the law first",
   eng1p: "If Korea is a party, crypto rails are removed from the candidate list — even when the preference is stablecoin — and the adapter layer checks again.",
   eng2h: "Webhooks are verified on the raw body",
@@ -443,7 +478,7 @@ window.PAY_EN = {
   pfKicker: "Integrations",
   pfH: "Four AIDODO platforms,<br>one payment engine",
   pfLead:
-    "Each product bills differently: a diagnostic report is a one-off invoice, B2B carries FOB brokerage fees and escrow terms, cloud is a monthly subscription and BPO is monthly managed settlement. The engine takes the platform code and applies the same routing rules.",
+    "Each product bills differently: a diagnostic report is a one-off invoice, B2B carries FOB brokerage fees and escrow terms, cloud is a monthly subscription and BPO is monthly managed settlement. The engine takes the platform code and applies the same routing rules. Today this is a reference implementation, so no payment actually takes place on these integrations either — only ledger states are recorded.",
   pf1h: "AX diagnostic",
   pf1d: "One-off invoice of KRW 400,000–1,500,000; the report follows payment.",
   pf1a: "Open site ↗",
@@ -459,7 +494,9 @@ window.PAY_EN = {
 
   /* faq */
   faqKicker: "FAQ",
-  faqH: "Six things to check first",
+  faqH: "Seven things to check first",
+  q0: "Can I actually pay right now?",
+  a0: "No. This is currently a <b>reference implementation (pilot · mock)</b> stage and no payment or settlement partner is under contract, so <b>no real-money payment or settlement takes place</b>. The payment engine, fee calculator and ledger are a published reference implementation; real-money payment starts on each route once its partner contract and integration are complete. The 0.5% shown is AIDODO's own orchestration fee only, not the total cost — partner fees such as card network, PG and cross-border remittance are charged separately.",
   q1: "Can a Korean company receive a trade payment in stablecoin?",
   a1: "No. Under the amended Foreign Exchange Transactions Act in force 3 December 2026, trade payments cannot be received or converted directly in stablecoin. For a Korean payee the engine routes only KRW bank transfer, tax invoice, a licensed Korean PG, or for overseas buyers licensed-partner KRW settlement (D+1) and a bank T/T.",
   q2: "Does AIDODO hold customer money?",
@@ -469,7 +506,7 @@ window.PAY_EN = {
   q4: "Are the displayed fees final?",
   a4: "No. Rates on the site and in the engine are proposals and estimates; the actual fee is fixed by the licensed partner contract. In a quote we confirm partner terms together with currency and settlement timing.",
   q5: "How is the AIDODO Pay fee (0.5%) charged?",
-  a5: "AIDODO Pay never deducts its fee from customer funds. Settlement is performed by the licensed partner in its own name, and AIDODO issues a separate <b>monthly SaaS orchestration fee invoice (0.5%) on settled transactions</b>. The calculator's total is the partner cost (for example Triple-A 1.5%, Stripe HK card 3.5%, USDC→USD 1.1%) plus the AIDODO fee of 0.5%.",
+  a5: "AIDODO Pay never deducts its fee from customer funds. Settlement is performed by the licensed partner in its own name, and AIDODO issues a separate <b>monthly SaaS orchestration fee invoice (0.5%) on settled transactions</b>. The 0.5% is <b>AIDODO's own fee only and not the total cost</b>; the calculator's total is the partner cost (for example Triple-A 1.5%, Stripe HK card 3.5%, USDC→USD 1.1%) plus the AIDODO fee of 0.5%.",
   q6: "How can an AI agent pay less than a cent?",
   a6: "With x402 (the HTTP 402 standard) or Circle Nanopayments. This is not a payment a person makes in a shop: it is the rail where <b>an AI agent pays per call when it looks up, verifies or calls an API with no person involved</b>. x402 gives 1,000 free settlements each month, then $0.001 per settlement in USDC on Base or Solana, with a $0.001 minimum. Circle Nanopayments settles in batches with no gas and a $0.000001 minimum. Human payments keep the existing card, Korean PG and licensed-partner rails. Neither rail is opened for a Korean payee or Korean business (KR_DIRECT_CRYPTO_BLOCKED): those are routed to prepaid credits with monthly 0.5% settlement, or to a licensed Korean PG.",
 
@@ -610,16 +647,16 @@ window.PAY_EN = {
   stLiveOnB: "PG connected",
   stLiveOnT:
     "Once a payment confirmation arrives, the row moves from payment pending to payment complete, and paid statements move it to settled.",
-  stLiveQueueB: "No card PG yet · escrow record only",
+  stLiveQueueB: "Reference implementation · pre-contract — no real-money payment",
   stLiveQueueT:
-    "Card payment (PG) is not connected. No payment is taken; only the audit record (TRACE) and the amount due to settle are kept as escrow.",
+    "This is a reference implementation (pilot) stage: no card PG is connected. Real-money payment goes live once the partner contracts are completed; until then no payment is taken and only the audit record (TRACE) and the amount due to settle are kept as escrow.",
   stLiveRate: "Domestic settlement fee",
   stThKind: "Type",
   stThRate: "Rate",
   stThBill: "How it is billed",
   stThSettle: "Amount to settle",
   stR1k: "Domestic settlement fee",
-  stR1s: "Per settled transaction",
+  stR1s: "AIDODO's own fee · not the total cost<br>per settled transaction",
   stR1b: "Separate monthly invoice (never deducted from funds)",
   stR1d: "The transaction amount as is",
   stR2k: "B2B brokerage success fee (borne by the manufacturer)",
@@ -636,7 +673,7 @@ window.PAY_EN = {
   stR4b: "Net margin shared 50:50 · monthly flat rate invoiced separately",
   stR4d: "50% of net margin (monthly flat rate: the contracted amount)",
   stRateNote:
-    "Fixed values (domestic 0.5%, PRO platform 40% with the expert receiving 60%, BPO joint business 50:50 of net margin) are shown apart from values set by contract (B2B brokerage success fee 5–7% of the FOB contract value, agreed per item and volume; BPO monthly flat rate). The B2B brokerage success fee is borne by the Korean manufacturer (exporter), with no separate fee to the buyer, and is charged when payment is received and the deal closes. The final fee is fixed by the contract.",
+    "Fixed values (domestic 0.5%, PRO platform 40% with the expert receiving 60%, BPO joint business 50:50 of net margin) are shown apart from values set by contract (B2B brokerage success fee 5–7% of the FOB contract value, agreed per item and volume; BPO monthly flat rate). The domestic 0.5% is <b>AIDODO's own orchestration fee only and not the total cost</b>; partner fees such as card network, PG and cross-border remittance are charged separately. The B2B brokerage success fee is borne by the Korean manufacturer (exporter), with no separate fee to the buyer, and is charged when payment is received and the deal closes. The final fee is fixed by the contract.",
   stS1b: "Awaiting approval",
   stS1h: "A person approves before it moves",
   stS1p:

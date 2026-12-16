@@ -807,12 +807,12 @@ function renderTracePayStatus() {
     return;
   }
   ST_LIVE_BADGE.className = "badge st-badge-warn";
-  ST_LIVE_BADGE.textContent = tr("stLiveQueueB", "PG 미연동 · 에스크로 기록 단계");
+  ST_LIVE_BADGE.textContent = tr("stLiveQueueB", "참조 구현 · 파트너 계약 전 — 실자금 결제 불가");
   const rateNote = payRate ? " · " + tr("stLiveRate", "국내 정산 이용료") + " " + payRate.ratePct + "%" : "";
   ST_LIVE_TEXT.textContent =
     tr(
       "stLiveQueueT",
-      "지금은 카드 결제(PG)를 붙이지 않았습니다. 결제는 일어나지 않고, 실행 기록(TRACE)과 정산 예정액만 에스크로로 쌓입니다."
+      "지금은 참조 구현(시범) 단계로 카드 결제(PG)를 붙이지 않았습니다. 파트너 계약 완료 후 실자금 결제가 가동되며, 그전에는 결제가 일어나지 않고 실행 기록(TRACE)과 정산 예정액만 에스크로로 쌓입니다."
     ) + rateNote;
 }
 

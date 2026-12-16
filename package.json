@@ -5,7 +5,8 @@
   "description": "pay.aidodo.kr — static site for AIDODO Pay (non-custodial B2B payment orchestration). The browser modules in assets/ are ES modules; this file only declares that so Node can import them in tests.",
   "type": "module",
   "scripts": {
-    "test": "cd engine && npm test",
-    "sync-fees": "cd engine && npm run sync-fees"
+    "test": "node --test test/*.test.js && cd engine && npm test",
+    "sync-fees": "cd engine && npm run sync-fees",
+    "test:site": "node --test test/*.test.js"
   }
 }
