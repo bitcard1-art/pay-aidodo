@@ -1,5 +1,16 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-16 (4) — PRO 수수료율을 확정 기준(플랫폼 40% : 전문가 60%)으로 통일 (커밋 `1759f37`)
+
+정산 엔진·`pro.aidodo.kr`의 확정 기준(**전문가 60 : 플랫폼 40%**, 플랫폼 정산 수수료 40%)에 맞춰 정산·TRACE 요율표의 PRO 행과 고지 문장을 고쳤다. 직전 기록(2026-12-16 (3))에서 「범위 밖이라 그대로 두었다」고 적었던 `PRO 15%`가 이번 지시의 대상이다.
+
+- **기준 확인** — ① 정산 엔진 `FEE_KINDS.pro_market`(`b2b-aidodo-api/src/tracePay.js`) = `rate 0.4`, label 「PRO 상담·거래 정산 수수료 40% (전문가 60%)」, longLabel 「… 플랫폼 40% 차감, 전문가 60% 지급(2026-12-16 확정)」 ② 운영 API 실측 `GET https://api.aidodo.kr/v1/platform/trace/pay/config` → `pro_market 40%` ③ `pro.aidodo.kr` 라이브 「정산 비율 — 전문가 60% : 플랫폼 40% (정식 기준)」.
+- **수수료율 표(PRO 행)** — `15%` → **`40%`**, 보조 문구 `전문가가 정한 상담료에서 차감` → **`플랫폼 40% · 전문가 60% 지급`**, 정산 예정액 `거래액 − 수수료` → **`거래액의 60% (전문가 몫)`**. 청구 방식 `수취인 몫에서 차감`은 그대로(엔진 `billingMode: deducted`).
+- **아래 요율 고지 문장** — `PRO 15%` → **`PRO 플랫폼 40%(전문가 60%)`**.
+- **EN(`assets/pay-en.js`)** — `stR3s` 「Platform 40% · expert receives 60%」, `stR3d` 「The expert's 60% of the amount」, `stRateNote` 「… PRO platform 40% with the expert receiving 60% …」. 키 수 **566 → 566**(누락·추가 0, 스크립트 파싱 확인). 캐시 방지로 `?v=20261216fee`로 쿼리 갱신.
+- **연동 섹션 링크** — `결제 API` 행의 원시 Render 호스트 `https://b2b-aidodo-api.onrender.com/health` → **`https://api.aidodo.kr/health`**(표시 텍스트도 `api.aidodo.kr ↗`). `index.html` 내 `onrender` 잔존 0건(README·docs·이 기록의 과거 항목은 내부 문서라 그대로 둠).
+- **라이브 검증(2026-12-16, `https://pay.aidodo.kr/`)** — 1440×900·390×844 × KO/EN **4회 로드 전부 요청 200**, PRO 행 `40% / 플랫폼 40% · 전문가 60% 지급 / 거래액의 60% (전문가 몫)`(EN `40% / Platform 40% · expert receives 60% / The expert's 60% of the amount`), 고지 문장·`api.aidodo.kr/health` 링크 반영, **본문 내 `15%` 잔존 0건**, 콘솔 에러 0·페이지 에러 0. 390에서는 표가 행별 스택으로 읽히고 페이지 가로 넘침 0px. EN 1440은 헤더 CTA 「Talk to us」로 문서 폭 1476px(수정 전 커밋 `1759f37^` 로컬 렌더 1489px — 표 변경과 무관한 기존 헤더 이슈, 이번 범위 밖). 스크린샷 `screenshots/pro-fee-20261216/`.
+
 ## 2026-12-16 (3) — 수수료율 표기 통일: B2B는 「거래액 5~7%(품목·규모별 협의)」, BPO는 「공동사업 순마진 50:50(월정액형 별도)」
 
 대표 확정 기준(2026-12-16)에 맞춰 정산·TRACE 요율표의 B2B·BPO 행을 고쳤다. 국내 0.5%·PRO 15%는 이번 지시 범위 밖이라 값도 문구도 그대로 두었다.
