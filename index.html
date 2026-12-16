@@ -93,7 +93,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261214settleb">
+<link rel="stylesheet" href="assets/pay.css?v=20261217fee">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -950,10 +950,10 @@ intent.entity;     // "KR"</code></pre>
             <td data-label="정산 예정액" data-i18n="stR1d">거래액 그대로</td>
           </tr>
           <tr>
-            <td class="rowh" data-i18n="stR2k">B2B 중개 성사 수수료</td>
-            <td class="price" data-label="수수료율"><b>5~7%</b><small data-i18n="stR2s">거래액 기준 · 품목·규모별 협의</small></td>
-            <td data-label="청구 방식" data-i18n="stR2b">성사 금액 기준 별도 청구(건별 계약)</td>
-            <td data-label="정산 예정액" data-i18n="stR2d">성사 금액 그대로</td>
+            <td class="rowh" data-i18n="stR2k">B2B 중개 성사 수수료 (제조사 부담)</td>
+            <td class="price" data-label="수수료율"><b>5~7%</b><small data-i18n="stR2s">FOB 계약금액 기준 · 품목·규모별 협의<br>제조사(수출사) 부담 · 바이어 무료<br>대금 입금·성사 시 발생</small></td>
+            <td data-label="청구 방식" data-i18n="stR2b">성사(대금 입금) 시 제조사(수출사)에 별도 청구(건별 계약)</td>
+            <td data-label="정산 예정액" data-i18n="stR2d">성사 금액 그대로 (FOB 계약금액)</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="stR3k">PRO 상담·건당 거래</td>
@@ -970,7 +970,7 @@ intent.entity;     // "KR"</code></pre>
         </tbody>
       </table>
     </div>
-    <p class="sim-note" style="margin-top:12px" data-i18n="stRateNote">표시 요율은 확정된 값(국내 0.5%·PRO 플랫폼 40%(전문가 60%)·BPO 공동사업 순마진 50:50)과 계약으로 정하는 값(B2B 중개 거래액 5~7%는 품목·규모별 협의, BPO 월정액형)을 구분해 적었습니다. 실제 수수료는 계약 조건으로 최종 확정됩니다.</p>
+    <p class="sim-note" style="margin-top:12px" data-i18n="stRateNote">표시 요율은 확정된 값(국내 0.5%·PRO 플랫폼 40%(전문가 60%)·BPO 공동사업 순마진 50:50)과 계약으로 정하는 값(B2B 중개 성사 수수료는 FOB 계약금액 기준 5~7%로 품목·규모별 협의, BPO 월정액형)을 구분해 적었습니다. B2B 중개 성사 수수료는 한국 제조사(수출사)가 부담하며 바이어에게 별도 수수료가 없고, 대금 입금·성사 시 발생합니다. 실제 수수료는 계약 조건으로 최종 확정됩니다.</p>
 
     <div class="grid g4 reveal" style="margin-top:26px">
       <div class="card">
@@ -1268,7 +1268,7 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261216fee"></script>
+<script src="assets/pay-en.js?v=20261217fee"></script>
 <script type="module" src="assets/pay.js?v=20261214settle"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script>

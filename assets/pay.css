@@ -62,6 +62,12 @@ section[id]{scroll-margin-top:80px;}
 }
 .nav-links a:hover{background:var(--soft-2);color:var(--navy);}
 .nav-cta{margin-left:6px;flex:0 0 auto;}
+/* EN 1440px: nine English menu labels + account + CTA overflow the header by 36px — tighten spacing on narrow desktop EN only */
+@media (max-width:1500px){
+  html[lang="en"] .nav-inner{gap:12px;}
+  html[lang="en"] .nav-links a{padding:8px 7px;font-size:13px;}
+  html[lang="en"] .nav-cta{margin-left:2px;}
+}
 /* header account button · AIDODO unified account (cloud.aidodo.kr/account/) */
 .nav-account{
   display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;

@@ -622,10 +622,10 @@ window.PAY_EN = {
   stR1s: "Per settled transaction",
   stR1b: "Separate monthly invoice (never deducted from funds)",
   stR1d: "The transaction amount as is",
-  stR2k: "B2B brokerage success fee",
-  stR2s: "Of the deal value · agreed per item and volume",
-  stR2b: "Separate invoice on the closed deal amount (per-deal contract)",
-  stR2d: "The closed deal amount as is",
+  stR2k: "B2B brokerage success fee (borne by the manufacturer)",
+  stR2s: "Of the FOB contract value · agreed per item and volume<br>Borne by the manufacturer (exporter) · free for the buyer<br>Charged when payment is received and the deal closes",
+  stR2b: "Separate invoice to the manufacturer (exporter) on closing (payment received), per-deal contract",
+  stR2d: "The closed deal amount as is (FOB contract value)",
   stR3k: "PRO consultation / per-case",
   stR3s: "Platform 40% · expert receives 60%",
   stR3b: "Deducted from the payee's amount",
@@ -636,7 +636,7 @@ window.PAY_EN = {
   stR4b: "Net margin shared 50:50 · monthly flat rate invoiced separately",
   stR4d: "50% of net margin (monthly flat rate: the contracted amount)",
   stRateNote:
-    "Fixed values (domestic 0.5%, PRO platform 40% with the expert receiving 60%, BPO joint business 50:50 of net margin) are shown apart from values set by contract (B2B brokerage 5–7% of the deal value, agreed per item and volume; BPO monthly flat rate). The final fee is fixed by the contract.",
+    "Fixed values (domestic 0.5%, PRO platform 40% with the expert receiving 60%, BPO joint business 50:50 of net margin) are shown apart from values set by contract (B2B brokerage success fee 5–7% of the FOB contract value, agreed per item and volume; BPO monthly flat rate). The B2B brokerage success fee is borne by the Korean manufacturer (exporter), with no separate fee to the buyer, and is charged when payment is received and the deal closes. The final fee is fixed by the contract.",
   stS1b: "Awaiting approval",
   stS1h: "A person approves before it moves",
   stS1p:
