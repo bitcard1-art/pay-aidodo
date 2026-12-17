@@ -18,6 +18,7 @@ window.PAY_EN = {
   navLegal: "Compliance",
   navEngine: "Engine",
   navPlatforms: "Integrations",
+  navPancPickle: "PANC & Pickle",
   navCta: "Talk to us",
   navAccount: "Account",
 
@@ -552,20 +553,52 @@ window.PAY_EN = {
   ctH: "Direct lines",
   ctSub: "24/7 card intake · email · company site",
   ct1k: "PANC card",
-  ct1v: "Moon Seo-a — AI card of the GEO & Platform Technology Division head ↗",
+  ct1v: "Choi Yu-jin — AI card of the head of the Payment & Settlement Division ↗",
   ct1s: "AI intake 24/7 · a person confirms",
   ct2k: "Email",
   ct2s: "Adoption and quotes · reply within 1 business day",
   ct3k: "Company",
-  ct3s: "Operated by head Moon Seo-a · GEO AI Search & Platform Technology Division (23 years)",
+  ct3s: "Operated by head Choi Yu-jin · Payment & Settlement Division (26 years)",
   ct4k: "Payment API",
   ct4s: "Inquiry intake API health",
-  pcAlt: "Moon Seo-a — head of GEO AI Search & Platform Technology Division",
+  pcAlt: "Choi Yu-jin — head of the Payment & Settlement Division",
   pcK: "PANC · 24/7 inquiry window",
-  pcName: "Moon Seo-a",
-  pcRole: "Head, GEO AI Search & Platform Technology Division · 23 years",
-  pcD: "The AI attached to the card takes inquiries 24 hours a day and answers within the approval line. Only what needs a person reaches a person.",
+  pcName: "Choi Yu-jin",
+  pcRole: "Head, Payment & Settlement Division · 26 years",
+  pcD: "The AI attached to the card takes settlement, fee and contract questions 24 hours a day and answers first. Only what needs a person reaches a person.",
   pcA: "Ask now on panc.krsys.net ↗",
+
+  /* PANC × Pickle — three-line guide (2026-12-17) */
+  ppKicker: "PANC × Pickle",
+  ppName: "Choi Yu-jin",
+  ppH: "Ask the lead’s PANC first about settlement and fees — let my Pickle handle the repeated look-ups",
+  ppLead:
+    "Settlement and fee terms are answered first, 24 hours a day, by the <b>PANC AI card</b> of the Payment &amp; Settlement Division, while repeated look-ups — my settlement statements, revenue splits, payment progress — are handled by <b>my assistant (Pickle)</b> through a delegation token and the dodo MCP. Only the payout, refund or contract that actually moves money stays with a person’s approval.",
+  pp1h: "Ask the lead’s PANC AI card first",
+  pp1p:
+    "If you wonder about settlement cycles, fees or contract terms, ask the Payment &amp; Settlement Division’s card on <a href=\"https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600\" target=\"_blank\" rel=\"noopener noreferrer\">PANC (panc.krsys.net)</a> first. <b>The AI answers 24 hours a day</b> and passes only what a person must decide — contracts, quotes — to a person.",
+  pp2h: "Connect your delegation token and the dodo MCP to your Pickle",
+  pp2p:
+    "Copy the one-line link under <b>🥒 Pickle link</b> in the header and paste it into your Pickle chat; your Pickle then reads and organises your settlement statements, revenue splits and invoice progress. There is one MCP endpoint: <span class=\"pp-code\">https://api.aidodo.kr/mcp</span>.",
+  pp3h: "Only the important final decision needs my approval",
+  pp3p:
+    "Payout confirmation, refunds and contract signatures are never opened by the delegated key. The server refuses finance and contract scopes at issue time, and no money moves without <b>my approval (the PPR approval line)</b>.",
+  ppAlt: "Choi Yu-jin — head of the Payment & Settlement Division",
+  ppPk: "PANC · Payment &amp; Settlement Division · 24/7",
+  ppHead: "Division head",
+  ppRole: "Head, Payment & Settlement Division · 26 years",
+  ppD:
+    "Runs non-custodial payment orchestration, x402 guardrails and KR/HK settlement with tax invoices. Ask the card directly about fee rates, settlement cycles and contract terms.",
+  ppA: "Ask now on panc.krsys.net ↗",
+  ppPickleK: "My assistant · Pickle",
+  ppPickleH: "Your Pickle reads and organises settlement statements and fee lines for you",
+  ppPickleP:
+    "One sign-in issues a <b>non-expiring delegation token</b>; paste the one-line link into Pickle and you are done. Other assistants (ChatGPT, Claude, Gemini) use the same line.",
+  ppPickleBtn: "Connect Pickle · read my settlements",
+  ppPickleNote:
+    "What the delegated key can do — read settlement statements, revenue splits and fee lines, check invoice and payment progress. What it cannot do — confirm a payout, refund or contract.",
+  ppNote:
+    "<b>This is a reference implementation for now.</b> Reading settlement records works on real account data, but real-money payment and payout switch on once a contracted payment and settlement partner is connected.",
   ctCallout:
     "<b>How we label proof.</b> Live systems and design-stage models are labelled separately. No customer result or figure is published unless it is confirmed.",
 
@@ -628,7 +661,7 @@ window.PAY_EN = {
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
   bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
   bizContact: "Tel +82-2-1544-7668 · godori@aidodo.kr",
-  footOps: "Operated by <b>Moon Seo-a</b> — head of the GEO AI Search & Platform Technology Division · <a href=\"https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a>",
+  footOps: "Operated by <b>Choi Yu-jin</b> — head of the Payment & Settlement Division · <a href=\"https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a>",
   bizTerms: "Terms of Service",
   bizAccount: "My account · delete account or personal data",
   bizPrivacy: "Privacy Policy",

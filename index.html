@@ -40,7 +40,7 @@
       "founder": { "@type": "Person", "name": "Youngdo Lee", "jobTitle": "Founder & Chairman, KRSYS Inc." },
       "email": "godori@aidodo.kr",
       "areaServed": ["Korea", "Hong Kong", "Worldwide"],
-      "identifier": "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp"
+      "identifier": "https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600"
     },
     {
       "@type": "Service",
@@ -98,13 +98,64 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261217ref">
+<link rel="stylesheet" href="assets/pay.css?v=20261217rail">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
-<body>
+<body class="has-rail">
+
+<!-- ============ 좌측 테마 레일 (264px 고정 · 모바일에서는 ☰ 서랍) ============ -->
+<aside class="pay-rail" id="payRail" aria-label="결제·정산 메뉴 · Pay menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="#top" aria-label="AIDODO Pay — 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO</b><i>Pay · 정산·결제</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav" aria-label="결제·정산 메뉴 · Pay menu">
+    <div class="rail-grp">
+      <p class="rail-h">결제 구조<i>Rails &amp; routing</i></p>
+      <a class="rail-a" href="#plain" data-rail-spy><span>쉬운 설명</span><i>In plain words</i></a>
+      <a class="rail-a" href="#how" data-rail-spy><span>인보이스 → 경로</span><i>Architecture</i></a>
+      <a class="rail-a" href="#routes" data-rail-spy><span>라우팅 3 + 2</span><i>Routing</i></a>
+      <a class="rail-a" href="#entities" data-rail-spy><span>정산 엔티티 KR·HK</span><i>Entities</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">수수료 · 정산<i>Fees &amp; settlement</i></p>
+      <a class="rail-a" href="#fee" data-rail-spy><span>수수료 비교</span><i>Fee calculator</i></a>
+      <a class="rail-a" href="#x402" data-rail-spy><span>AI 초소액 x402</span><i>Micropayments</i></a>
+      <a class="rail-a" href="#settle" data-rail-spy><span>정산 · TRACE</span><i>Settlement &amp; TRACE</i></a>
+      <a class="rail-a" href="#partners" data-rail-spy><span>파트너·계약 상태</span><i>Partner status</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">컴플라이언스 · 엔진<i>Compliance &amp; engine</i></p>
+      <a class="rail-a" href="#legal" data-rail-spy><span>할 수 있는 일 · 하지 않는 일</span><i>Compliance</i></a>
+      <a class="rail-a" href="#engine" data-rail-spy><span>오케스트레이션 엔진</span><i>Engine</i></a>
+      <a class="rail-a" href="#faq" data-rail-spy><span>FAQ 일곱 가지</span><i>FAQ</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">판크 · 피클<i>PANC &amp; Pickle</i></p>
+      <a class="rail-a" href="#panc-pickle" data-rail-spy><span>3줄 이용 가이드</span><i>Three-line guide</i></a>
+      <a class="rail-a" href="#inquiry" data-rail-spy><span>도입 문의 · 견적</span><i>Inquiry</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat"><span class="rail-plat-k">거래·매출<i>Trade &amp; revenue</i></span><span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="#top" aria-current="page">Pay</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">AI 운영·BPO<i>AI ops &amp; BPO</i></span><span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/">CS</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">매장·검색·기록<i>Places · search · records</i></span><span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a></span></div>
+    </div>
+  </nav>
+  <div class="rail-foot">
+    <a class="rail-cta" href="#inquiry"><span>도입 문의<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </div>
+</aside>
+<div class="rail-veil" id="payRailVeil" data-rail-close hidden></div>
 
 <header class="site-header">
   <div class="nav-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="payRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#top" aria-label="AIDODO Pay">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
@@ -112,30 +163,40 @@
         <span class="brand-sub">Non-custodial orchestration</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="주요 메뉴" data-i18n-aria="navAria">
-      <a href="#how" data-i18n="navHow">구조</a>
-      <a href="#fee" data-i18n="navFee">수수료 비교</a>
-      <a href="#x402" data-i18n="navX402">초소액</a>
-      <a href="#routes" data-i18n="navRoutes">라우팅</a>
-      <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
-      <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
-      <a href="#engine" data-i18n="navEngine">엔진</a>
-      <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
-      <a href="#platforms" data-i18n="navPlatforms">연동</a>
-    </nav>
-    <label class="lang-dd" title="언어 선택 · Language">
-      <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
-      <span class="lang-dd-code" data-lang-code>KO</span>
-      <svg class="lang-dd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
-      <select class="lang-dd-sel" data-lang-select aria-label="언어 선택 · Language">
-        <option value="ko" selected>한국어 (KO)</option>
-        <option value="en">English (EN)</option>
-      </select>
-    </label>
+    <div class="nav-right">
+      <button class="pickle-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"
+              aria-label="피클 연동 · 내 AI 비서 연결" title="피클 연동 · 내 AI 비서 연결">
+        <span class="pickle-e" aria-hidden="true">🥒</span><span class="pickle-l" data-pickle-label>피클 연동<i>Pickle</i></span>
+      </button>
+      <label class="lang-dd" title="언어 선택 · Language">
+        <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
+        <span class="lang-dd-code" data-lang-code>KO</span>
+        <svg class="lang-dd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        <select class="lang-dd-sel" data-lang-select aria-label="언어 선택 · Language">
+          <option value="ko" selected>한국어 (KO)</option>
+          <option value="en">English (EN)</option>
+        </select>
+      </label>
       <div id="aidodoAccount" data-aidodo-account data-site="pay" data-theme="light"></div>
-    <a class="btn btn-primary btn-sm nav-cta" href="#inquiry" data-i18n="navCta">도입 문의</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#inquiry" data-i18n="navCta">도입 문의</a>
+    </div>
   </div>
 </header>
+<div class="pk-modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
+  <div class="pk-veil" data-pickle-close></div>
+  <div class="pk-card" role="document">
+    <div class="pk-head">
+      <div>
+        <h3 id="pickleTitle">피클 연동 · 내 AI 비서 연결</h3>
+        <p id="pickleLead">내 피클(또는 다른 AI 비서)이 이 결제·정산 데스크를 내 계정으로 씁니다 — 정산 명세서·수익 배분·수수료 내역 조회, 인보이스·결제 진행 확인. 지급 승인은 사람 몫입니다.</p>
+      </div>
+      <button class="pk-x" type="button" data-pickle-close aria-label="닫기 · Close">✕</button>
+    </div>
+    <div class="pk-body" id="pickleBody">
+      <p class="pk-loading">연결 상태를 확인하는 중… · Checking the link…</p>
+    </div>
+  </div>
+</div>
 
 <main id="top">
 
@@ -172,7 +233,7 @@
         <div class="hero-actions">
           <a class="btn btn-light" href="#fee" data-i18n="btnFee">수수료 비교해 보기</a>
           <a class="btn btn-ghost-light" href="#inquiry" data-i18n="btnInquiry">도입 문의</a>
-          <a class="btn btn-card-light" href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener" data-i18n="btnPanc">판크 명함으로 문의 ↗</a>
+          <a class="btn btn-card-light" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="btnPanc">판크 명함으로 문의 ↗</a>
         </div>
         <p class="hero-note" data-i18n="heroNote">판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a></p>
       </div>
@@ -1114,6 +1175,57 @@ intent.entity;     // "KR"</code></pre>
 </section>
 
 <!-- ============ PLATFORMS ============ -->
+<!-- ============ 판크 × 피클 — 3줄 가이드 · 진입점 ============ -->
+<section class="sec" id="panc-pickle" aria-labelledby="ppTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="ppKicker">판크 × 피클 · PANC × Pickle</span>
+      <h2 class="sec-h" id="ppTitle" data-i18n="ppH">정산·수수료는 담당 판크에게 먼저 묻고,<br>반복되는 조회는 내 피클이 합니다</h2>
+      <p class="sec-lead" data-i18n="ppLead">결제·정산 조건은 결제·정산 본부의 <b>판크 AI 명함</b>이 24시간 1차 응대하고, 내 정산 명세서·수익 배분·결제 진행 같은 반복 조회는 <b>내 AI 비서(피클)</b>가 위임 토큰과 도도 MCP로 대신합니다. 실제 돈이 나가는 지급·환불·계약만 사람 승인으로 남깁니다.</p>
+    </div>
+    <ol class="pp-steps reveal">
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">1</span>
+        <h3 data-i18n="pp1h">담당 판크 AI 명함에게 먼저 묻습니다</h3>
+        <p data-i18n="pp1p">정산 주기·수수료·계약 조건이 궁금하면 <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a>의 결제·정산 본부 명함에 먼저 물어보세요. <b>AI가 24시간 1차 응대</b>하고, 계약·견적처럼 사람이 정할 것만 사람에게 넘깁니다.</p>
+      </li>
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">2</span>
+        <h3 data-i18n="pp2h">내 피클에 위임 토큰 · 도도 MCP를 연결합니다</h3>
+        <p data-i18n="pp2p">헤더의 <b>🥒 피클 연동</b>에서 연결 한 줄을 복사해 피클 채팅창에 붙여넣으면, 피클이 내 계정의 정산 명세서·수익 배분·인보이스 진행을 읽고 정리합니다. MCP 주소는 <span class="pp-code">https://api.aidodo.kr/mcp</span> 하나입니다.</p>
+      </li>
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">3</span>
+        <h3 data-i18n="pp3h">중요한 최종 결정만 내 승인으로 확정합니다</h3>
+        <p data-i18n="pp3p">지급 확정·환불·계약 서명은 위임 키로 열리지 않습니다. 서버가 finance·contract 권한을 발급 단계에서 거부하고, <b>내 승인(PPR 승인선)</b>이 있어야 돈이 나갑니다.</p>
+      </li>
+    </ol>
+    <div class="pp-grid">
+      <a class="pp-panc" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer" aria-label="최유진 — 결제·정산 본부장 판크 AI 명함">
+        <span class="pp-photo"><img src="assets/choeyujin-panc.webp" width="400" height="400" loading="lazy" decoding="async" alt="최유진 — 결제·정산 본부장" data-i18n-alt="ppAlt"></span>
+        <span class="pp-body">
+          <span class="pp-k" data-i18n="ppPk">판크(PANC) · 결제·정산 본부 · 24시간</span>
+          <span class="pp-name"><span data-i18n="ppName">최유진</span><span data-i18n="ppHead">본부장</span></span>
+          <span class="pp-role" data-i18n="ppRole">결제·정산 본부장 · 26년 차</span>
+          <span class="pp-d" data-i18n="ppD">비수탁 결제 오케스트레이션·x402 가드레일·KR/HK 정산과 세금계산서를 맡습니다. 수수료율·정산 주기·계약 조건을 명함에서 바로 물어보세요.</span>
+          <span class="pp-a" data-i18n="ppA">panc.krsys.net 에서 바로 묻기 ↗</span>
+        </span>
+      </a>
+      <div class="pp-pickle">
+        <span class="pp-pk-k" data-i18n="ppPickleK">내 AI 비서 · 피클</span>
+        <span class="pp-pk-h" data-i18n="ppPickleH">정산 명세서·수수료 내역, 피클이 대신 읽고 정리합니다</span>
+        <span class="pp-pk-p" data-i18n="ppPickleP">로그인 한 번이면 <b>만료 없는 위임 토큰</b>이 발급되고, 연결 한 줄을 피클에 붙여넣는 것으로 끝납니다. 다른 AI 비서(ChatGPT·Claude·Gemini)도 같은 한 줄을 그대로 씁니다.</span>
+        <button class="pp-pk-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal">
+          <span aria-hidden="true">🥒</span><span data-i18n="ppPickleBtn">피클 연결 · 정산 내역 조회</span>
+        </button>
+        <span class="pp-pk-mcp">MCP · https://api.aidodo.kr/mcp</span>
+        <span class="pp-pk-note" data-i18n="ppPickleNote">위임 키로 할 수 있는 일 — 정산 명세서·수익 배분·수수료 내역 조회, 인보이스·결제 진행 확인. 할 수 없는 일 — 지급 확정·환불·계약 서명.</span>
+      </div>
+    </div>
+    <p class="pp-note" data-i18n="ppNote"><b>지금은 참조 구현 단계입니다.</b> 정산 내역 조회는 실제 계정 데이터로 동작하지만, 실자금 결제·지급은 계약을 마친 결제·정산 파트너가 연결된 뒤에 가동됩니다.</p>
+  </div>
+</section>
+
 <section class="sec" id="platforms">
   <div class="container">
     <div class="sec-head reveal">
@@ -1281,7 +1393,7 @@ intent.entity;     // "KR"</code></pre>
         <div class="contact-list">
           <div class="row">
             <div class="k" data-i18n="ct1k">판크 명함</div>
-            <div class="v"><a href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener" data-i18n="ct1v">문서아 · GEO AI검색·플랫폼 기술 본부장 AI 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 사람이 확인 후 확정</small></div>
+            <div class="v"><a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="ct1v">최유진 · 결제·정산 본부장 AI 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 사람이 확인 후 확정</small></div>
           </div>
           <div class="row">
             <div class="k" data-i18n="ct2k">이메일</div>
@@ -1289,20 +1401,20 @@ intent.entity;     // "KR"</code></pre>
           </div>
           <div class="row">
             <div class="k" data-i18n="ct3k">회사</div>
-            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">운영: 문서아 본부장 · GEO AI검색·플랫폼 기술 본부 (23년 차)</small></div>
+            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">운영: 최유진 본부장 · 결제·정산 본부 (26년 차)</small></div>
           </div>
           <div class="row">
             <div class="k" data-i18n="ct4k">결제 API</div>
             <div class="v"><a href="https://api.aidodo.kr/health" target="_blank" rel="noopener">api.aidodo.kr ↗</a><small data-i18n="ct4s">문의 접수 API 상태</small></div>
           </div>
         </div>
-        <a class="panc-card" href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener" style="margin-top:18px">
-          <span class="panc-photo"><img src="assets/munseoa-panc.jpg" alt="문서아 — GEO AI검색·플랫폼 기술 본부장" data-i18n-alt="pcAlt" width="288" height="384" loading="lazy"></span>
+        <a class="panc-card" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" style="margin-top:18px">
+          <span class="panc-photo"><img src="assets/choeyujin-panc.webp" alt="최유진 — 결제·정산 본부장" data-i18n-alt="pcAlt" width="400" height="400" loading="lazy"></span>
           <span class="panc-body">
             <span class="pc-k" data-i18n="pcK">판크(PANC) · 24시간 문의 창구</span>
-            <span class="pc-name" data-i18n="pcName">문서아</span>
-            <span class="pc-role" data-i18n="pcRole">GEO AI검색·플랫폼 기술 본부장 · 23년 차</span>
-            <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 접수하고, 승인선 안에서 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
+            <span class="pc-name" data-i18n="pcName">최유진</span>
+            <span class="pc-role" data-i18n="pcRole">결제·정산 본부장 · 26년 차</span>
+            <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 정산·수수료·계약 조건을 접수해 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
             <span class="pc-a" data-i18n="pcA">panc.krsys.net 에서 바로 문의 ↗</span>
           </span>
         </a>
@@ -1353,13 +1465,14 @@ intent.entity;     // "KR"</code></pre>
         <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
         <a href="#engine" data-i18n="navEngine">엔진</a>
         <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
+        <a href="#panc-pickle" data-i18n="navPancPickle">판크 · 피클</a>
         <a href="#inquiry" data-i18n="navCta">도입 문의</a>
         <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
       </div>
     </div>
     <p class="foot-note" data-i18n="footNote">AIDODO Pay는 케이알시스(KRSYS Inc.)의 B2B 결제 오케스트레이션 SaaS입니다. 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 고객의 자금·가상자산을 직접 수취·보관·환전·송금하지 않습니다. 결제와 정산은 인허가를 가진 파트너가 수행합니다. 요율은 도입 범위 확정 전 제안·추정치입니다.</p>
     <div class="foot-legal">
-      <span data-i18n="footOps">운영 책임 <b>문서아</b> — GEO AI검색·플랫폼 기술 본부장 · <a href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener">판크 명함 ↗</a></span>
+      <span data-i18n="footOps">운영 책임 <b>최유진</b> — 결제·정산 본부장 · <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener">판크 명함 ↗</a></span>
       <span>© 2026 KRSYS Inc.</span>
       <span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a></span>
       <span data-i18n="footLegal">문의 응대 목적 외 정보 사용 없음</span>
@@ -1375,8 +1488,10 @@ intent.entity;     // "KR"</code></pre>
   </div>
 </footer>
 
-<script src="assets/pay-en.js?v=20261217ref"></script>
+<script src="assets/pay-en.js?v=20261217rail"></script>
 <script type="module" src="assets/pay.js?v=20261217ref"></script>
+<script src="assets/pay-rail.js?v=20261217rail" defer></script>
+<script src="assets/pay-pickle.js?v=20261217rail" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script>
 /* 로그인 버튼 글자 라벨 — 좁은 화면(430px 이하)에서도 '로그인'을 유지한다 (T06) */

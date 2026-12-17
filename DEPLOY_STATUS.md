@@ -1,5 +1,21 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-17 (3) — 좌측 ☰ 서랍 레일 · 판크×피클 3줄 가이드 · 🥒 피클 연동
+
+대표 지시(사용자 추가 지시 포함): ① aidodo.kr·b2b·bpo·geo와 통일된 좌측 테마 레일을 **전 화면 기본 접힘(☰ 서랍)** 으로 넣고, ② 정산·수수료·계약 조건은 **결제·정산 본부 판크 AI 명함(최유진 본부장)** 에 먼저 묻고 **내 피클(위임 토큰·도도 MCP)** 로 정산·결제 내역을 연동하는 3줄 가이드와 진입점을 놓고, ③ 라이브에서 검증한다.
+
+- **좌측 레일(☰ 서랍, 전 화면 공통 기본 접힘)** — `aside.pay-rail` + `body.rail-open`. 폭 `min(320px,86vw)`, `left:-380px` → 열면 `left:0`(0.22s). 헤더 좌측에 **☰**(`data-rail-open`, `aria-expanded` 동기화) 상시 노출, 레일 안 ✕ · 바깥 veil 클릭 · ESC · 메뉴 클릭으로 닫힘. **데스크톱(1440px)에서도 본문에 좌측 여백을 주지 않아 전체 폭을 쓴다**(직전 시안의 264px 고정 레일 → 지시에 따라 철회). 레일 안에서만 스크롤되고, 하단 `도입 문의` CTA는 `rail-foot`(sticky bottom)로 항상 보인다.
+- **상단 메뉴 9개 → 레일 4개 테마 그룹** — 결제 구조(쉬운 설명·인보이스→경로·라우팅 3+2·정산 엔티티), 수수료·정산(수수료 비교·AI 초소액·정산 TRACE·파트너 상태), 컴플라이언스·엔진(할 수 있는 일·엔진·FAQ), 판크·피클(3줄 가이드·도입 문의) + AIDODO 플랫폼 칩(B2B·PRO·Pay·AX Cloud·BPO·CS·KAMF·GEO·Showcase·AXC, 현재 사이트 Pay 표시). 레일 라벨은 다른 사이트와 같이 `한국어 + English` 병기.
+- **헤더 단순화** — `☰ · 로고 · 🥒 피클 연동 · 🌐 KO · 통합 계정 · 도입 문의`. 9개 링크는 푸터에 그대로 남기고 `판크 · 피클` 링크를 추가했다.
+- **활성 메뉴** — `assets/pay-rail.js`가 스크롤 위치로 `aria-current="true"`를 옮긴다(언어 전환·리사이즈 시 재계산).
+- **판크 × 피클 섹션(`#panc-pickle`, `정산·TRACE`와 `연동` 사이)** — 3줄 가이드 ① 담당 판크 AI 명함에게 먼저 질문(`panc.krsys.net`) ② 내 피클에 위임 토큰·도도 MCP(`https://api.aidodo.kr/mcp`) 연결로 정산 명세서·수익 배분·인보이스 진행 조회 ③ 지급 확정·환불·계약은 내 승인(PPR)으로만. 아래에 **최유진 본부장 판크 카드**(사진 `assets/choeyujin-panc.webp`, `panc.krsys.net/c/cmxohywnm00tdds6zr58ni600`)와 **🥒 피클 연결 카드**(시트 열기 버튼 + MCP 주소 + 할 수 있는 일/없는 일).
+- **피클 연동 시트(`assets/pay-pickle.js`)** — B2B·PRO와 같은 문법. SSO 로그인 시 `POST /v1/delegation/tokens`(scopes `*`, unlimited, approval_channel `pay.aidodo.kr`)로 만료 없는 통합 키를 조용히 발급하고, 큰 버튼 하나로 **연결 한 줄**을 클립보드에 복사(clipboard 실패 시 legacyCopy 폴백). 고급 접이식에서 재발급·폐기·**연동 테스트**를 제공하며, 테스트는 읽기만 한다 — `GET /v1/account/settlements`로 내 정산 명세서 건수·공급가액·수수료·수취 몫·적용 요율·정산 계좌 상태를 실제 응답에서 읽어 보여 준다. 지급 확정(`POST /v1/platform/settlements/:id/pay`)·환불·계약은 이 키로 실행되지 않는다(서버가 finance·contract 스코프를 발급 단계에서 거부).
+- **판크 담당 정정** — pay의 판크 명함이 GEO 본부(문서아)로 걸려 있던 것을 `aidodo.kr/#organization` 기준 **결제·정산 본부(최유진 본부장, 26년 차)** 로 바꿨다: 히어로 `판크 명함으로 문의`, 문의 패널 판크 카드·바로 연결 행, 푸터 운영 책임, JSON-LD `identifier`, `llms.txt` 운영 주체·문의. (`munseoa-panc.jpg` 자산은 geo 사이트용이라 파일만 남겨 둔다.)
+- **EN(`assets/pay-en.js`)** — `navPancPickle`·`pp*`(18키) 추가, `ct1v`·`ct3s`·`pcName`·`pcRole`·`pcD`·`pcAlt`·`footOps`를 최유진 기준으로 갱신.
+- **정적 회귀 테스트** — `node --test test/*.test.js` 6건 + `engine` 107건 전부 통과.
+- **로컬 검증(2026-12-17)** — 390·768·1024·1119·1120·1280·1440·1680 × KO/EN 넘침 **0px**, 기본 상태 `left:-380·visibility:hidden·body padding 0`, ☰ 열기 → `left:0·veil 표시·헤더 가림 확인`, veil/ESC/✕/메뉴 클릭 각각 닫힘 확인, 메뉴 클릭 시 `#fee` 이동(`feeTop 80`), 콘솔·페이지 에러 0(로컬 CORS 차단분 제외).
+
+
 ## 2026-12-17 (2) — 참조 구현 명시 · 0.5% 범위 · 파트너 상태 분리
 
 라이브 점검 지적(2026-12-17 “pay — 오픈 불가: 참조 구현인데 제목·본문이 현재 서비스처럼 말하고, 0.5%가 총비용이 아니며, 계약 완료/예정 파트너 구분이 없다”)을 반영했다.

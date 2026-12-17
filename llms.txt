@@ -10,11 +10,15 @@
 
 ## 핵심 사실
 
-- **운영 주체**: KRSYS Inc. (케이알시스) · GEO AI검색·플랫폼 기술 본부 (본부장 문서아, 23년 차) — 운영사 대표이사는 이영도
+- **운영 주체**: KRSYS Inc. (케이알시스) · 결제·정산 본부 (본부장 최유진, 26년 차) — 운영사 대표이사는 이영도
 - **정산 엔티티 두 곳**: 한국 법인(국내 원화·해외 바이어 원화 정산), 홍콩 법인(해외 기업 간 글로벌 허브)
 - **연동 플랫폼**: aidodo.kr /pro/ (AX 경영진단 40만~150만 원), b2b.aidodo.kr(FOB 중개·에스크로),
   cloud.aidodo.kr(월 SaaS), bpo.aidodo.kr(월 위탁 정산)
-- **문의**: 판크 명함(PANC) https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp (문서아 본부장) · godori@aidodo.kr · 02-1544-7668
+- **문의**: 판크 명함(PANC) https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600 (최유진 본부장) · godori@aidodo.kr · 02-1544-7668
+- **판크·피클 연동(2026-12-17)**: 정산·수수료·계약 조건은 결제·정산 본부 판크 AI 명함이 24시간 1차 응대하고,
+  내 AI 비서는 위임 토큰(`dt_…`)과 도도 MCP `https://api.aidodo.kr/mcp`로 **내 정산 명세서·수익 배분·수수료 내역 조회**
+  (`GET /v1/account/settlements`)와 인보이스·결제 진행 확인을 대신합니다. 지급 확정(`POST /v1/platform/settlements/:id/pay`)·
+  환불·계약은 위임 키로 실행되지 않고 사람 승인으로만 확정됩니다(finance·contract 범위는 발급 단계에서 거부).
 
 ## 요금 구조 (2026-12 반영)
 
