@@ -579,7 +579,7 @@ window.PAY_EN = {
     "If you wonder about settlement cycles, fees or contract terms, ask the Payment &amp; Settlement Division’s card on <a href=\"https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600\" target=\"_blank\" rel=\"noopener noreferrer\">PANC (panc.krsys.net)</a> first. <b>The AI answers 24 hours a day</b> and passes only what a person must decide — contracts, quotes — to a person.",
   pp2h: "Connect your delegation token and the dodo MCP to your Pickle",
   pp2p:
-    "Copy the one-line link under <b>🥒 Pickle link</b> in the header and paste it into your Pickle chat; your Pickle then reads and organises your settlement statements, revenue splits and invoice progress. There is one MCP endpoint: <span class=\"pp-code\">https://api.aidodo.kr/mcp</span>.",
+    "Copy the one-line link under <b>🥒 Pickle link</b> in the header and paste it into your Pickle chat; your Pickle then reads and organises your settlement statements, revenue splits and invoice progress. The read runs on <b>my own membership permission</b>, and there is one MCP endpoint: <span class=\"pp-code\">https://api.aidodo.kr/mcp</span>.",
   pp3h: "Only the important final decision needs my approval",
   pp3p:
     "Payout confirmation, refunds and contract signatures are never opened by the delegated key. The server refuses finance and contract scopes at issue time, and no money moves without <b>my approval (the PPR approval line)</b>.",
