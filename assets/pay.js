@@ -755,6 +755,11 @@ let saved = "ko";
 try {
   saved = localStorage.getItem("aidodo-pay-lang") || "ko";
 } catch (e) {}
+/* ?lang=en|ko — hreflang 대체 URL이 같은 페이지를 그 언어로 바로 엽니다(2026-12-18). */
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "ko") saved = q;
+} catch (e) {}
 applyLang(saved);
 renderSim();
 renderMicro();
