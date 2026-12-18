@@ -199,11 +199,11 @@ AIDODO Pay의 일은 "어디로 보낼지 정하는 것"과 "보낸 뒤에 무�
 
 ## AI · MCP 발견 파일
 
-- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.7.0 · 도구 29개 · 결제·이체 실행 도구 없음)
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함 · 결제·이체 실행 도구 없음)
 - MCP 발견 파일: https://pay.aidodo.kr/.well-known/mcp.json
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - llms.txt: https://pay.aidodo.kr/llms.txt · llms-full.txt: https://pay.aidodo.kr/llms-full.txt
 - robots.txt: https://pay.aidodo.kr/robots.txt · sitemap.xml: https://pay.aidodo.kr/sitemap.xml
 - 개인정보처리방침: https://pay.aidodo.kr/privacy.html · 이용약관: https://pay.aidodo.kr/terms.html
 
-English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.7.0, 29 tools; no payment, transfer or settlement-execution tool); site discovery file https://pay.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://pay.aidodo.kr/privacy.html; terms https://pay.aidodo.kr/terms.html.
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status; no payment, transfer or settlement-execution tool); site discovery file https://pay.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://pay.aidodo.kr/privacy.html; terms https://pay.aidodo.kr/terms.html.

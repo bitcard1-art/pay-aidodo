@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO Pay — 비수탁 결제·정산 오케스트레이션 (공용 서버 도도 · Dodo)",
-  "description": "AIDODO Pay (pay.aidodo.kr) is non-custodial B2B invoice and payment-orchestration SaaS that routes invoices and payment links through licensed payment and settlement partners (currently a reference implementation / mock stage — no live fund settlement). It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request and aidodo_check_status. 29 tools in total. There is no payment, transfer or settlement execution tool — AIDODO never holds or moves funds, and money and contracts are confirmed by a human. Not a general-purpose AI chatbot.",
-  "description_ko": "pay.aidodo.kr은 인허가 결제·정산 파트너에 인보이스를 연결하는 비수탁 결제 오케스트레이션 SaaS입니다(현재 참조 구현·시범 단계). 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 29개 도구. 결제·이체 실행 도구는 없습니다.",
-  "version": "1.7.0",
+  "description": "AIDODO Pay (pay.aidodo.kr) is non-custodial B2B invoice and payment-orchestration SaaS that routes invoices and payment links through licensed payment and settlement partners (currently a reference implementation / mock stage — no live fund settlement). It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request and aidodo_check_status. 34 tools in total. There is no payment, transfer or settlement execution tool — AIDODO never holds or moves funds, and money and contracts are confirmed by a human. Not a general-purpose AI chatbot.",
+  "description_ko": "pay.aidodo.kr은 인허가 결제·정산 파트너에 인보이스를 연결하는 비수탁 결제 오케스트레이션 SaaS입니다(현재 참조 구현·시범 단계). 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 34개 도구. 결제·이체 실행 도구는 없습니다.",
+  "version": "1.8.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-06-18",
@@ -43,7 +43,7 @@
     "role_en": "Non-custodial payment and settlement orchestration — routes B2B invoices and payment links to licensed partners; never holds or moves funds."
   },
   "tools": {
-    "count": 29,
+    "count": 34,
     "countVerifiedAt": "2026-12-18",
     "site_relevant": [
       "aidodo_list_services",
@@ -81,8 +81,15 @@
       "g2b_notices_search",
       "aidodo_db_overview",
       "b2b_upload_document",
-      "b2b_list_documents"
-    ]
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
+    ],
+    "readOnly": 19,
+    "write": 15
   },
   "authentication": {
     "required": false,
@@ -104,11 +111,17 @@
       "trade_compliance_check",
       "trade_verify_entity",
       "g2b_notices_search",
-      "aidodo_db_overview"
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "guest_tools": [
       "b2b_request_quote",
-      "b2b_pre_negotiate"
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
     ],
     "case_key_tools": [
       "b2b_upload_document",
@@ -146,9 +159,10 @@
   "instructions": "Read-only tools need no token unless noted. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes.",
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
-    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo"
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "note": "Official MCP Registry latest is None (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
   },
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "updatedAt": "2026-12-18",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://pay.aidodo.kr/.well-known/ard.json"
 }
