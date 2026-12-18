@@ -1,5 +1,15 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-18 — 🧭 GEO 보강 — hreflang · `?lang=` 열기 · FAQ 절 · llms-full.txt · AI 크롤러 규칙
+
+- **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`(패밀리 하위 도메인 감점 해소).
+- **hreflang**: `ko` · `ko-KR` · `en` · `en-US` · `x-default` 5개 링크 추가(KO/EN 두 언어만).
+- **`?lang=` 지원**: `assets/pay.js` 부팅 시 `?lang=en|ko`를 읽어 그 언어로 열리게 추가(기존엔 localStorage만 — hreflang 대체 URL이 실제로 동작하도록). `index.html` script 쿼리 버전 `v=20261217ref` → `v=20261218lang`.
+- **llms.txt**: 기존 FAQPage 7문항을 `## 자주 묻는 질문 (FAQ)` 절로 추가 + `최종 갱신: 2026-12-18`.
+- **llms-full.txt 신규** + `robots.txt`에 GPTBot · OAI-SearchBot · PerplexityBot · ClaudeBot · Google-Extended 명시 허용.
+- **검증(라이브)**: `scripts/geo-monitor.mjs` **86 → 100/100 A** · 미통과 0 · 제안 0.
+- **커밋**: `cd119c2 feat(geo): …` → main push · Pages built.
+
 ## 2026-12-17 (3) — 좌측 ☰ 서랍 레일 · 판크×피클 3줄 가이드 · 🥒 피클 연동
 
 대표 지시(사용자 추가 지시 포함): ① aidodo.kr·b2b·bpo·geo와 통일된 좌측 테마 레일을 **전 화면 기본 접힘(☰ 서랍)** 으로 넣고, ② 정산·수수료·계약 조건은 **결제·정산 본부 판크 AI 명함(최유진 본부장)** 에 먼저 묻고 **내 피클(위임 토큰·도도 MCP)** 로 정산·결제 내역을 연동하는 3줄 가이드와 진입점을 놓고, ③ 라이브에서 검증한다.
