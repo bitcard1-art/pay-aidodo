@@ -495,7 +495,7 @@ window.PAY_EN = {
 
   /* faq */
   faqKicker: "FAQ",
-  faqH: "Seven things to check first",
+  faqH: "Eleven things to check first",
   q0: "Can I actually pay right now?",
   a0: "No. This is currently a <b>reference implementation (pilot · mock)</b> stage and no payment or settlement partner is under contract, so <b>no real-money payment or settlement takes place</b>. The payment engine, fee calculator and ledger are a published reference implementation; real-money payment starts on each route once its partner contract and integration are complete. The 0.5% shown is AIDODO's own orchestration fee only, not the total cost — partner fees such as card network, PG and cross-border remittance are charged separately.",
   q1: "Can a Korean company receive a trade payment in stablecoin?",
