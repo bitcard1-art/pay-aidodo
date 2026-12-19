@@ -1,5 +1,9 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-19 (foot1) — 🦶 공용 푸터 정리(운영 법인 + Pay 한 줄 · ko/en)
+
+- 공용 푸터(aidodo-official)의 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + Pay 한 줄 안내(ko/en), 모바일 잘림 방지 스타일.
+
 ## 2026-12-18 — 🧭 GEO 보강 — hreflang · `?lang=` 열기 · FAQ 절 · llms-full.txt · AI 크롤러 규칙
 
 - **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`(패밀리 하위 도메인 감점 해소).
