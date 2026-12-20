@@ -1,0 +1,430 @@
+{
+  "mode": "live",
+  "base": "https://pay.aidodo.kr/",
+  "run_at": "2026-12-20 22:48:17",
+  "cases": {
+    "d-ko": {
+      "base": {
+        "htmlLang": "ko",
+        "sel": "ko",
+        "code": "KO",
+        "title": "AIDODO Pay — 참조 구현(비수탁 B2B 결제 오케스트레이션) · pay.aidodo.kr",
+        "sw": 1440,
+        "iw": 1440
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 1146,
+      "hangulSample": [
+        "피클 연동",
+        "도입 문의",
+        "참조 구현 · 시범(Mock)",
+        "참조 구현 · 파트너 계약 완료 후 실자금 결제 가동 (현재 실자금 결제 불가)",
+        "— 이 사이트의 결제 엔진과 수수료 계산기는 공개된 참조 구현이며, 계약을 마친 결제·정산 파트너가 없어 지금은 실제 자금이 오가지 않습니다."
+      ],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 한국 법인 (해외 수취 레일)",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 한국 법인 · 해외 수취 레일 (시범)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/d-ko-entities.png"
+    },
+    "d-en": {
+      "base": {
+        "htmlLang": "en",
+        "sel": "en",
+        "code": "EN",
+        "title": "AIDODO Pay — non-custodial B2B payment orchestration · pay.aidodo.kr",
+        "sw": 1440,
+        "iw": 1440
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO Korean entity (overseas collection rail)",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO Korean entity · overseas collection rail (pilot)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/d-en-entities.png"
+    },
+    "d-ja": {
+      "base": {
+        "htmlLang": "ja",
+        "sel": "ja",
+        "code": "JA",
+        "title": "AIDODO Pay — 非預託型 B2B 決済オーケストレーション · pay.aidodo.kr",
+        "sw": 1440,
+        "iw": 1440
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 韓国法人（海外受取レール）",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 韓国法人 · 海外受取レール（試行）",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/d-ja-entities.png"
+    },
+    "d-zh": {
+      "base": {
+        "htmlLang": "zh-Hans",
+        "sel": "zh",
+        "code": "ZH",
+        "title": "AIDODO Pay — 非託管 B2B 付款編排 · pay.aidodo.kr",
+        "sw": 1440,
+        "iw": 1440
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 韓國法人（海外收款路徑）",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 韓國法人 · 海外收款路徑（試行）",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/d-zh-entities.png"
+    },
+    "d-vi": {
+      "base": {
+        "htmlLang": "vi",
+        "sel": "vi",
+        "code": "VI",
+        "title": "AIDODO Pay — điều phối thanh toán B2B không lưu ký · pay.aidodo.kr",
+        "sw": 1440,
+        "iw": 1440
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "Pháp nhân Hàn Quốc AIDODO (tuyến thu nước ngoài)",
+      "mxStripeLeak": [],
+      "mxBadge": "Pháp nhân Hàn Quốc AIDODO · tuyến thu nước ngoài (thử nghiệm)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/d-vi-entities.png"
+    },
+    "m-ko": {
+      "base": {
+        "htmlLang": "ko",
+        "sel": "ko",
+        "code": "KO",
+        "title": "AIDODO Pay — 참조 구현(비수탁 B2B 결제 오케스트레이션) · pay.aidodo.kr",
+        "sw": 390,
+        "iw": 390
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 1146,
+      "hangulSample": [
+        "참조 구현 · 시범(Mock)",
+        "참조 구현 · 파트너 계약 완료 후 실자금 결제 가동 (현재 실자금 결제 불가)",
+        "— 이 사이트의 결제 엔진과 수수료 계산기는 공개된 참조 구현이며, 계약을 마친 결제·정산 파트너가 없어 지금은 실제 자금이 오가지 않습니다.",
+        "파트너 상태 보기 →",
+        "KRSYS Inc. · B2B 결제 오케스트레이션 SaaS · 참조 구현"
+      ],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 한국 법인 (해외 수취 레일)",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 한국 법인 · 해외 수취 레일 (시범)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/m-ko-entities.png"
+    },
+    "m-en": {
+      "base": {
+        "htmlLang": "en",
+        "sel": "en",
+        "code": "EN",
+        "title": "AIDODO Pay — non-custodial B2B payment orchestration · pay.aidodo.kr",
+        "sw": 390,
+        "iw": 390
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO Korean entity (overseas collection rail)",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO Korean entity · overseas collection rail (pilot)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/m-en-entities.png"
+    },
+    "m-ja": {
+      "base": {
+        "htmlLang": "ja",
+        "sel": "ja",
+        "code": "JA",
+        "title": "AIDODO Pay — 非預託型 B2B 決済オーケストレーション · pay.aidodo.kr",
+        "sw": 390,
+        "iw": 390
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 韓国法人（海外受取レール）",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 韓国法人 · 海外受取レール（試行）",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/m-ja-entities.png"
+    },
+    "m-zh": {
+      "base": {
+        "htmlLang": "zh-Hans",
+        "sel": "zh",
+        "code": "ZH",
+        "title": "AIDODO Pay — 非託管 B2B 付款編排 · pay.aidodo.kr",
+        "sw": 390,
+        "iw": 390
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "AIDODO 韓國法人（海外收款路徑）",
+      "mxStripeLeak": [],
+      "mxBadge": "AIDODO 韓國法人 · 海外收款路徑（試行）",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/m-zh-entities.png"
+    },
+    "m-vi": {
+      "base": {
+        "htmlLang": "vi",
+        "sel": "vi",
+        "code": "VI",
+        "title": "AIDODO Pay — điều phối thanh toán B2B không lưu ký · pay.aidodo.kr",
+        "sw": 390,
+        "iw": 390
+      },
+      "overflow": 0,
+      "errors": [],
+      "entMissing": [],
+      "partnerMissing": [],
+      "forbiddenBody": [],
+      "forbiddenPartner": [],
+      "waitRows": 8,
+      "partnerRowCount": 8,
+      "entCards": 2,
+      "entFlags": [
+        "KR",
+        "GL"
+      ],
+      "routeEntCells": [
+        "KR",
+        "KR",
+        "KR",
+        "—",
+        "—"
+      ],
+      "waitCardV": [
+        "0",
+        "8"
+      ],
+      "hangulCount": 0,
+      "hangulSample": [],
+      "simStripeLeak": [],
+      "simEntity": "Pháp nhân Hàn Quốc AIDODO (tuyến thu nước ngoài)",
+      "mxStripeLeak": [],
+      "mxBadge": "Pháp nhân Hàn Quốc AIDODO · tuyến thu nước ngoài (thử nghiệm)",
+      "shot": "/workspace/downloads/pay-kr-airwallex-live/m-vi-entities.png"
+    }
+  },
+  "errors": []
+}

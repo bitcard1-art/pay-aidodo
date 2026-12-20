@@ -1,6 +1,27 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
 
+## 2026-12-20 (5) — 🇰🇷 Pay 한국 법인 단일 + Airwallex·국내 은행 직접 계좌이체 중심 개편 (커밋 `94a4292`)
+
+대표님 지시(홍콩 법인 미설립 — 국내에서 지금 할 수 있는 한국 법인 단일 + Airwallex 사용)에 따라 `pay.aidodo.kr`(`work/pay-aidodo`)의 법인·파트너 안내를 **한국 법인 단일 체제**로 개편해 라이브 배포·검증했다. 다른 repo는 수정하지 않았다.
+
+- **① 「한국 법인과 홍콩 법인」 섹션 개편(`#entities`) — 「한국 법인 단일 정산 체계」**:
+  - 홍콩 법인(HK) 카드·Stripe Hong Kong·Statrys·USD/HKD 언급을 제거하고 **"홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영"·"홍콩 법인 설립 안 함 — 한국 법인 단일 운영"**을 명시했다.
+  - **국내 원화 거래·세금계산서**: 국내 은행 법인계좌(**직접 계좌이체 · 가상계좌 · 펌뱅킹**) + **전자세금계산서**(홈택스 또는 연동 API). 국내 카드 PG는 **카드 자동결제가 필요한 경로에만 선택 적용**.
+  - **해외 수취·글로벌 정산**: **Airwallex**(한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기) + **외국환은행 T/T**(파트너 0.9% + $30) + 인허가 파트너(Triple-A, 검토) 법정화폐 정산 → 원화 입금(D+1).
+  - KR 카드 + GL(해외 수취) 카드 2장 구성, 엔티티 기록 콜아웃도 "정산 주체는 한국 법인 단일로 기록"으로 수정.
+- **② 파트너 상태 표(`#partners`) 정리 — 한국 법인 기준 8행**:
+  - 국내 은행 계좌이체·세금계산서 / 국내 카드 PG(선택) / Airwallex / Triple-A(검토) / 외국환은행 T/T / 센트비(SentBe) / 한패스(Hanpass) / GME Remit.
+  - Stripe Hong Kong·Statrys·x402 행 제거. **계약 완료 0곳 · 예정·연동 대기 8곳** 투명 고지와 "실자금 결제 불가(계약 전)" 표기 유지, 기준일 2026-12-20으로 갱신.
+- **③ 전 사이트 일관 수정**: 히어로·쉬운 설명·구조·수수료 계산기·x402·Pay Hub·가드레일·라우팅 표·컴플라이언스·FAQ·개인정보/문의 선택지·생태계 카드·푸터·JSON-LD·OG 메타·`llms.txt`/`llms-full.txt`·`README.md`·`docs/x402-micropayments.md`·`make_og.py`/`og-pay.jpg`에서 홍콩 법인·Stripe HK·HKD 문구를 제거하고 한국 법인 단일·Airwallex·국내 은행 기준으로 통일. 라우팅 표 3행을 국내 은행/전자세금계산서(직접 계좌이체) · Airwallex/Triple-A/T/T · Airwallex 글로벌 수취/T/T로 갱신(정산 주체 KR).
+- **④ 5개국어 완역·요금표**: ko/en/ja/zh/vi 사전 **986키**(신규 `ptR4c1`·`ptR5c1`·`ptR6c1`·`ptR7c1`·`ptR8c1`·`partnerGlobalReview` 포함) 전부 갱신. `engine/src/fees.js`의 Stripe Hong Kong 라벨을 "USDC/USDT → USD 정산(글로벌 레일 · 검토)"·"글로벌 카드 결제 → USD 정산(검토)"로 정리 후 `npm run sync-fees`로 `assets/fees.json`·`fees-data.js` 동기화. 시뮬레이터 해외 정산 주체 표시는 "AIDODO 한국 법인(해외 수취 레일)".
+- **⑤ 테스트**: `test/site-copy.test.js`를 새 기준(한국 법인 단일·홍콩 법인 미설립·Airwallex·국내 은행 계좌이체·파트너 8행 / 5개국어 Stripe HK·HKD 잔존 0)으로 갱신, `test/guardrails.test.js`의 홍콩 법인 단언을 `x402_test_points`·시범 고지로 정합 → **사이트 28/28 · 엔진 137/137 통과**(Node 22).
+- **배포·라이브 검증**: 커밋 `94a4292` → `origin/main` 푸시 → GitHub Pages 라이브 반영 확인(`한국 법인 단일 체제`·`pay-en.js` 15:48 GMT 갱신). 라이브 Playwright **1440×900 · 390×844 × ko/en/ja/zh/vi = 10/10 통과**: 가로 넘침 **0px**, 콘솔·페이지 오류 **0**, 비한국어 한글 잔존 **0**, 엔티티 카드 2장(KR/GL)·파트너 표 8행, 본문 금지 문구(Stripe Hong Kong·Stripe HK·HKD 등) **0**, 시뮬레이터 해외 경로/초소액 누출 **0**.
+- **스크린샷**: `downloads/pay-kr-airwallex-1440.png`(필수) · `downloads/pay-kr-airwallex-390.png` · `downloads/pay-kr-airwallex-partners-1440.png` · `screenshots/airwallex-20261220/`(라이브 10케이스 + `live-qa-result.json`).
+- **도도 광장 TRACE**: **`TRACE-443`** · 담당 `d10:오태훈` · kind `dev` · 협업 `d7`(결제·정산) · internal.
+- **남은 일(정직한 한계)**: 파트너 실계약·Airwallex 연동·국내 은행 가상계좌/펌뱅킹 연동은 한국 법인 설립(12월 30일 세무사 미팅) 후. 엔진 내부 라우팅 키(HK 등)는 기존 엔진 테스트 호환을 위해 유지하고 화면 표시만 한국 법인 단일 기준으로 정리했다.
+
+
 ## 2026-12-20 (4) — 🔗 전 플랫폼 Pay 연결 전수 점검·보강 — `#payhub` 정산 카드 6개 · 12개 플랫폼 매트릭스 (커밋 `b7eafac`)
 
 대표 지시(전 플랫폼 Pay·Trade 연결 전수 점검·보강)에 따라 12개 플랫폼(aidodo.kr·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·cs·pay)의 Pay 연결 상태를 전수 확인하고 양방향 연결을 보강했다. `work/b2b-aidodo-api`는 수정하지 않았다.
