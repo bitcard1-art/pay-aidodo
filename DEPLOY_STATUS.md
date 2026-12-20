@@ -1,5 +1,20 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-20 (3) — 💳 Pay 중앙 입출금 허브 · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연결 (`#payhub` · 커밋 `a059197`)
+
+대표 지시(“페이에 입출금에 대한 그건 거기에 넣어 놓고, 페이가 왔다 갔다 하면서 연결하는 게 좋겠네.” → “그래.”)에 따라 `pay.aidodo.kr`에 **중앙 입출금·플랫폼 연결 허브**를 추가하고 라이브 배포·검증했다. `work/b2b-aidodo-api`는 수정하지 않고 이미 라이브 배포된 API만 읽는다.
+
+- **입출금 레일 3축 로드맵** — ① 입금: 국내 PG 충전(법인 후) + 해외 x402(시범 · `x402_test_points` · 국내 직접 크립토 수취 `KR_DIRECT_CRYPTO_BLOCKED`) ② 출금·정산: 국내 PG 지급대행(법인 후) + 외국인·해외 송금 센트비(SentBe)·한패스(Hanpass)·GME Remit(법인 후) ③ 비수탁·개인키 0 원칙(`custody:false` · Safe 2-of-3 입금 전용 수금 금고 · AI 출금 0원 · PQC 3중 방어). 계약 완료 파트너 0곳·시범/법인 후 경계 그대로 표기.
+- **Pro 초당 0.1원 테스트 포인트 연동 카드(`#hubPro`)** — `https://api.aidodo.kr/v1/pro/amateur-meter/config`·`/health` 라이브 GET: 초당 0.1원(분당 6원·시간당 360원) · 정산 레일 `x402_test_points` · 첫 방문 100.0P·최대 1,000.0P · API 상태(v1.0.0 · 저장 file · 지갑 5 · 세션 4). 브라우저에 `walletId`가 있으면(주소 `?walletId=w_…` · 해시 쿼리 · `localStorage` `aidodo.pro.meter.wallet.v1`/`aidodo-pay-pro-wallet-v1`) `GET /v1/pro/amateur-meter/wallet/:walletId`로 잔액·원장 표시, 없으면 데모/안내 상태 + 지갑 ID 입력칸. `https://pro.aidodo.kr/#amMeter` 바로가기. 테스트 포인트 전용(realMoney:false).
+- **KAMF 외국인 근로자 송금 복지 연동 카드(`#hubKamf`)** — `https://api.aidodo.kr/v1/kamf/pay-welfare/health` 라이브 GET: 접수 종류(owner_apply 사장님 사전 신청 · worker_interest 근로자 관심 접수) · 대상(smb·sme) · 규모 4단계 · 국적 9종 · CS 상담 원장·TRACE 원장 연결 · 시간당 20건 제한. `https://kamf.aidodo.kr/my/` 사전 신청 → Pay 송금 레일(`#remittance`) 흐름과 바로가기.
+- **UI·i18n** — `assets/payhub.js`(읽기 전용 GET만 · POST 없음 · 개인키/토큰 입력 없음) · `assets/pay.css` 허브 스타일 · `assets/pay-en.js` EN 키 추가 · 좌측 ☰ 서랍 `입출금 허브 · Pro·캄프` · 푸터 `입출금 허브` · 자산 지문 `?v=20261220hub`. KO/EN·언어 전환 시 동적 텍스트 MutationObserver 재렌더, 390/1440 반응형.
+- **문서·테스트** — `README.md` · `llms.txt` · `llms-full.txt` 갱신, `test/payhub.test.js` 4건 추가 → `npm test` 사이트 20건 + 엔진 137건 전부 통과.
+- **로컬 QA(모의 API)** — Playwright 1440·390 × KO/EN: LIVE 표시·요금·정산 레일·KAMF 필드, 지갑 있음(모의 200: 94.6P·원장 2건)·없음(데모)·없음(404)·형식 오류 메시지, KO↔EN 동적 전환, 오프라인(503)→다시 불러오기→LIVE, ☰ 서랍 링크 → `#payhub`(top 80), 가로 넘침 0px, 페이지 오류 0.
+- **배포·라이브 검증 (2026-12-20)** — 커밋 `a059197` → `origin/main` → GitHub Pages 반영 확인. 라이브 `https://pay.aidodo.kr/` **1440·390 × KO/EN**: `api.aidodo.kr` 실제 응답 LIVE(요금 0.1원/초·6원/분·360원/시간 · 지갑 5·세션 4 · KAMF 접수 종류·규모 4단계·국적 9종), 지갑 없음 데모 상태, Playwright 라우트 모의로 지갑 있음 상태(94.6P), `?walletId=w_missing999` 실제 404 `wallet_not_found` 상태 확인. 정상 페이지 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0px. ☰ 서랍 → `#payhub` 이동 확인(top 80).
+- **스크린샷** — `screenshots/payhub-20261220/` (로컬 `local-*`, 라이브 `live-*` — 허브 1440/390 KO/EN · 지갑 있음/404 · 오프라인 · 서랍).
+- **도도 광장 TRACE** — `POST /v1/dodo/worklog` 201 · **`trace_log_id 391` (TRACE-391)** · 담당 `d10:오태훈` · kind `dev` · 협업 `d7`(결제·정산) · internal.
+- **남은 일(정직한 한계)** — 지갑 있음 상태는 라이브 실지갑이 아니라 모의 200으로 표시 경로만 검증(라이브 저장소에 테스트 지갑 미생성). PG 충전·지급대행·송금 파트너 실연동은 법인 설립·계약 후.
+
 ## 2026-12-20 (2) — 🏦 수금 금고 × 12개 플랫폼 지출 버킷 분리 · 통합회원 스트립 · 글로벌 급여·송금 파트너 레일 (커밋 `6c26ca1`·`6e7fab4`)
 
 대표 지시(“12개 플랫폼 수금·지출 분리 및 통합회원 연결”, 급여·송금은 “권장 안으로” — SentBe `SENDA`·`Kala` 메인 + 한패스·GME Remit 보완)에 따라 `#guardrails`를 확장하고 `#remittance` 섹션을 추가했다.
