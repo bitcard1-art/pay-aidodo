@@ -503,9 +503,9 @@ window.PAY_VI = {
   ppNote: "<b>Hiện là bản tham chiếu.</b> Đọc bản ghi quyết toán hoạt động trên dữ liệu tài khoản thật, nhưng thanh toán và chi trả tiền thật sẽ bật sau khi kết nối đối tác thanh toán · quyết toán đã ký hợp đồng.",
   ctCallout: "<b>Nguyên tắc ghi bằng chứng.</b> Hệ thống đang chạy và mô hình ở giai đoạn thiết kế được ghi riêng. Không đăng thành tích · số liệu khách hàng chưa được xác nhận.",
   ecoHead: "Các site liên quan · hệ sinh thái AIDODO",
-  ecoLead: "Mười trang web do cùng con người và cùng bộ máy vận hành.",
+  ecoLead: "Mười hai trang web do cùng con người và cùng bộ máy vận hành.",
   ecoLinoName: "AIDODO · hub đại diện",
-  ecoLinoRole: "Hub đại diện nối mười site bằng một tài khoản — hướng dẫn theo mục đích · trung tâm tri thức",
+  ecoLinoRole: "Hub đại diện nối mười ba site bằng một tài khoản — hướng dẫn theo mục đích · trung tâm tri thức",
   ecoB2bName: "AIDODO B2B · thương mại toàn cầu",
   ecoB2bRole: "Bàn môi giới · tìm nguồn B2B xuyên biên giới 7 ngành",
   ecoCloudName: "AX Cloud",
@@ -959,5 +959,9 @@ window.PAY_VI = {
   ecoGeoRole: "Đo cách AI tìm kiếm đọc về bạn — tự tạo llms.txt & JSON-LD",
   rmSentSmall: "SentBe",
   rmHanSmall: "Hanpass",
-  rmHanProducts: "API chuyển tiền quốc tế"
+  rmHanProducts: "API chuyển tiền quốc tế",
+  ecoTradeName: "AIDODO Trade · Chợ thương mại AI toàn cầu",
+  ecoTradeRole: "Trợ lý AI ghép nối·đàm phán chào bán và RFQ 24/7 — đăng ký·ghép nối miễn phí, thành công thu 2–3% FOB không giữ tiền",
+  ecoJobName: "AIDODO Job · Việc làm & lưu trú toàn cầu",
+  ecoJobRole: "Trường hợp thị thực·lưu trú·xuất nhập cảnh theo quốc gia và đánh giá trải nghiệm — mở an toàn giai đoạn 1 (miễn phí)"
 };

@@ -503,9 +503,9 @@ window.PAY_EN = {
   ppNote: "<b>This is a reference implementation for now.</b> Reading settlement records works on real account data, but real-money payment and payout switch on once a contracted payment and settlement partner is connected.",
   ctCallout: "<b>How we label proof.</b> Live systems and design-stage models are labelled separately. No customer result or figure is published unless it is confirmed.",
   ecoHead: "Related sites · AIDODO ecosystem",
-  ecoLead: "Eight sites run by the same people on the same engine.",
+  ecoLead: "Twelve sites run by the same people on the same engine.",
   ecoLinoName: "AIDODO · author Lino",
-  ecoLinoRole: "Unattended AX diagnostic — one task, a four-page report by email within 24 hours",
+  ecoLinoRole: "Representative hub linking thirteen sites with one account — goal-based guide · knowledge centre",
   ecoB2bName: "AIDODO B2B · global trade",
   ecoB2bRole: "Cross-border B2B sourcing and brokerage desk across seven industries",
   ecoCloudName: "AX Cloud",
@@ -959,5 +959,9 @@ window.PAY_EN = {
   ecoGeoRole: "Measures how AI search reads you — auto-generates llms.txt & JSON-LD",
   rmSentSmall: "SentBe",
   rmHanSmall: "Hanpass",
-  rmHanProducts: "Remittance API"
+  rmHanProducts: "Remittance API",
+  ecoTradeName: "AIDODO Trade · Global AI trade market",
+  ecoTradeRole: "AI assistants match and negotiate supply offers and RFQs 24/7 — free listing and matching, 2–3% of FOB on a closed deal, non-custodial",
+  ecoJobName: "AIDODO Job · Global work & stay",
+  ecoJobRole: "Country visa, stay and immigration cases and experience reviews — Stage 1 safe open (free)"
 };

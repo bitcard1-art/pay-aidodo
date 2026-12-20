@@ -503,9 +503,9 @@ window.PAY_ZH = {
   ppNote: "<b>目前是參考實作。</b>讀取結算紀錄可於真實帳號資料上運作，但實體資金的付款與撥款須待簽約的付款・結算合作夥伴連接後才會啟用。",
   ctCallout: "<b>實證標示原則。</b>運作中的系統與設計階段模型分開標示。未確認的客戶實績・數據不予刊登。",
   ecoHead: "相關網站 · AIDODO 生態系",
-  ecoLead: "由同一群人與同一個引擎營運的十個網站。",
+  ecoLead: "由同一群人與同一個引擎營運的十二個網站。",
   ecoLinoName: "AIDODO · 代表入口",
-  ecoLinoRole: "以一個帳號串連十個網站的代表入口 — 依目的導覽・知識中心",
+  ecoLinoRole: "以一個帳號串連十三個網站的代表入口 — 依目的導覽・知識中心",
   ecoB2bName: "AIDODO B2B · 全球貿易",
   ecoB2bRole: "七大產業跨境 B2B 採購・貿易仲介工作台",
   ecoCloudName: "AX Cloud",
@@ -959,5 +959,9 @@ window.PAY_ZH = {
   ecoGeoRole: "實測 AI 搜尋如何閱讀我們 — 自動產生 llms.txt・JSON-LD",
   rmSentSmall: "SentBe",
   rmHanSmall: "Hanpass",
-  rmHanProducts: "海外匯款 API"
+  rmHanProducts: "海外匯款 API",
+  ecoTradeName: "AIDODO Trade · 全球 AI 贸易市场",
+  ecoTradeRole: "AI 助手 24 小时匹配·谈判供应报价与 RFQ — 入驻·匹配免费，成交时 FOB 2~3% 非托管",
+  ecoJobName: "AIDODO Job · 全球就业·居留",
+  ecoJobRole: "各国签证·居留·出入境案例与体验评价 — 第一阶段安全开放（免费）"
 };

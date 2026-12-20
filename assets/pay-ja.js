@@ -503,9 +503,9 @@ window.PAY_JA = {
   ppNote: "<b>今は参照実装です。</b>精算記録の読み取りは実際のアカウントデータで動作しますが、実資金の決済・支払は契約した決済・精算パートナーを接続してから稼働します。",
   ctCallout: "<b>実証表記の原則。</b>稼働中のシステムと設計段階のモデルを区別して表記します。確認されていない顧客実績・数値は掲載しません。",
   ecoHead: "関連サイト · AIDODO エコシステム",
-  ecoLead: "同じ人と同じエンジンが運営する10のサイトです。",
+  ecoLead: "同じ人と同じエンジンが運営する12のサイトです。",
   ecoLinoName: "AIDODO · 代表ハブ",
-  ecoLinoRole: "10のサイトを1つのアカウントでつなぐ代表ハブ — 目的別案内・知識センター",
+  ecoLinoRole: "13のサイトを1つのアカウントでつなぐ代表ハブ — 目的別案内・知識センター",
   ecoB2bName: "AIDODO B2B · グローバルトレード",
   ecoB2bRole: "7大業種のクロスボーダー B2B ソーシング・貿易仲介デスク",
   ecoCloudName: "AX Cloud",
@@ -959,5 +959,9 @@ window.PAY_JA = {
   ecoGeoRole: "AI 検索が私たちをどう読むか実測 — llms.txt・JSON-LD 自動生成",
   rmSentSmall: "セントビー",
   rmHanSmall: "ハンパス",
-  rmHanProducts: "海外送金 API"
+  rmHanProducts: "海外送金 API",
+  ecoTradeName: "AIDODO Trade · グローバルAI貿易市場",
+  ecoTradeRole: "AIアシスタントが24時間オファー・RFQをマッチング・交渉 — 掲載・マッチング無料、成約時FOB 2〜3%非預託",
+  ecoJobName: "AIDODO Job · グローバル雇用・滞在",
+  ecoJobRole: "国別のビザ・滞在・入出国事例と体験レビュー — 第1段階の安全公開（無料）"
 };
