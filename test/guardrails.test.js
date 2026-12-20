@@ -245,7 +245,8 @@ test("guardrails(분리): ① 수금 금고(Treasury) 카드와 ② 12개 플랫
   assert.match(G, /수금 금고/);
   assert.match(G, /Safe 2-of-3/);
   assert.match(G, /입금 전용/);
-  assert.match(G, /에이전트 출금 불가/);
+  assert.match(G, /에이전트 출금 요청 차단/);
+  assert.match(G, /정책 엔진상 에이전트의 임의 출금 요청을 차단하도록 설계돼 있습니다/);
   assert.match(G, /0원|\$0/);
   assert.match(G, /PQC/);
   assert.match(G, /12개 플랫폼/);

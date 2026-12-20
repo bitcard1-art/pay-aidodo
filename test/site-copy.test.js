@@ -102,7 +102,7 @@ test("review: 4개 언어 사전이 모든 data-i18n 키를 덮는다", () => {
   const keys = new Set([...html.matchAll(/data-i18n(?:-ph|-alt|-aria)?="([^"]+)"/g)].map((m) => m[1]));
   assert.ok(keys.size > 800);
   for (const [name, dict] of [["en", en], ["ja", ja], ["zh", zh], ["vi", vi]]) {
-    const missing = [...keys].filter((k) => !dict.includes(`"${k}":`));
+    const missing = [...keys].filter((k) => !new RegExp(`\\b${k}:`).test(dict));
     assert.equal(missing.length, 0, `${name} 사전 누락: ${missing.slice(0, 8).join(", ")}`);
   }
 });

@@ -379,3 +379,4 @@ pay.aidodo.kr 푸터가 4개 사이트를 잇고 있던 것과 반대로, 기존
 - 배포: 커밋 `7106951` → `origin/main` 푸시, `https://pay.aidodo.kr/` 라이브 반영 확인(play-ja/zh/vi.js HTTP 200 · last-modified 2026-12-20 11:21 GMT).
 - 라이브 Playwright 검증(2026-12-20): 1440×900·390×844 × ko/en/ja/zh/vi 전 10케이스 통과 — 가로 넘침 0px, 페이지·콘솔 오류 0, 금지 절대 표현 0, 데스크톱 도입 문의~푸터 스크롤 스윕 겹침 0건(푸터 고지 여유 61px), 모바일 본문 AI 상담 버튼으로 채팅 패널 열림. 스크린샷 `downloads/pay-review-20261220/{d,m}/` 70장.
 - 도도 광장 TRACE 기록: **TRACE-420** (기술·인프라 본부 · 협조 결제·정산/CS).
+- 자동 테스트(Node 22): 사이트 `node --test test/*.test.js` **27/27 통과**, 엔진 `npm test` **137/137 통과**.
