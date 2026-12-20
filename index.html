@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDODO Pay — 참조 구현(비수탁 B2B 결제 오케스트레이션) · pay.aidodo.kr</title>
-<meta name="description" content="AIDODO Pay는 참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 파트너 계약 완료 후 실자금 결제가 가동되며 현재는 실자금 결제가 불가합니다(시범·Mock). 0.5%는 AIDODO 자사 오케스트레이션 수수료이며 PG·카드사·해외송금 등 파트너 실비는 별도입니다. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG), 해외 바이어의 인허가 파트너 원화 정산, 한국 AIDODO 법인(설립 추진 중)과 홍콩 법인(설립 예정)의 정산 경로를 설계합니다. 홍콩 법인(설립 예정)의 Stripe HK 카드·USDC→USD/HKD 정산을 라우팅합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 홍콩 법인(설립 예정)의 해외 정산 레일에서만 열릴 예정입니다. AIDODO는 VASP·PG·외국환업자가 아니며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다.">
+<meta name="description" content="AIDODO Pay는 참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 파트너 계약 완료 후 실자금 결제가 가동되며 현재는 실자금 결제가 불가합니다(시범·Mock). 0.5%는 AIDODO 자사 오케스트레이션 수수료이며 PG·카드사·해외송금 등 파트너 실비는 별도입니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 인보이스 하나로 국내 원화(국내 은행 법인계좌 직접 계좌이체·가상계좌/펌뱅킹·전자세금계산서, 카드 자동결제가 필요한 경로만 국내 PG 선택)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T·인허가 파트너 법정화폐 정산)을 설계합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 시범(x402_test_points)으로만 표시하며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다. AIDODO는 VASP·PG·외국환업자가 아닙니다.">
 <meta name="author" content="Youngdo Lee · KRSYS Inc.">
 <meta name="robots" content="index,follow">
 <meta name="naver-site-verification" content="7618b8295ae3a8ad110deaa44a405bb46076ee88" />
@@ -23,14 +23,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="AIDODO Pay — 비수탁 B2B 결제 오케스트레이션">
-<meta property="og:description" content="참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 — 인보이스 하나로 국내 원화·해외 바이어 원화 정산·홍콩 법인(설립 예정) USD/HKD 정산 경로를 설계합니다. 한국 AIDODO 법인은 설립 추진 중(12월 30일 세무사 미팅 예정), 홍콩 법인은 설립 예정 · 개설 후 적용입니다. 파트너 계약 완료 후 실자금 결제 가동(현재 실자금 결제 불가). AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
+<meta property="og:description" content="참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 — 인보이스 하나로 국내 원화(전자세금계산서·국내 은행 법인계좌 직접 계좌이체)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T) 경로를 설계합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제이며, 한국 AIDODO 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. 파트너 계약 완료 후 실자금 결제 가동(현재 실자금 결제 불가). AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
 <meta property="og:url" content="https://pay.aidodo.kr/">
 <meta property="og:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AIDODO Pay — non-custodial B2B payment orchestration">
-<meta name="twitter:description" content="One invoice, routed to the right rail: KRW rails in Korea, licensed-partner KRW payout for overseas buyers, Stripe Hong Kong USD/HKD settlement, and AI-agent micropayments (x402) on the Hong Kong rail. AIDODO is not a VASP, PG or FX business.">
+<meta name="twitter:description" content="One invoice, routed to the right rail: electronic tax invoices and direct bank transfers from a Korean corporate bank account, optional domestic card PG where auto-billing is needed, and overseas collection through Airwallex or a foreign-exchange bank T/T — single Korean entity, no Hong Kong entity. AI-agent micropayments (x402) are shown as a pilot only. AIDODO is not a VASP, PG or FX business.">
 <meta name="twitter:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -49,7 +49,7 @@
         "KRSYS"
       ],
       "url": "https://pay.aidodo.kr/",
-      "description": "Non-custodial B2B payment orchestration SaaS that routes one invoice to licensed Korean and Hong Kong settlement rails. AIDODO is not a VASP, payment gateway or foreign-exchange business and never receives, holds, converts or transmits customer funds.",
+      "description": "Non-custodial B2B payment orchestration SaaS that routes one invoice to licensed Korean settlement rails — a Korean bank corporate account (direct transfer, virtual account, firm banking) with electronic tax invoices, optional domestic card PG, and overseas collection through Airwallex or a foreign-exchange bank T/T. Single Korean entity, no Hong Kong entity. AIDODO is not a VASP, payment gateway or foreign-exchange business and never receives, holds, converts or transmits customer funds.",
       "parentOrganization": {
         "@type": "Organization",
         "name": "주식회사 케이알시스",
@@ -168,7 +168,6 @@
       ],
       "areaServed": [
         "Korea",
-        "Hong Kong",
         "Worldwide"
       ],
       "identifier": [
@@ -301,14 +300,13 @@
       },
       "areaServed": [
         "Korea",
-        "Hong Kong",
         "Worldwide"
       ],
       "description": "Reference implementation: invoice and payment-intent creation, jurisdiction-aware routing to licensed partners, webhook verification with idempotency, TRACE audit records and PPR human approval for refunds and manual settlement. Real-money payment goes live after partner contracts are completed; no real-money payment is processed today. Direct stablecoin receipt is never routed for a Korean entity or Korean payee.",
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "description": "Indicative orchestration pricing: AIDODO orchestration SaaS fee 0.5% on settled transactions, billed monthly as a separate invoice and never deducted from funds. Partner cost: Korean KRW rails 0–2.2%, licensed-partner KRW payout 1.5%, Hong Kong USD rails 0.85–3.5%, stablecoin-to-USD settlement 1.1%. All-in for licensed-partner and stablecoin routes is 1.5–2.0% (1.35% via a USD receiving account), half or less of the 4.0% midpoint of the 3.5–4.5% legacy card/wire benchmark. Final pricing depends on the licensed partner contract."
+        "description": "Indicative orchestration pricing: AIDODO orchestration SaaS fee 0.5% on settled transactions, billed monthly as a separate invoice and never deducted from funds. Partner cost: Korean KRW rails 0–2.2%, licensed-partner KRW payout 1.5%, Airwallex USD receiving account 1.0%, foreign-exchange bank T/T 0.9% + $30, domestic card PG 2.2%. All-in for licensed-partner and Airwallex routes is 1.5–2.0% (1.4% + $30 via T/T), half or less of the 4.0% midpoint of the 3.5–4.5% legacy card/wire benchmark. Final pricing depends on the licensed partner contract."
       },
       "disambiguatingDescription": "AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다."
     },
@@ -328,7 +326,7 @@
           "name": "국내 법인이 스테이블코인으로 무역대금을 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "제공하지 않습니다. 2026-12-03 시행 개정 외국환거래법 아래에서도 무역대금의 스테이블코인 직접 수령·환전은 허용되지 않습니다. 국내 수취인에게는 원화 계좌이체·세금계산서·국내 정식 PG, 또는 해외 바이어 결제의 인허가 파트너 원화 정산(D+1)·외국환은행 T/T만 라우팅합니다."
+            "text": "제공하지 않습니다. 2026-12-03 시행 개정 외국환거래법 아래에서도 무역대금의 스테이블코인 직접 수령·환전은 허용되지 않습니다. 국내 수취인에게는 국내 은행 법인계좌 직접 계좌이체·전자세금계산서, 카드 자동결제가 필요한 경로만 국내 정식 PG, 또는 해외 바이어 결제의 Airwallex 해외 수취·인허가 파트너 원화 정산(D+1)·외국환은행 T/T만 라우팅합니다."
           }
         },
         {
@@ -336,7 +334,7 @@
           "name": "AIDODO가 고객의 돈을 보관하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. AIDODO는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 PG, 외국환은행, Triple-A, Stripe Hong Kong, Airwallex, Statrys)가 수행합니다."
+            "text": "아닙니다. AIDODO는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 은행, 국내 카드 PG(선택), Airwallex, 외국환은행, Triple-A(검토))가 수행합니다."
           }
         },
         {
@@ -344,7 +342,7 @@
           "name": "해외 바이어가 USDC로 결제하면 어떻게 정산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "수취인이 국내 법인이면 인허가 파트너가 현지에서 법정화폐로 전환한 뒤 외국환은행 계좌로 원화를 입금합니다(D+1). 해외 법인 간 거래이고 수취 관할이 허용된 경우에만 Stripe Hong Kong을 통해 USDC/USDT를 USD 또는 HKD로 정산합니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다."
+            "text": "AIDODO는 스테이블코인 직접 수취를 제공하지 않습니다. 해외 바이어 결제는 Airwallex 해외 수취 계좌(연동 예정·계약 대기) 또는 인허가 파트너(Triple-A, 검토)의 법정화폐 정산으로 외국환은행 계좌에 원화를 입금(D+1)하거나 외국환은행 T/T로 받습니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다."
           }
         },
         {
@@ -368,7 +366,7 @@
           "name": "AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인(설립 예정)의 해외 정산 레일에서만 열릴 예정입니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED)."
+            "text": "지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 이 사이트에서 시범(x402_test_points)으로만 표시하고 실자금 레일은 한국 법인 설립·파트너 계약 후 별도 검토합니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED)."
           }
         },
         {
@@ -428,7 +426,7 @@
       <a class="rail-a" href="#plain" data-rail-spy><span data-i18n="railPlain">쉬운 설명</span><i data-i18n="railPlainS">In plain words</i></a>
       <a class="rail-a" href="#how" data-rail-spy><span data-i18n="railHow">인보이스 → 경로</span><i data-i18n="railHowS">Architecture</i></a>
       <a class="rail-a" href="#routes" data-rail-spy><span data-i18n="railRoutes">라우팅 3 + 2</span><i data-i18n="railRoutesS">Routing</i></a>
-      <a class="rail-a" href="#entities" data-rail-spy><span data-i18n="railEntities">정산 엔티티 KR·HK</span><i data-i18n="railEntitiesS">Entities</i></a>
+      <a class="rail-a" href="#entities" data-rail-spy><span data-i18n="railEntities">정산 체계 KR 단일</span><i data-i18n="railEntitiesS">Entities</i></a>
     </div>
     <div class="rail-grp">
       <p class="rail-h"><span data-i18n="railG2">수수료 · 정산</span><i data-i18n="railG2s">Fees &amp; settlement</i></p>
@@ -545,7 +543,7 @@
     <div class="hero-grid">
       <div>
         <h1 class="hero-h" data-i18n="heroH">돈은 우리가 보관하지 않습니다.<br>맞는 결제 경로를<br><em>설계합니다</em></h1>
-        <p class="hero-lead" data-i18n="heroLead">AIDODO Pay는 B2B 인보이스와 결제 링크를 <strong>인허가를 가진 결제·정산 파트너</strong>에 연결하도록 설계한 소프트웨어입니다. 국내 거래는 원화 계좌이체·세금계산서·국내 PG로, 해외 바이어 결제는 인허가 파트너의 원화 정산으로, 해외 법인 간 거래는 홍콩 법인(설립 예정)이 Stripe Hong Kong·Airwallex·Statrys로 라우팅하도록 설계했습니다. 주식회사 AIDODO는 아직 설립 전으로, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이고 홍콩 법인은 설립 예정 · 개설 후 적용입니다. <strong>지금 공개된 것은 참조 구현이며, 파트너 계약을 마친 곳이 없어 현재는 실제 결제·정산이 일어나지 않습니다.</strong> 표시된 0.5%는 AIDODO 자사 오케스트레이션 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비는 별도입니다.</p>
+        <p class="hero-lead" data-i18n="heroLead">AIDODO Pay는 B2B 인보이스와 결제 링크를 <strong>인허가를 가진 결제·정산 파트너</strong>에 연결하도록 설계한 소프트웨어입니다. 국내 원화 거래는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영하며, 주식회사 AIDODO는 아직 설립 전으로 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. <strong>지금 공개된 것은 참조 구현이며, 파트너 계약을 마친 곳이 없어 현재는 실제 결제·정산이 일어나지 않습니다.</strong> 표시된 0.5%는 AIDODO 자사 오케스트레이션 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비는 별도입니다.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#fee" data-i18n="btnFee">수수료 비교해 보기</a>
           <a class="btn btn-ghost-light" href="#inquiry" data-i18n="btnInquiry">도입 문의</a>
@@ -555,11 +553,11 @@
       </div>
       <aside class="hero-card" aria-label="정산 구조 요약" data-i18n-aria="hcAria">
         <h2 data-i18n="hcKicker">한 장의 인보이스, 세 개의 정산선</h2>
-        <p class="hc-title" data-i18n="hcTitle">한국 법인(설립 추진) · 홍콩 법인(설립 예정) · 인허가 파트너</p>
-        <p class="hc-sub" data-i18n="hcSub">결제자의 관할, 수취인의 관할, 통화와 결제수단을 보고 엔진이 경로를 정합니다. 사람이 승인해야 할 일은 승인선으로 넘깁니다. 정산 엔티티 두 곳은 모두 설립 전 단계입니다 — 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정), 홍콩 법인은 설립 예정 · 개설 후 적용입니다.</p>
+        <p class="hc-title" data-i18n="hcTitle">한국 법인(설립 추진) 단일 체제 · 국내 은행 · Airwallex</p>
+        <p class="hc-sub" data-i18n="hcSub">결제자의 관할, 수취인의 관할, 통화와 결제수단을 보고 엔진이 경로를 정합니다. 사람이 승인해야 할 일은 승인선으로 넘깁니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영하며, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다.</p>
         <ul class="tier-mini">
-          <li><span class="n">KR</span><span class="t"><span data-i18n="hc1t">한국 법인 (설립 추진 중)</span><span class="d" data-i18n="hc1d">개설 후 — 세금계산서 · 원화 계좌이체 · 국내 PG · 해외 바이어 원화 정산</span></span></li>
-          <li><span class="n">HK</span><span class="t"><span data-i18n="hc2t">홍콩 법인 (설립 예정 · 글로벌 허브)</span><span class="d" data-i18n="hc2d">개설 후 — Stripe HK 카드 · USDC/USDT → USD/HKD · Airwallex · Statrys</span></span></li>
+          <li><span class="n">KR</span><span class="t"><span data-i18n="hc1t">한국 법인 — 국내 원화 거래 (설립 추진 중)</span><span class="d" data-i18n="hc1d">개설 후 — 전자세금계산서 · 국내 은행 법인계좌 직접 계좌이체 · 카드 자동결제만 국내 PG(선택)</span></span></li>
+          <li><span class="n">GL</span><span class="t"><span data-i18n="hc2t">해외 수취·글로벌 정산 (한국 법인 단일)</span><span class="d" data-i18n="hc2d">Airwallex · 외국환은행 T/T — 연동 예정 · 계약 대기</span></span></li>
           <li><span class="n">PPR</span><span class="t"><span data-i18n="hc3t">사람 승인선</span><span class="d" data-i18n="hc3d">환불·수동 정산은 자동 실행하지 않습니다</span></span></li>
         </ul>
         <p class="hero-flow" data-i18n="hcFlow"><b>실행 흐름</b> 인보이스 생성 → 라우팅 → 파트너 결제·정산 → 웹훅 검증 → TRACE 기록</p>
@@ -571,7 +569,7 @@
     <div class="container">
       <div class="fact-row">
         <div class="fact"><div class="k" data-i18n="f1k">자금 보관</div><div class="v" data-i18n="f1v">0원<small>비수탁 · 인허가 파트너가 수취·정산</small></div></div>
-        <div class="fact"><div class="k" data-i18n="f2k">정산 엔티티 (개설 후 가동)</div><div class="v" data-i18n="f2v">한국(설립 추진) · 홍콩(설립 예정)<small>개설 후 가동 — 국내 원화 / 해외 USD·HKD</small></div></div>
+        <div class="fact"><div class="k" data-i18n="f2k">정산 체계 (개설 후 가동)</div><div class="v" data-i18n="f2v">한국 법인 단일<small>국내 은행 계좌이체 · Airwallex — 설립 추진</small></div></div>
         <div class="fact"><div class="k" data-i18n="f3k">연동 플랫폼</div><div class="v" data-i18n="f3v">4개<small>aidodo.kr · b2b · cloud · bpo</small></div></div>
         <div class="fact"><div class="k" data-i18n="f4k">감사 기록</div><div class="v" data-i18n="f4v">TRACE<small>해시 체인 · 누가 무엇을 확정했는지</small></div></div>
       </div>
@@ -594,7 +592,7 @@
     <span class="legal-tag" data-i18n="legalTag">법적 지위</span>
     <div>
       <h2 class="legal-h" id="legalBandTitle" data-i18n="legalBandH">AIDODO Pay는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아닙니다.</h2>
-      <p class="legal-p" data-i18n="legalBandP">B2B 인보이스와 결제 링크를 연결하는 순수 SaaS이며, 고객의 가상자산·자금을 직접 수취·보관·환전·송금하지 않습니다. 국내 법인·국내 수취인의 스테이블코인 직접 수취는 라우팅하지 않고, 해외 법인 간 스테이블코인 결제도 지급결제가 법제화된 관할과 인허가 파트너 경유로만 표시합니다.</p>
+      <p class="legal-p" data-i18n="legalBandP">B2B 인보이스와 결제 링크를 연결하는 순수 SaaS이며, 고객의 가상자산·자금을 직접 수취·보관·환전·송금하지 않습니다. 국내 법인·국내 수취인의 스테이블코인 직접 수취는 라우팅하지 않으며, 해외 법인 간 거래를 포함해 스테이블코인 직접 수취는 허용 관할과 인허가 파트너 계약 확인 전에는 열지 않습니다.</p>
     </div>
     <a class="btn btn-outline btn-sm legal-cta" href="#legal" data-i18n="legalCta">컴플라이언스 자세히</a>
   </div>
@@ -644,9 +642,9 @@
         <h3 data-i18n="plGlH">글로벌 건 — 파트너 원가 + AIDODO 0.5%</h3>
         <ul class="plain-list">
           <li data-i18n="plGl1">인허가 파트너 법정화폐 정산: 1.5% → <b>총 2.0%</b></li>
-          <li data-i18n="plGl2">USDC/USDT → USD (Stripe HK): 1.1% → <b>총 1.6%</b></li>
-          <li data-i18n="plGl3">달러 수취계좌(Statrys): 0.85% → <b>총 1.35%</b></li>
-          <li data-i18n="plGl4">홍콩 카드 결제: 3.5% → <b>총 4.0%</b> (기존 카드·송금 3.5~4.5%와 비슷)</li>
+          <li data-i18n="plGl2">Airwallex 달러 수취: 1.0% → <b>총 1.5%</b></li>
+          <li data-i18n="plGl3">외국환은행 T/T: 0.9% + $30 → <b>총 1.4% + $30</b></li>
+          <li data-i18n="plGl4">국내 카드 PG(선택): 2.2% → <b>총 2.7%</b> (카드 자동결제가 필요한 경로만)</li>
         </ul>
         <p class="plain-cap" data-i18n="plGlP">글로벌 건은 파트너가 환전·정산하면서 받는 원가가 붙습니다. 위 값은 제안·추정치이며 계약 조건으로 확정됩니다.</p>
       </div>
@@ -665,7 +663,7 @@
     <ul class="flow reveal">
       <li><span class="st">01</span><span class="tt" data-i18n="how1t">인보이스·결제 인텐트 생성</span><span class="dd" data-i18n="how1d">플랫폼·테넌트·금액·통화·결제자/수취인 관할을 받아 결제 인텐트를 만듭니다.</span></li>
       <li><span class="st">02</span><span class="tt" data-i18n="how2t">스마트 라우팅</span><span class="dd" data-i18n="how2d">관할·통화·수단을 보고 레일을 고릅니다. 한국이 당사자면 스테이블코인은 후보에서 제외합니다.</span></li>
-      <li><span class="st">03</span><span class="tt" data-i18n="how3t">파트너 결제·정산</span><span class="dd" data-i18n="how3d">국내 PG·은행, Triple-A, Stripe HK, Airwallex, Statrys가 실제 수취·환전·정산을 합니다.</span></li>
+      <li><span class="st">03</span><span class="tt" data-i18n="how3t">파트너 결제·정산</span><span class="dd" data-i18n="how3d">국내 은행, 국내 카드 PG(선택), Airwallex, 외국환은행(T/T), Triple-A(검토)가 실제 수취·환전·정산을 합니다.</span></li>
       <li><span class="st">04</span><span class="tt" data-i18n="how4t">웹훅 검증 · TRACE · 승인</span><span class="dd" data-i18n="how4d">서명 검증과 멱등 처리 후 상태를 남기고, 환불·수동 정산은 사람 승인으로 넘깁니다.</span></li>
     </ul>
     <div class="grid g3 reveal" style="margin-top:18px">
@@ -682,7 +680,7 @@
       <div class="card">
         <span class="num">03</span>
         <h3 data-i18n="howC3h">결과 — 한 화면, 여러 나라</h3>
-        <p data-i18n="howC3p">한국·홍콩 두 정산 엔티티(개설 후 가동 예정)와 파트너 레일을 같은 인보이스·같은 승인선·같은 TRACE 위에서 다루도록 설계했습니다.</p>
+        <p data-i18n="howC3p">한국 법인 단일 정산 체계와 파트너 레일을 같은 인보이스·같은 승인선·같은 TRACE 위에서 다루도록 설계했습니다.</p>
       </div>
     </div>
   </div>
@@ -770,7 +768,7 @@
           </select>
         </div>
         <div class="sim-entity">
-          <span class="k" data-i18n="simEntityK">정산 엔티티</span>
+          <span class="k" data-i18n="simEntityK">정산 주체</span>
           <span class="badge" id="simEntity">—</span>
         </div>
       </div>
@@ -785,7 +783,7 @@
         <div class="sim-bd">
           <div class="sim-bd-row">
             <span class="k" data-i18n="simBdPartnerK">파트너 원가 (인허가 파트너)</span>
-            <span class="s" data-i18n="simBdPartnerS">Triple-A · Stripe HK · 수취계좌 — 파트너가 정산 시 공제</span>
+            <span class="s" data-i18n="simBdPartnerS">Triple-A(검토) · Airwallex · 국내 은행 — 파트너가 정산 시 공제</span>
             <span class="v" id="simPartnerFee">—</span>
           </div>
           <div class="sim-bd-row is-aidodo">
@@ -883,13 +881,13 @@
             <div class="field">
               <label for="mxEntity" data-i18n="mxEntityL">수취 주체</label>
               <select id="mxEntity">
-                <option value="HK" data-i18n="mxEntHk">홍콩 법인 (설립 예정 · 해외 정산 레일)</option>
+                <option value="HK" data-i18n="mxEntHk">해외 수취 레일 (시범 · USDC)</option>
                 <option value="KR" data-i18n="mxEntKr">국내 사업자 (선불 충전·월말 정산)</option>
               </select>
             </div>
           </div>
           <div class="sim-entity">
-            <span class="k" data-i18n="simEntityK">정산 엔티티</span>
+            <span class="k" data-i18n="simEntityK">정산 주체</span>
             <span class="badge" id="mxEntityBadge">—</span>
           </div>
         </div>
@@ -962,7 +960,7 @@
       <div class="cb-col is-in">
         <h3 data-i18n="cbInH">계산 결과에 포함된 비용</h3>
         <ul>
-          <li data-i18n="cbIn1">인허가 파트너 표시 요율 (예: Triple-A 1.5%, Stripe HK 1.1~3.5%, 국내 PG 2.2%)</li>
+          <li data-i18n="cbIn1">인허가 파트너 표시 요율 (예: Triple-A 1.5%, Airwallex 1.0%, 외국환은행 T/T 0.9% + $30, 국내 카드 PG 2.2%)</li>
           <li data-i18n="cbIn2">표에 적힌 건당 고정비 (예: 외국환은행 T/T $30)</li>
           <li data-i18n="cbIn3">AIDODO 오케스트레이션 이용료 0.5% (정산 완료 건 기준)</li>
         </ul>
@@ -1034,7 +1032,7 @@
             <td data-i18n="x4R2c2">$0.001</td>
             <td class="price" data-i18n="x4R2c3">월 1,000건 무료<small>이후 건당 $0.001 · 배치 바우처 $0.0001</small></td>
             <td data-i18n="x4R2c4">구매자 0원 (facilitator 부담) · 건별 온체인, 수분 내</td>
-            <td data-i18n="x4R2c5">불가 — 홍콩 법인(설립 예정) 해외 레일</td>
+            <td data-i18n="x4R2c5">불가 — 국내 수취인 직접 USDC 수취 차단</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="x4R3c1">Circle Nanopayments (Gateway)</td>
@@ -1042,13 +1040,13 @@
             <td data-i18n="x4R3c2">$0.000001</td>
             <td class="price" data-i18n="x4R3c3">건당 $0<small>배치 정산 · 가스비 0</small></td>
             <td data-i18n="x4R3c4">가스비 0원 · 배치(하루 여러 차례 확정)</td>
-            <td data-i18n="x4R3c5">불가 — 홍콩 법인(설립 예정) 해외 레일</td>
+            <td data-i18n="x4R3c5">불가 — 국내 수취인 직접 USDC 수취 차단</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="sim-note note-dark" style="margin-top:12px" data-i18n="x4Note">출처: x402는 Coinbase가 개발해 2026-04 Linux Foundation 산하 x402 Foundation으로 넘긴 HTTP 402 표준이고, CDP Facilitator 가격은 2026-12 확인 기준입니다(<a href="https://docs.cdp.coinbase.com/x402/seller/facilitator" target="_blank" rel="noopener">문서</a>). Circle Nanopayments는 2026-04 메인넷 가동, Gateway 배치 정산으로 가스비 0·최소 $0.000001입니다(<a href="https://developers.circle.com/gateway-nanopayments" target="_blank" rel="noopener">문서</a>). 표시 값은 제안·추정치이며 실제 비용은 계약 조건으로 확정됩니다.</p>
-    <div class="callout callout-dark reveal" style="margin-top:22px" data-i18n="x4Guard"><b>이 레일은 AI 호출 전용이고, 초소액 USDC 직접 수취는 홍콩 법인(설립 예정)의 해외 정산 레일에서만 열릴 예정입니다.</b> 사람이 매장에서 내는 결제는 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧으로 분기하고, 국내 사업자의 정산은 월말 0.5% 인보이스로 처리합니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). AIDODO는 자금을 보관하지 않으며, 수취·정산은 x402 facilitator와 Circle Gateway가 자기 명의로 수행합니다.</div>
+    <div class="callout callout-dark reveal" style="margin-top:22px" data-i18n="x4Guard"><b>이 레일은 AI 호출 전용입니다.</b> 초소액 USDC 직접 수취는 국내 수취인·국내 사업자에게 제공하지 않습니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). 이 사이트의 x402는 <code>x402_test_points</code> 시범 기록으로만 표시하며, 실자금 레일은 한국 법인 설립·파트너 계약 후 별도 검토합니다. 사람이 매장에서 내는 결제는 카드·국내 PG·국내 은행 계좌이체를 그대로 씁니다. 국내 사업자의 정산은 월말 0.5% 인보이스로 처리합니다. AIDODO는 자금을 보관하지 않으며, 수취·정산은 x402 facilitator와 Circle Gateway가 자기 명의로 수행합니다.</div>
 
     <div class="sec-head reveal" style="margin-top:48px">
       <span class="kicker" data-i18n="x4PfKicker">적용 예시</span>
@@ -1111,7 +1109,7 @@
 
     <div class="hub-axis-head reveal">
       <h3 data-i18n="hubAxisH">입출금 레일 3축 로드맵</h3>
-      <p data-i18n="hubAxisP">확정 전(법인 설립 후 제휴·연동 예정)과 시범(테스트)을 구분해 적었습니다 — 계약 완료 파트너는 아직 0곳입니다. AIDODO 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이고, 홍콩 법인은 설립 예정 · 개설 후 적용입니다.</p>
+      <p data-i18n="hubAxisP">확정 전(법인 설립 후 제휴·연동 예정)과 시범(테스트)을 구분해 적었습니다 — 계약 완료 파트너는 아직 0곳입니다. AIDODO 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이며, 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다.</p>
     </div>
     <div class="hub-axis reveal">
       <article class="hub-ax" data-axis="in">
@@ -1378,7 +1376,7 @@
     <div class="hub-axis-head reveal hub-links-head">
       <span class="kicker" data-i18n="hubMatrixKicker">13 DOMAINS · 11 CORE PLATFORMS · PAY LINKS</span>
       <h3 data-i18n="hubMatrixH">AIDODO 13개 도메인 · 11대 핵심 플랫폼 — Pay 연결 한눈에</h3>
-      <p data-i18n="hubMatrixP">대표 허브 aidodo.kr, 11대 핵심 플랫폼, 통합 고객센터 cs.aidodo.kr까지 13개 도메인의 수수료·정산 구조와 현재 단계입니다. <b>시범/설계</b>는 아직 실자금 결제가 아니고, <b>법인 후 실결제</b>는 한국·홍콩 법인 설립과 파트너 계약 뒤에 열립니다.</p>
+      <p data-i18n="hubMatrixP">대표 허브 aidodo.kr, 11대 핵심 플랫폼, 통합 고객센터 cs.aidodo.kr까지 13개 도메인의 수수료·정산 구조와 현재 단계입니다. <b>시범/설계</b>는 아직 실자금 결제가 아니고, <b>법인 후 실결제</b>는 한국 법인 설립과 파트너 계약 뒤에 열립니다.</p>
     </div>
     <div class="hub-matrix reveal" role="list" aria-label="AIDODO 13개 도메인 Pay 연결 현황" data-i18n-aria="ariaHubMatrix">
       <article class="hub-mrow" role="listitem">
@@ -1502,7 +1500,7 @@
       <div class="card gr-pc">
         <span class="num" data-i18n="grC4k">04 · 비수탁 · 국내 차단</span>
         <h3 data-i18n="grC4h">KR 직접 크립토 수취는 닫혀 있습니다</h3>
-        <p data-i18n="grC4p">대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(<code>KR_DIRECT_CRYPTO_BLOCKED</code>)됩니다. 초소액 USDC 수취는 홍콩 법인(설립 예정)의 해외 레일에서만 열릴 예정입니다. AIDODO는 자금을 보관하지 않으며(VASP·PG·외국환업자 아님), 이 콘솔은 <b>참조 구현·시뮬레이터</b>입니다.</p>
+        <p data-i18n="grC4p">대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(<code>KR_DIRECT_CRYPTO_BLOCKED</code>)됩니다. 초소액 USDC 수취는 시범(<code>x402_test_points</code>)으로만 표시하며 실자금 레일은 한국 법인 설립·파트너 계약 후 별도 검토합니다. AIDODO는 자금을 보관하지 않으며(VASP·PG·외국환업자 아님), 이 콘솔은 <b>참조 구현·시뮬레이터</b>입니다.</p>
       </div>
     </div>
 
@@ -1791,7 +1789,7 @@
           <tr>
             <th data-i18n="rtTh1">상황</th>
             <th data-i18n="rtTh2">라우팅</th>
-            <th data-i18n="rtTh3">엔티티</th>
+            <th data-i18n="rtTh3">정산 주체</th>
             <th data-i18n="rtTh4">정산</th>
             <th data-i18n="rtTh5">추정 요율</th>
           </tr>
@@ -1799,24 +1797,24 @@
         <tbody>
           <tr>
             <td class="rowh" data-i18n="rt1c1">국내 기업 ↔ 국내 기업</td>
-            <td data-i18n="rt1c2">세금계산서 + 원화 계좌이체 · 국내 정식 PG 카드</td>
+            <td data-i18n="rt1c2">전자세금계산서 + 국내 은행 법인계좌 직접 계좌이체(가상계좌·펌뱅킹) · 카드 자동결제는 국내 카드 PG(선택)</td>
             <td>KR</td>
             <td data-i18n="rt1c4">원화 · D+0~D+3</td>
             <td class="price" data-i18n="rt1c5">0.5 ~ 2.7%</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="rt2c1">해외 바이어 → 국내 기업</td>
-            <td data-i18n="rt2c2">인허가 파트너(Triple-A) 법정화폐 정산 → 외국환은행 계좌 원화 입금, 또는 외국환은행 T/T</td>
+            <td data-i18n="rt2c2">Airwallex 해외 수취 계좌(달러) 또는 인허가 파트너(Triple-A, 검토) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) · 외국환은행 T/T</td>
             <td>KR</td>
             <td data-i18n="rt2c4">원화 · D+1 (T/T 1~3 영업일)</td>
-            <td class="price" data-i18n="rt2c5">2.0% (파트너 1.5% + AIDODO 0.5%) / 1.4% + $30</td>
+            <td class="price" data-i18n="rt2c5">1.5% / 2.0% / 1.4% + $30</td>
           </tr>
           <tr>
             <td class="rowh" data-i18n="rt3c1">해외 기업 ↔ 해외 기업</td>
-            <td data-i18n="rt3c2">Stripe Hong Kong 카드 · USDC/USDT → USD/HKD, Airwallex·Statrys 달러 수취</td>
-            <td>HK</td>
-            <td data-i18n="rt3c4">USD · HKD · D+0~D+7</td>
-            <td class="price" data-i18n="rt3c5">1.35 ~ 4.0%</td>
+            <td data-i18n="rt3c2">Airwallex 글로벌 수취 계좌(연동 예정·계약 대기) · 외국환은행 T/T</td>
+            <td>KR</td>
+            <td data-i18n="rt3c4">USD · D+1~D+3 (T/T 1~3 영업일)</td>
+            <td class="price" data-i18n="rt3c5">1.4% + $30 ~ 2.0%</td>
           </tr>
           <tr class="is-blocked">
             <td class="rowh" data-i18n="rt4c1">국내 수취인 · 스테이블코인 직접 수취</td>
@@ -1845,7 +1843,7 @@
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="ptKicker">파트너 상태</span>
       <h2 class="sec-h" data-i18n="ptH">계약 완료 파트너 0곳,<br>나머지는 모두 예정·연동 대기입니다</h2>
-      <p class="sec-lead" data-i18n="ptLead">결제·정산은 인허가 파트너가 자기 이름과 자기 계좌로 수행합니다. 아래는 2026-12-17 기준 계약 상태이며, <b>계약 완료</b>와 <b>예정·연동 대기</b>를 구분해 적었습니다. 계약을 마친 파트너가 없는 경로는 <b>실자금 결제가 가동되지 않습니다</b> — 지금은 참조 구현 단계입니다.</p>
+      <p class="sec-lead" data-i18n="ptLead">결제·정산은 인허가 파트너가 자기 이름과 자기 계좌로 수행합니다. 아래는 2026-12-20 기준 계약 상태이며, <b>계약 완료</b>와 <b>예정·연동 대기</b>를 구분해 적었습니다. 계약을 마친 파트너가 없는 경로는 <b>실자금 결제가 가동되지 않습니다</b> — 지금은 참조 구현 단계입니다.</p>
     </div>
     <div class="pt-cards reveal">
       <div class="pt-card is-done">
@@ -1871,57 +1869,57 @@
         </thead>
         <tbody>
           <tr>
-            <td class="rowh" data-i18n="ptR1c1">국내 카드 PG</td>
-            <td data-i18n="ptR1c2">국내 카드 결제·매입</td>
+            <td class="rowh" data-i18n="ptR1c1">국내 은행 계좌이체 · 세금계산서</td>
+            <td data-i18n="ptR1c2">국내 은행 법인계좌 직접 계좌이체 · 가상계좌 · 펌뱅킹 + 전자세금계산서</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh" data-i18n="ptR2c1">국내 원화 계좌이체 · 세금계산서 (은행)</td>
-            <td data-i18n="ptR2c2">원화 입금·정산</td>
+            <td class="rowh" data-i18n="ptR2c1">국내 카드 PG (선택)</td>
+            <td data-i18n="ptR2c2">카드 자동결제가 필요한 경로에만 국내 카드 결제·매입</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh" data-i18n="ptR3c1">외국환은행 T/T</td>
-            <td data-i18n="ptR3c2">해외 송금·원화 환전</td>
+            <td class="rowh" data-i18n="ptR3c1">Airwallex</td>
+            <td data-i18n="ptR3c2">해외 수취·글로벌 정산 (한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기)</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh">Triple-A</td>
-            <td data-i18n="ptR4c2">해외 바이어 결제의 원화 정산(D+1)</td>
+            <td class="rowh" data-i18n="ptR4c1">Triple-A (검토)</td>
+            <td data-i18n="ptR4c2">해외 바이어 결제의 원화 정산(D+1) 검토</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh">Stripe Hong Kong</td>
-            <td data-i18n="ptR5c2">글로벌 카드 · USDC/USDT → USD/HKD 정산</td>
+            <td class="rowh" data-i18n="ptR5c1">외국환은행 T/T</td>
+            <td data-i18n="ptR5c2">해외 송금·원화 환전</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh">Airwallex</td>
-            <td data-i18n="ptR6c2">달러 수취 계좌</td>
+            <td class="rowh" data-i18n="ptR6c1">센트비(SentBe)</td>
+            <td data-i18n="ptR6c2">글로벌 급여·해외 송금 파트너 예정 (법인 설립 후 제휴 협의)</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh">Statrys</td>
-            <td data-i18n="ptR7c2">달러 수취 계좌(자동 기본값)</td>
+            <td class="rowh" data-i18n="ptR7c1">한패스(Hanpass)</td>
+            <td data-i18n="ptR7c2">베트남·현장 수령 보완 송금 파트너 예정</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
           <tr>
-            <td class="rowh">x402 · Circle Nanopayments</td>
-            <td data-i18n="ptR8c2">AI 초소액 결제(홍콩 법인 설립 예정 · 개설 후 해외 레일 전용)</td>
+            <td class="rowh" data-i18n="ptR8c1">GME Remit</td>
+            <td data-i18n="ptR8c2">B2B 해외 송금 파트너 예정 (SPS·VAS API)</td>
             <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
             <td data-i18n="ptNoTag">불가 (계약 전)</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="sim-note" style="margin-top:12px" data-i18n="ptNote">표의 상태는 2026-12-17 기준입니다. 파트너와의 계약이 완료되면 이 표의 상태가 <b>계약 완료</b>로 바뀌고 그 경로부터 실자금 결제가 가동됩니다. 그전까지 이 사이트는 참조 구현(시범·Mock) 단계로, 결제가 실제로 일어나지 않고 원장에 결제·정산 대기 상태만 쌓입니다.</p>
+    <p class="sim-note" style="margin-top:12px" data-i18n="ptNote">표의 상태는 2026-12-20 기준입니다. 파트너와의 계약이 완료되면 이 표의 상태가 <b>계약 완료</b>로 바뀌고 그 경로부터 실자금 결제가 가동됩니다. 그전까지 이 사이트는 참조 구현(시범·Mock) 단계로, 결제가 실제로 일어나지 않고 원장에 결제·정산 대기 상태만 쌓입니다.</p>
   </div>
 </section>
 
@@ -1929,34 +1927,34 @@
 <section class="sec dark" id="entities">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="kicker" data-i18n="entKicker">듀얼 정산 엔티티</span>
-      <h2 class="sec-h" data-i18n="entH">한국 법인과 홍콩 법인,<br>개설 후 역할을 나눠 한 엔진으로</h2>
-      <p class="sec-lead" data-i18n="entLead">같은 AIDODO Pay 위에서 두 정산 엔티티가 서로 다른 시장을 맡도록 설계했습니다. 국내 수취인은 한국 법인으로 고정되고, 해외 법인 간 거래는 홍콩 법인이 글로벌 허브로 처리합니다. 다만 주식회사 AIDODO는 아직 설립 전으로, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이며 홍콩 법인은 설립 예정 단계로 해외 정산 레일은 설립 예정 · 개설 후 적용입니다. 어느 쪽이든 AIDODO는 자금을 보관하지 않습니다.</p>
+      <span class="kicker" data-i18n="entKicker">한국 법인 단일 정산 체계</span>
+      <h2 class="sec-h" data-i18n="entH">한국 법인 단일 체제,<br>국내는 은행 계좌이체·전자세금계산서로, 해외 수취는 Airwallex로</h2>
+      <p class="sec-lead" data-i18n="entLead">홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 국내 원화 거래·세금계산서는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로 처리하고, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 주식회사 AIDODO는 아직 설립 전으로, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이며 AIDODO는 자금을 보관하지 않습니다.</p>
     </div>
     <div class="grid g2 reveal">
       <div class="ent-card">
-        <div class="ent-top"><span class="ent-flag">KR</span><span class="ent-name" data-i18n="ent1n">AIDODO 한국 법인 (설립 추진 중)</span></div>
-        <p class="ent-role" data-i18n="ent1r">국내 거래와 해외 바이어의 원화 정산 — <span class="st st-wait">설립 추진 중 · 12월 30일 세무사 미팅 예정</span></p>
+        <div class="ent-top"><span class="ent-flag">KR</span><span class="ent-name" data-i18n="ent1n">AIDODO 한국 법인 — 국내 원화 거래·세금계산서 (설립 추진 중)</span></div>
+        <p class="ent-role" data-i18n="ent1r">국내 원화 거래·세금계산서 — <span class="st st-wait">설립 추진 중 · 12월 30일 세무사 미팅 예정</span></p>
         <ul class="ent-list">
-          <li data-i18n="ent1l1">국내 — 세금계산서 · 원화 계좌이체 · 국내 정식 PG</li>
-          <li data-i18n="ent1l2">해외 바이어 결제 — Triple-A 경유 법정화폐 정산 → 원화 D+1 (파트너 1.5% + AIDODO 0.5%)</li>
-          <li data-i18n="ent1l3">보조 — 외국환은행 T/T, USD 카드</li>
-          <li class="is-no" data-i18n="ent1l4">스테이블코인 직접 수취 — 제공하지 않음 (KR_DIRECT_CRYPTO_BLOCKED)</li>
+          <li data-i18n="ent1l1">국내 은행 법인계좌 — 직접 계좌이체 · 가상계좌 · 펌뱅킹</li>
+          <li data-i18n="ent1l2">전자세금계산서 — 홈택스 또는 연동 API로 발행</li>
+          <li data-i18n="ent1l3">국내 카드 PG — 카드 자동결제가 필요한 경로에만 선택 적용</li>
+          <li class="is-no" data-i18n="ent1l4">국내 수취인 스테이블코인 직접 수취 — 제공하지 않음 (KR_DIRECT_CRYPTO_BLOCKED)</li>
         </ul>
       </div>
       <div class="ent-card">
-        <div class="ent-top"><span class="ent-flag">HK</span><span class="ent-name" data-i18n="ent2n">AIDODO 홍콩 법인 (글로벌 허브 · 설립 예정)</span></div>
-        <p class="ent-role" data-i18n="ent2r">해외 기업·바이어 간 결제와 달러·홍콩달러 정산 — <span class="st st-wait">설립 예정 · 개설 후 적용</span></p>
+        <div class="ent-top"><span class="ent-flag">GL</span><span class="ent-name" data-i18n="ent2n">해외 수취·글로벌 정산 — Airwallex · 외국환은행 T/T</span></div>
+        <p class="ent-role" data-i18n="ent2r">해외 바이어 결제·달러 수취 — <span class="st st-wait">연동 예정 · 계약 대기</span></p>
         <ul class="ent-list">
-          <li data-i18n="ent2l1">Stripe Hong Kong — 글로벌 카드(파트너 3.5%), USDC/USDT → USD/HKD(파트너 1.1%)</li>
-          <li data-i18n="ent2l2">Airwallex — 달러 수취 계좌 (파트너 1.0%)</li>
-          <li data-i18n="ent2l3">Statrys — 달러 수취 계좌 (파트너 0.85%, 자동 기본값)</li>
-          <li class="is-no" data-i18n="ent2l4">대한민국이 당사자인 거래의 스테이블코인 — 홍콩 엔티티로도 열지 않음</li>
+          <li data-i18n="ent2l1">Airwallex — 한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기</li>
+          <li data-i18n="ent2l2">외국환은행 T/T — 해외 송금·원화 환전 (파트너 0.9% + $30)</li>
+          <li data-i18n="ent2l3">인허가 파트너(Triple-A) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) — 검토</li>
+          <li class="is-no" data-i18n="ent2l4">홍콩 법인 설립 안 함 — 한국 법인 단일 운영</li>
         </ul>
         <p class="ent-fee" data-i18n="ent2fee">모든 해외 정산 건에 AIDODO 오케스트레이션 이용료 0.5%가 월말 인보이스로 별도 청구됩니다(자금에서 차감하지 않음). 0.5%는 AIDODO 자사 수수료이며, 파트너 실비가 별도로 붙습니다.</p>
       </div>
     </div>
-    <div class="callout callout-dark reveal" data-i18n="entCallout"><b>엔티티는 결제 인텐트에 기록됩니다.</b> 엔진은 <code>entity</code> 필드에 KR 또는 HK를 남기고, 국내 수취인이면 요청과 무관하게 KR로 고정합니다. 사후 감사에서 어느 법인이 어느 거래를 정산했는지 추적할 수 있습니다.</div>
+    <div class="callout callout-dark reveal" data-i18n="entCallout"><b>정산 주체는 한국 법인 단일로 기록됩니다.</b> 엔진은 국내 수취인 요청을 수단과 무관하게 한국 법인(KR)으로 고정하고, 해외 수취도 같은 한국 법인의 Airwallex·외국환은행 T/T 레일로 연결합니다. 사후 감사에서 어느 거래를 한국 법인이 정산했는지 추적할 수 있습니다.</div>
   </div>
 </section>
 
@@ -2009,12 +2007,12 @@
           <tr>
             <td class="rowh" data-i18n="lgR3c1">미국 · 스테이블코인</td>
             <td data-i18n="lgR3c2">2026-01-18 지니어스법(GENIUS Act) 시행 — 스테이블코인 지급결제 법제화</td>
-            <td data-i18n="lgR3c3">해외 법인 간 거래에 한해, 인허가 파트너 경유 USDC/USDT → USD/HKD 정산을 표시</td>
+            <td data-i18n="lgR3c3">한국 법인 단일 체제로 해외 법인 간 거래에도 스테이블코인 직접 수취를 열지 않음 — 허용 관할·인허가 파트너 확인 전에는 표시하지 않음</td>
           </tr>
           <tr>
-            <td class="rowh" data-i18n="lgR4c1">홍콩 · 글로벌 허브</td>
-            <td data-i18n="lgR4c2">홍콩 법인(설립 예정)을 해외 결제의 정산 주체로 두고 Stripe Hong Kong·Airwallex·Statrys와 제휴 협의 예정</td>
-            <td data-i18n="lgR4c3">해외↔해외 카드·스테이블코인 결제를 USD/HKD로 정산. 국내 당사자 거래에는 사용하지 않음</td>
+            <td class="rowh" data-i18n="lgR4c1">해외 수취 · 글로벌 정산</td>
+            <td data-i18n="lgR4c2">한국 법인 단일 체제로 Airwallex(글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 사용</td>
+            <td data-i18n="lgR4c3">해외 바이어 결제의 달러 수취·원화 환전을 처리. 카드 자동결제가 필요한 경로에만 국내 PG 선택 적용</td>
           </tr>
         </tbody>
       </table>
@@ -2200,7 +2198,7 @@ intent.entity;     // "KR"</code></pre>
           <span class="pp-k" data-i18n="ppPk">판크(PANC) · 결제·정산 본부 · 24시간</span>
           <span class="pp-name"><span data-i18n="ppName">최유진</span><span data-i18n="ppHead">본부장</span></span>
           <span class="pp-role" data-i18n="ppRole">결제·정산 본부장 · 26년 차</span>
-          <span class="pp-d" data-i18n="ppD">비수탁 결제 오케스트레이션·x402 가드레일·KR/HK 정산과 세금계산서를 맡습니다. 수수료율·정산 주기·계약 조건을 명함에서 바로 물어보세요.</span>
+          <span class="pp-d" data-i18n="ppD">비수탁 결제 오케스트레이션·x402 가드레일·한국 법인 단일 정산과 세금계산서를 맡습니다. 수수료율·정산 주기·계약 조건을 명함에서 바로 물어보세요.</span>
           <span class="pp-a" data-i18n="ppA">panc.krsys.net 에서 바로 묻기 ↗</span>
         </span>
       </a>
@@ -2273,11 +2271,11 @@ intent.entity;     // "KR"</code></pre>
       </details>
       <details>
         <summary data-i18n="q2">AIDODO가 고객의 돈을 보관하나요?</summary>
-        <p data-i18n="a2">아닙니다. AIDODO는 VASP·PG·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 PG, 외국환은행, Triple-A, Stripe Hong Kong, Airwallex, Statrys)가 수행합니다.</p>
+        <p data-i18n="a2">아닙니다. AIDODO는 VASP·PG·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 은행, 국내 카드 PG(선택), Airwallex, 외국환은행, Triple-A(검토))가 수행합니다.</p>
       </details>
       <details>
         <summary data-i18n="q3">해외 바이어가 USDC로 결제하면 어떻게 정산되나요?</summary>
-        <p data-i18n="a3">수취인이 국내 법인이면 인허가 파트너가 현지에서 법정화폐로 전환한 뒤 외국환은행 계좌로 원화를 입금합니다(D+1). 해외 법인 간 거래이고 수취 관할이 허용된 경우에만 Stripe Hong Kong을 통해 USDC/USDT를 USD 또는 HKD로 정산합니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다.</p>
+        <p data-i18n="a3">AIDODO는 스테이블코인 직접 수취를 제공하지 않습니다. 해외 바이어 결제는 Airwallex 해외 수취 계좌(연동 예정·계약 대기) 또는 인허가 파트너(Triple-A, 검토)의 법정화폐 정산으로 외국환은행 계좌에 원화를 입금(D+1)하거나 외국환은행 T/T로 받습니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다.</p>
       </details>
       <details>
         <summary data-i18n="q4">표시된 수수료가 확정 금액인가요?</summary>
@@ -2285,7 +2283,7 @@ intent.entity;     // "KR"</code></pre>
       </details>
       <details>
         <summary data-i18n="q5">AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?</summary>
-        <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 0.5%는 <b>AIDODO 자사 수수료일 뿐 총비용이 아니며</b>, 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Stripe HK 카드 3.5%, USDC→USD 1.1%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
+        <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 0.5%는 <b>AIDODO 자사 수수료일 뿐 총비용이 아니며</b>, 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Airwallex 1.0%, 국내 카드 PG 2.2%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
       </details>
       <details>
         <summary data-i18n="q6">AI 에이전트가 1센트 미만을 결제하려면 어떻게 하나요?</summary>
@@ -2352,7 +2350,7 @@ intent.entity;     // "KR"</code></pre>
                 <option value="" data-i18n="optNone">아직 미정</option>
                 <option value="kr-domestic" data-i18n="optKr">국내 원화 정산 (세금계산서·계좌이체·PG)</option>
                 <option value="kr-inbound" data-i18n="optKrIn">해외 바이어 → 국내 원화 정산</option>
-                <option value="hk-global" data-i18n="optHk">홍콩 법인(설립 예정) USD/HKD 정산 (카드·스테이블코인)</option>
+                <option value="global-collection" data-i18n="optHk">해외 수취·글로벌 정산 (Airwallex·외국환은행 T/T)</option>
                 <option value="platform" data-i18n="optPlatform">플랫폼 연동 (aidodo · b2b · cloud · bpo)</option>
                 <option value="micro" data-i18n="optMicro">AI 초소액 결제 (x402 · 호출당 과금)</option>
                 <option value="other" data-i18n="optOther">기타</option>
@@ -2452,7 +2450,7 @@ intent.entity;     // "KR"</code></pre>
     <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
-    <li><a class="eco-card is-current" href="https://pay.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 오케스트레이션 — 한국(설립 추진)·홍콩(설립 예정) 정산 엔티티</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+    <li><a class="eco-card is-current" href="https://pay.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 오케스트레이션 — 한국 법인 단일(설립 추진) 정산 체계</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoGeoName">AIDODO GEO · AI 검색 진단</span></span><span class="eco-role"><span data-i18n="ecoGeoRole">AI 검색이 우리를 어떻게 읽는지 실측 — llms.txt·JSON-LD 자동 생성</span></span><span class="eco-dom">geo.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://trade.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoTradeName">AIDODO Trade · 글로벌 AI 무역장터</span></span><span class="eco-role"><span data-i18n="ecoTradeRole">AI 비서가 24시간 공급 오퍼·RFQ를 매칭·협상 — 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁</span></span><span class="eco-dom">trade.aidodo.kr</span></a></li>
@@ -2477,7 +2475,7 @@ intent.entity;     // "KR"</code></pre>
         <a href="#remittance" data-i18n="navRemit">송금 레일</a>
         <a href="#routes" data-i18n="navRoutes">라우팅</a>
         <a href="#partners" data-i18n="navPartners">파트너 상태</a>
-        <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
+        <a href="#entities" data-i18n="navEntities">정산 체계</a>
         <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
         <a href="#engine" data-i18n="navEngine">엔진</a>
         <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>

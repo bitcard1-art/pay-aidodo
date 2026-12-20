@@ -40,11 +40,11 @@ d.text((154, 108), "NON-CUSTODIAL B2B PAYMENT ORCHESTRATION", font=f(REG, 15), f
 
 d.text((72, 196), "One invoice.", font=f(BOLD, 60), fill=(255, 255, 255))
 d.text((72, 266), "The right rail.", font=f(BOLD, 60), fill=(240, 201, 138))
-d.text((72, 350), "KRW · USD · HKD settlement through licensed partners.", font=f(REG, 26), fill=(200, 211, 226))
+d.text((72, 350), "KRW · USD collection through licensed partners — single Korean entity.", font=f(REG, 25), fill=(200, 211, 226))
 
 # rails strip
-rails = [("KR", "tax invoice · KRW transfer · PG", (176, 131, 68)),
-         ("HK", "card · USDC → USD/HKD", (120, 160, 220)),
+rails = [("KR", "e-tax invoice · bank transfer · card PG", (176, 131, 68)),
+         ("FX", "Airwallex · FX bank T/T", (120, 160, 220)),
          ("PPR", "human approval · TRACE", (150, 170, 150))]
 x = 72
 for tag, label, color in rails:

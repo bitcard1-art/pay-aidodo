@@ -52,9 +52,10 @@ test("site-copy: 계약 완료와 예정·연동 대기 파트너를 나눠 표�
   const rows = (partners.match(/class="st st-wait"/g) || []).length;
   assert.equal(rows, 8, "예정·연동 대기 파트너 8곳");
   assert.doesNotMatch(partners, /class="st st-done"/, "지금은 계약 완료 파트너가 없다");
-  for (const name of ["국내 카드 PG", "Triple-A", "Stripe Hong Kong", "Airwallex", "Statrys", "x402 · Circle Nanopayments"]) {
+  for (const name of ["국내 은행 계좌이체", "국내 카드 PG (선택)", "Airwallex", "Triple-A (검토)", "외국환은행 T/T", "센트비(SentBe)", "한패스(Hanpass)", "GME Remit"]) {
     assert.ok(partners.includes(name), `파트너 표에 ${name} 이 있어야 한다`);
   }
+  assert.doesNotMatch(partners, /Stripe|Statrys|홍콩|HKD|H\/K/, "Stripe Hong Kong 행은 제거하고 한국 법인 기준 파트너로 정리한다");
 });
 
 test("site-copy: 실결제 가능 여부를 FAQ 첫 항목에서 바로 답한다", () => {
@@ -126,14 +127,39 @@ test("review: SentBe 등 송금 파트너는 예정·협의 대기형으로 적�
   assert.match(rm, /SentBe/);
 });
 
-test("review: 한국·홍콩 법인 상태를 설립 전으로 통일한다", () => {
+test("review: 한국 법인 단일 체제 — 홍콩 법인 미설립 + Airwallex·국내 은행 직접 계좌이체 중심으로 통일한다", () => {
   const ent = section("entities");
+  assert.match(ent, /한국 법인 단일 체제/);
+  assert.match(ent, /홍콩 법인은 설립하지 않고/);
+  assert.match(ent, /홍콩 법인 설립 안 함 — 한국 법인 단일 운영/);
   assert.match(ent, /설립 추진 중/);
   assert.match(ent, /12월 30일 세무사 미팅 예정/);
-  assert.match(ent, /설립 예정 · 개설 후 적용/);
+  assert.match(ent, /국내 은행 법인계좌/);
+  assert.match(ent, /직접 계좌이체/);
+  assert.match(ent, /가상계좌/);
+  assert.match(ent, /펌뱅킹/);
+  assert.match(ent, /전자세금계산서/);
+  assert.match(ent, /카드 자동결제가 필요한 경로에만/);
+  assert.match(ent, /Airwallex/);
+  assert.match(ent, /외국환은행 T\/T/);
+  assert.match(ent, /연동 예정 · 계약 대기/);
   assert.match(ent, /아직 설립 전/);
   assert.match(html, /주식회사 AIDODO는 아직 설립 전/);
-  assert.match(html, /한국 AIDODO 법인은 설립 추진 중/);
+  assert.match(html, /한국 법인은 설립 추진 중/);
+  assert.doesNotMatch(ent, /Stripe|HKD|듀얼 정산 엔티티|설립 예정 · 개설 후 적용/);
+});
+
+test("review: 사이트 5개국어 어디에도 홍콩 법인·Stripe Hong Kong 안내가 남지 않는다", () => {
+  for (const [name, src] of [["ko", html], ["en", en], ["ja", ja], ["zh", zh], ["vi", vi]]) {
+    assert.doesNotMatch(src, /Stripe Hong Kong|Stripe HK|USD\/HKD|USD → USD\/HKD/, `${name}: Stripe HK/HKD 잔존`);
+    assert.doesNotMatch(src, /Hong Kong entity \(|Hong Kong entity \(incorporation|香港法人（設立|香港法人（設立後）/);
+    assert.doesNotMatch(src, /Pháp nhân Hồng Kông dự kiến|Pháp nhân AIDODO Hồng Kông \(trung tâm/);
+  }
+  assert.match(html, /홍콩 법인은 설립하지 않고 한국 법인 단일 체제/);
+  assert.match(en, /No Hong Kong entity is established/);
+  assert.match(ja, /香港法人は設立せず/);
+  assert.match(zh, /不設立香港法人/);
+  assert.match(vi, /Không thành lập pháp nhân Hồng Kông/);
 });
 
 test("review: 모바일에서는 플로팅 AI 버튼을 숨기고 본문 버튼으로 연다", () => {

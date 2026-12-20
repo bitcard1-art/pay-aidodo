@@ -66,7 +66,7 @@ npm run demo      # 선택: 샌드박스 시나리오 출력
 - `payeeRegion` 또는 `payerRegion` 이 **KR** 이면 crypto 레일은 후보에 오르지 않는다
   (`KR_DIRECT_CRYPTO_BLOCKED`). 선호가 stablecoin 이어도 예외 없음.
 - 국내 수취인은 `entity` 요청과 무관하게 **KR 엔티티**로 고정.
-- 그 밖의 해외 거래는 **HK 엔티티**(Stripe Hong Kong·Airwallex·Statrys)가 정산.
+- 그 밖의 해외 거래는 참조 구현 엔진 내부에서 **HK 엔티티 키**(Airwallex·Statrys 등)로 분기한다. **2026-12-20 대표 지시로 사이트의 법인·파트너 안내는 홍콩 법인 미설립 — 한국 법인 단일 + Airwallex·국내 은행 직접 계좌이체 기준으로 개편**했다(엔진 내부 키·라우팅은 기존 테스트 호환을 위해 유지).
 - 해외↔해외라도 수취 관할이 US·HK 가 아니고 파트너 검토(`stablecoinJurisdictionVerified`)가
   없으면 crypto 를 열지 않는다 (`STABLECOIN_JURISDICTION_REVIEW`).
 - 환불·수동 정산은 `awaiting_approval` → 사람 승인 1회 실행.

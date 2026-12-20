@@ -4,7 +4,7 @@
 // `npm run sync-fees` 로 이 표를 내보내고, `test/fees.test.js` 가 둘이
 // 어긋나지 않았는지 검사한다.
 //
-// 요율은 "추정·제안" 값이다. 실제 수수료는 인허가 파트너(Triple-A, Stripe,
+// 요율은 "추정·제안" 값이다. 실제 수수료는 인허가 파트너(Triple-A, Airwallex,
 // 국내 PG, 외국환은행)와의 계약 조건으로 확정된다. 금액 단위는 money.js 규칙.
 
 import { bpsOf, isSupportedCurrency, currencyOf } from "./money.js";
@@ -225,8 +225,8 @@ export const RAILS = {
     id: "stripe_hk_stablecoin",
     kind: "crypto",
     entity: "HK",
-    labelKo: "USDC/USDT → USD/HKD 정산 (Stripe Hong Kong 경유)",
-    labelEn: "USDC/USDT → USD/HKD settlement via Stripe Hong Kong",
+    labelKo: "USDC/USDT → USD 정산 (글로벌 레일 · 검토)",
+    labelEn: "USDC/USDT → USD settlement (global rail · review)",
     partner: "stripe_hk",
     settlementCurrency: "USD",
     settlementEta: "수분 ~ D+1",
@@ -241,8 +241,8 @@ export const RAILS = {
     id: "stripe_hk_card",
     kind: "fiat",
     entity: "HK",
-    labelKo: "글로벌 카드 결제 → USD/HKD 정산 (Stripe Hong Kong)",
-    labelEn: "Global card payment → USD/HKD settlement (Stripe Hong Kong)",
+    labelKo: "글로벌 카드 결제 → USD 정산 (검토)",
+    labelEn: "Global card payment → USD settlement (review)",
     partner: "stripe_hk",
     settlementCurrency: "USD",
     settlementEta: "D+2 ~ D+7",
@@ -356,9 +356,9 @@ export function exportFeeTable() {
   return {
     generatedFrom: "engine/src/fees.js",
     note:
-      "요율은 제안·추정치입니다. 실제 수수료는 인허가 파트너(Triple-A, Stripe, 국내 PG, 외국환은행) 계약 조건으로 확정됩니다.",
+      "요율은 제안·추정치입니다. 실제 수수료는 인허가 파트너(Triple-A, Airwallex, 국내 PG, 외국환은행) 계약 조건으로 확정됩니다.",
     noteEn:
-      "Rates are indicative. Final pricing is set by the licensed partner contract (Triple-A, Stripe, Korean PG, foreign-exchange bank).",
+      "Rates are indicative. Final pricing is set by the licensed partner contract (Triple-A, Airwallex, Korean PG, foreign-exchange bank).",
     orchestration: {
       bps: ORCHESTRATION_FEE.bps,
       ratePct: ORCHESTRATION_FEE.ratePct,

@@ -89,7 +89,8 @@ test("guardrails: 개인키 제로 — 개인키 입력 필드가 없고 참조 
   assert.match(G, /TransferWithAuthorization/);
   assert.match(G, /realmroot\/wallet/);
   assert.match(G, /KR_DIRECT_CRYPTO_BLOCKED/);
-  assert.match(G, /홍콩 법인/);
+  assert.match(G, /x402_test_points/);
+  assert.doesNotMatch(G, /Stripe|홍콩 법인\(설립 예정\)/);
   assert.match(G, /참조 구현/);
   assert.match(G, /비수탁|보관하지 않/);
   assert.match(G, /VASP/);
