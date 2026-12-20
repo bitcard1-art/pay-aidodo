@@ -405,7 +405,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261217drawer">
+<link rel="stylesheet" href="assets/pay.css?v=20261220guard">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body class="has-rail">
@@ -431,6 +431,7 @@
       <p class="rail-h">수수료 · 정산<i>Fees &amp; settlement</i></p>
       <a class="rail-a" href="#fee" data-rail-spy><span>수수료 비교</span><i>Fee calculator</i></a>
       <a class="rail-a" href="#x402" data-rail-spy><span>AI 초소액 x402</span><i>Micropayments</i></a>
+      <a class="rail-a" href="#guardrails" data-rail-spy><span>에이전트 결제 가드레일</span><i>Agent guardrails</i></a>
       <a class="rail-a" href="#settle" data-rail-spy><span>정산 · TRACE</span><i>Settlement &amp; TRACE</i></a>
       <a class="rail-a" href="#partners" data-rail-spy><span>파트너·계약 상태</span><i>Partner status</i></a>
     </div>
@@ -1088,6 +1089,231 @@
       <button class="btn btn-light" type="button" id="openMicro" data-i18n="x4Cta">초소액 계산기 열기</button>
       <span class="x4-cta-note" data-i18n="x4CtaNote">단가 $0.001~$1.00 · 월 1,000~1,000,000건으로 바로 계산합니다.</span>
     </div>
+  </div>
+</section>
+
+<!-- ============ AGENT GUARDRAILS — 에이전트 결제 가드레일 콘솔 ============ -->
+<section class="sec soft" id="guardrails" aria-labelledby="grTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="grKicker">AI 에이전트 지갑 통제 · 참조 구현</span>
+      <h2 class="sec-h" id="grTitle" data-i18n="grH">개인키는 어디에도 없이,<br>에이전트 지갑을 통제합니다</h2>
+      <p class="sec-lead" data-i18n="grLead">메타마스크·브라우저 지갑·서버 개인키를 두지 않습니다. <b>개인키를 서버·DB에 보관하는 수탁 지갑이 아니라, 정책 통제(가드레일)와 비수탁 서명을 분리한 구조입니다.</b> <b>수신 측은 공개 주소(payTo)만 등록·고정</b>하고, 발신(에이전트 결제) 측은 <b>Coinbase CDP Server Wallet v2(TEE) 위임 서명</b>을 <code>EIP-3009 TransferWithAuthorization</code> 전용 정책으로만 씁니다. 그 앞에 <code>realmroot/wallet</code> 식 정책 엔진이 서 있어, 건당 상한·일일/월간 한도·허용 상품·수신 주소 고정·원클릭 긴급 정지 중 하나라도 걸리면 <b>서명 자체를 만들지 않습니다(fail-closed)</b>. 양자 컴퓨터 시대를 대비해 수신·지출 주소 분리(공개키 미노출·로테이션), PQC 2차 승인 레이어(ML-DSA/FALCON·ERC-4337), 피해 상한 통제(Safe 2-of-3·긴급 정지)의 <b>3중 방어</b>를 둡니다.</p>
+    </div>
+
+    <ul class="gr-badges reveal" aria-label="보안 상태 배지">
+      <li data-i18n="grBadge1">🛡 비수탁 · 개인키 미보관 — 정책 통제 + 서명 분리 (수탁 지갑 아님)</li>
+      <li data-i18n="grBadge2">🔑 수신 전용 주소 분리 · 공개키 미노출 · 정기 로테이션</li>
+      <li data-i18n="grBadge3">🧬 PQC 2차 승인 대비 · ML-DSA / FALCON · ERC-4337</li>
+      <li data-i18n="grBadge4">✍️ Safe 2-of-3 멀티시그</li>
+      <li data-i18n="grBadge5">⏻ 건당·일일 상한 + 원클릭 긴급 정지</li>
+    </ul>
+
+    <div class="grid g4 reveal gr-principles" style="margin-top:30px">
+      <div class="card gr-pc">
+        <span class="num" data-i18n="grC1k">01 · Zero Private Key</span>
+        <h3 data-i18n="grC1h">개인키 제로 — 수신 주소만 등록</h3>
+        <p data-i18n="grC1p">서버도 브라우저도 개인키·시드구문을 받지 않습니다. 수신은 Coinbase CDP Server Wallet v2 수신 주소 · Safe 멀티시그 · 콜드 월렛 공개 주소(<code>0x…</code>) 중 하나만 표시합니다. <code>0x</code>+64자리(개인키 모양) 값은 입력 단계에서 거부합니다.</p>
+      </div>
+      <div class="card gr-pc">
+        <span class="num" data-i18n="grC2k">02 · CDP TEE 위임 서명</span>
+        <h3 data-i18n="grC2h">EIP-3009 전용 정책 서명</h3>
+        <p data-i18n="grC2p">발신 서명은 코인베이스 TEE 보안 영역 안에서만 이뤄집니다. 위임 정책은 <code>EIP-3009 TransferWithAuthorization</code> 한 함수로 고정되고, 정확한 금액·수신 주소·최대 300초 유효기간·1회용 nonce를 벗어난 서명은 만들 수 없습니다.</p>
+      </div>
+      <div class="card gr-pc">
+        <span class="num" data-i18n="grC3k">03 · 정책 엔진</span>
+        <h3 data-i18n="grC3h">realmroot/wallet 식 사전 차단</h3>
+        <p data-i18n="grC3p">서명 전에 정책 엔진이 먼저 판정합니다 — 긴급 정지 → 허용 상품(<code>allowlistedResources</code>) → 수신 주소 고정(<code>payToPin</code>) → 건당 상한(<code>maxPerTx</code>) → 일일 한도(<code>dailyLimit</code>) → 월간 한도(<code>monthlyLimit</code>). 차단된 결제는 서명 요청을 만들지 않고 누적 지출에도 넣지 않습니다.</p>
+      </div>
+      <div class="card gr-pc">
+        <span class="num" data-i18n="grC4k">04 · 비수탁 · 국내 차단</span>
+        <h3 data-i18n="grC4h">KR 직접 크립토 수취는 닫혀 있습니다</h3>
+        <p data-i18n="grC4p">대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(<code>KR_DIRECT_CRYPTO_BLOCKED</code>)됩니다. 초소액 USDC 수취는 홍콩 법인의 해외 레일에서만 열립니다. AIDODO는 자금을 보관하지 않으며(VASP·PG·외국환업자 아님), 이 콘솔은 <b>참조 구현·시뮬레이터</b>입니다.</p>
+      </div>
+    </div>
+
+    <div class="gr-pqc reveal" aria-labelledby="grPqcTitle">
+      <div class="gr-pqc-head">
+        <span class="gr-k" data-i18n="grPqcKicker">PQC · 양자 컴퓨터 대응 3중 방어</span>
+        <h3 id="grPqcTitle" data-i18n="grPqcTitle">ECDSA 단일 서명에 의존하지 않습니다 — 양자내성(PQC) 대비 설계</h3>
+        <p data-i18n="grPqcLead">키 하나가 양자 컴퓨터에 노출되는 최악의 상황을 가정하고, 주소·서명·피해 상한 세 겹으로 막습니다. 이 콘솔은 실제 PQC 서명을 만들지 않고, 정책 엔진의 2차 승인 게이트와 방어 구조를 그대로 보여 줍니다.</p>
+      </div>
+      <ol class="gr-pqc-layers">
+        <li class="gr-pqc-card">
+          <span class="gr-pqc-n">1</span>
+          <h4 data-i18n="grPqc1h">수신/지출 주소 완전 분리 · 공개키 미노출 (Receive-Only Rotation)</h4>
+          <p data-i18n="grPqc1p"><code>X402_PAY_TO</code>는 <b>입금 전용</b> 주소로만 쓰고 서명에 쓰지 않아(개인키 미보관) 공개키가 노출되지 않습니다. 지출용 주소와 완전히 분리하고, 정책의 <code>rotationDays</code>(기본 30일) 주기로 로테이션합니다.</p>
+        </li>
+        <li class="gr-pqc-card">
+          <span class="gr-pqc-n">2</span>
+          <h4 data-i18n="grPqc2h">PQC 2차 승인 레이어 (ML-DSA / FALCON) + ERC-4337 스마트 지갑</h4>
+          <p data-i18n="grPqc2p">기존 EVM ECDSA(EIP-3009) 단일 서명에 의존하지 않습니다. 가드레일 정책을 통과한 결제만 <b>NIST 양자내성 서명(ML-DSA-65/FALCON-512) 2차 승인</b>을 붙여 서명 요청을 만들고, <code>ERC-4337</code> 스마트 지갑으로 검증자 교체·멀티시그·세션 키 정책으로 확장합니다. 아래 시뮬레이터에서 PQC 2차 승인을 빼면 <code>PQC_APPROVAL_REQUIRED</code>로 차단됩니다.</p>
+        </li>
+        <li class="gr-pqc-card">
+          <span class="gr-pqc-n">3</span>
+          <h4 data-i18n="grPqc3h">건당·일일 상한 + 원클릭 긴급 정지 + Safe 2-of-3 멀티시그</h4>
+          <p data-i18n="grPqc3p">최악의 키 노출 상황에서도 <b>건당 상한</b>·<b>일일/월간 누적 한도</b>·<b>원클릭 긴급 정지</b>·<b>Safe 2-of-3 멀티시그</b>가 피해 상한을 통제합니다. 키 하나가 뚫려도 한 번에·하루에 빠져나갈 수 있는 금액이 정책으로 묶입니다.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="gr-console reveal">
+      <!-- 왼쪽: 정책 설정 -->
+      <div class="gr-panel gr-policy" aria-labelledby="grPolTitle">
+        <div class="gr-panel-head">
+          <div>
+            <span class="gr-k" data-i18n="grPolKicker">POLICY · 정책 엔진</span>
+            <h3 id="grPolTitle" data-i18n="grPolTitle">에이전트 지출 정책 설정</h3>
+          </div>
+          <span class="gr-save" id="grSaved" aria-live="polite" data-i18n="grSavedNote">자동 저장 · 이 브라우저에만</span>
+        </div>
+
+        <button class="gr-freeze" id="grFreeze" type="button" role="switch" aria-checked="false" aria-describedby="grFreezeHint">
+          <span class="gr-freeze-ic" aria-hidden="true">⏻</span>
+          <span class="gr-freeze-tx">
+            <b data-i18n="grFreezeH">긴급 정지 · Emergency Freeze</b>
+            <i data-i18n="grFreezeS">누르면 모든 에이전트 서명·x402 결제가 즉시 차단됩니다</i>
+          </span>
+          <span class="gr-switch" aria-hidden="true"><span></span></span>
+        </button>
+        <p class="gr-freeze-state" id="grFreezeState" aria-live="polite">—</p>
+        <p class="hint" id="grFreezeHint" data-i18n="grFreezeHint">정지 상태는 서명 요청을 만들기 전에 가장 먼저 검사됩니다. 다시 누르면 해제됩니다.</p>
+
+        <div class="gr-fields">
+          <div class="field">
+            <label for="grMaxPerTx" data-i18n="grMaxPerTxL">건당 최대 결제 상한 (maxPerTx)</label>
+            <div class="gr-usd">
+              <span aria-hidden="true">$</span>
+              <input id="grMaxPerTx" type="number" inputmode="decimal" min="0.001" step="0.01" value="0.50" aria-describedby="grMaxPerTxH">
+              <div class="gr-presets" role="group" aria-label="건당 상한 빠른 선택">
+                <button class="chip" type="button" data-gr-max="0.50">$0.50</button>
+                <button class="chip" type="button" data-gr-max="2.00">$2.00</button>
+              </div>
+            </div>
+            <div class="hint" id="grMaxPerTxH" data-i18n="grMaxPerTxH">결제 1건이 넘을 수 없는 금액 · 예: $0.50 / $2.00</div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="grDaily" data-i18n="grDailyL">일일 누적 지출 한도 (dailyLimit)</label>
+              <div class="gr-usd"><span aria-hidden="true">$</span><input id="grDaily" type="number" inputmode="decimal" min="0" step="0.01" value="2.00" aria-describedby="grDailyH"></div>
+              <div class="hint" id="grDailyH" data-i18n="grDailyH">UTC 날짜가 바뀌면 0으로 돌아갑니다</div>
+            </div>
+            <div class="field">
+              <label for="grMonthly" data-i18n="grMonthlyL">월간 누적 지출 한도 (monthlyLimit)</label>
+              <div class="gr-usd"><span aria-hidden="true">$</span><input id="grMonthly" type="number" inputmode="decimal" min="0" step="0.01" value="20.00" aria-describedby="grMonthlyH"></div>
+              <div class="hint" id="grMonthlyH" data-i18n="grMonthlyH">UTC 월이 바뀌면 0으로 돌아갑니다</div>
+            </div>
+          </div>
+          <div class="field">
+            <label id="grAllowL" data-i18n="grAllowL">허용된 상품·가맹점 (allowlistedResources)</label>
+            <div class="gr-allow" id="grAllow" role="group" aria-labelledby="grAllowL"></div>
+            <div class="hint" data-i18n="grAllowH">아래 라이브 x402 카탈로그의 상품 중 결제를 허용할 경로만 고릅니다. 목록 밖 리소스는 차단됩니다.</div>
+          </div>
+          <div class="field">
+            <label for="grPayToPin" data-i18n="grPayToL">수신 주소 고정 (payToPin)</label>
+            <input id="grPayToPin" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="66" placeholder="0x… (비우면 미고정)" data-i18n-ph="grPayToPh" aria-describedby="grPayToH">
+            <div class="hint" id="grPayToH" data-i18n="grPayToH">공개 수신 주소만 넣습니다. 비워 두면 카탈로그의 payTo를 그대로 쓰고, 고정하면 다른 주소로의 결제는 전부 차단합니다.</div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label class="gr-check" for="grPqcReq"><input id="grPqcReq" type="checkbox" checked><span><b data-i18n="grPqcReqL">PQC 2차 승인 필수 (pqc.required)</b><i data-i18n="grPqcReqH">ML-DSA-65 주 · FALCON-512 대비 · ERC-4337 스마트 지갑 확장</i></span></label>
+            </div>
+            <div class="field">
+              <label for="grRotationDays" data-i18n="grRotL">수신 주소 로테이션 주기 (일)</label>
+              <input id="grRotationDays" type="number" inputmode="numeric" min="7" max="90" step="1" value="30" aria-describedby="grRotH">
+              <div class="hint" id="grRotH" data-i18n="grRotH">Receive-Only Rotation · 7~90일 · 입금 전용 X402_PAY_TO 주소를 정기 교체</div>
+            </div>
+          </div>
+        </div>
+        <p class="gr-err" id="grPolicyErr" role="alert" hidden></p>
+
+        <details class="gr-json">
+          <summary data-i18n="grJsonSum">정책 JSON 미리보기 (서명 정책 포함)</summary>
+          <pre class="code"><code id="grPolicyJson">—</code></pre>
+        </details>
+      </div>
+
+      <!-- 오른쪽: 라이브 카탈로그 + 시뮬레이터 -->
+      <div class="gr-panel gr-sim">
+        <div class="gr-panel-head">
+          <div>
+            <span class="gr-k" data-i18n="grCatKicker">LIVE CATALOG · api.aidodo.kr</span>
+            <h3 id="grCatTitle" data-i18n="grCatTitle">라이브 x402 카탈로그</h3>
+          </div>
+          <span class="gr-cat-badge" id="grCatBadge">—</span>
+        </div>
+        <p class="gr-cat-meta" id="grCatMeta">—</p>
+        <div class="gr-cat-list" id="grCatList" aria-live="polite"></div>
+        <p class="gr-cat-foot"><button class="gr-linkbtn" id="grCatRetry" type="button" data-i18n="grCatRetry">카탈로그 다시 불러오기</button><span class="gr-cat-url">https://api.aidodo.kr/v1/x402/catalog</span></p>
+
+        <div class="gr-sim-head">
+          <h3 data-i18n="grSimTitle">정책 시뮬레이터</h3>
+          <p data-i18n="grSimLead">위 카탈로그 상품을 고른 뒤 결제를 시도하면, 지금 설정한 한도·허용 목록·긴급 정지로 통과/차단을 판정합니다. 통과하면 누적 지출에 합산하고, 차단하면 아무것도 쌓지 않습니다.</p>
+        </div>
+        <div class="gr-sim-row">
+          <div class="field gr-sim-pick">
+            <label for="grSimProduct" data-i18n="grSimProductL">결제할 상품 (라이브 카탈로그)</label>
+            <select id="grSimProduct" disabled><option value="">—</option></select>
+          </div>
+        </div>
+        <label class="gr-check gr-sim-check" for="grPqcApproval"><input id="grPqcApproval" type="checkbox" checked><span><b data-i18n="grSimPqcL">PQC 2차 승인 검증 포함 (ML-DSA-65)</b><i data-i18n="grSimPqcH">끄면 PQC 2차 승인이 없는 요청으로 시도해 차단(PQC_APPROVAL_REQUIRED)을 확인합니다</i></span></label>
+        <div class="gr-sim-acts">
+          <button class="btn btn-primary btn-sm" id="grSimBtn" type="button" disabled data-i18n="grSimBtn">결제 시도 (정책 검증)</button>
+          <button class="btn btn-outline btn-sm" id="grSim5Btn" type="button" disabled data-i18n="grSim5Btn">연속 5회 시도</button>
+          <button class="btn btn-outline btn-sm" id="grResetLedger" type="button" data-i18n="grResetLedger">누적 지출 초기화</button>
+        </div>
+        <p class="gr-sim-note" data-i18n="grSimNote">참조 구현 시뮬레이터 — 실제 자금·서명은 오가지 않습니다. 판정은 브라우저에서 <code>engine/src/agentGuardrails.js</code> 정책 엔진을 그대로 실행합니다.</p>
+
+        <div class="gr-result" id="grResult" data-state="idle" hidden aria-live="polite">
+          <div class="gr-result-head">
+            <span class="gr-result-badge" id="grResultBadge">—</span>
+            <code class="gr-result-code" id="grResultCode">—</code>
+          </div>
+          <p class="gr-result-text" id="grResultText"></p>
+          <ul class="gr-checks" id="grChecks"></ul>
+          <details class="gr-json gr-del" id="grDelWrap" hidden>
+            <summary data-i18n="grDelSum">CDP TEE 위임 서명 요청 (EIP-3009 TransferWithAuthorization)</summary>
+            <pre class="code"><code id="grDel">—</code></pre>
+          </details>
+        </div>
+
+        <div class="gr-ledger" aria-live="polite">
+          <h4 data-i18n="grLedgerTitle">시뮬레이션 누적 지출 (UTC)</h4>
+          <div class="gr-meter">
+            <div class="gr-meter-top"><span data-i18n="grTodayK">오늘</span><b id="grTodayTxt">$0.00 / $2.00</b></div>
+            <div class="gr-bar"><span id="grTodayBar"></span></div>
+          </div>
+          <div class="gr-meter">
+            <div class="gr-meter-top"><span data-i18n="grMonthK">이번 달</span><b id="grMonthTxt">$0.00 / $20.00</b></div>
+            <div class="gr-bar"><span id="grMonthBar"></span></div>
+          </div>
+          <p class="gr-ledger-meta" id="grLedgerMeta">—</p>
+        </div>
+
+        <div class="gr-history">
+          <h4 data-i18n="grHistoryTitle">최근 시뮬레이션</h4>
+          <ul id="grHistory"><li class="gr-empty" data-i18n="grNoHistory">아직 시도 없음</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <details class="gr-scope reveal">
+      <summary data-i18n="grScopeSum">이 콘솔이 실제로 하는 일과 하지 않는 일</summary>
+      <div class="gr-scope-body">
+        <ul class="tick">
+          <li data-i18n="grScope7">이 콘솔은 <b>수탁 지갑이 아닙니다</b> — 개인키를 서버·DB에 보관하지 않고, 정책 통제(가드레일)와 비수탁 서명(CDP TEE)을 분리합니다. 양자내성(PQC) 3중 방어: 수신 전용 주소 분리·공개키 미노출·로테이션 / PQC 2차 승인(ML-DSA·FALCON)+ERC-4337 / 상한·긴급 정지·Safe 2-of-3.</li>
+          <li data-i18n="grScope1">정책 엔진(<code>engine/src/agentGuardrails.js</code>)으로 결제 1건의 통과/차단을 브라우저에서 실제로 판정합니다 — 라이브 카탈로그의 상품·가격·수신 주소를 그대로 씁니다.</li>
+          <li data-i18n="grScope2">통과한 결제에 한해 CDP TEE 위임 서명 요청(EIP-3009 TransferWithAuthorization)의 구조를 만들고 보여 줍니다 — 금액(atomic)·수신 주소·유효기간(≤300초)·1회용 nonce.</li>
+          <li data-i18n="grScope3">설정·누적 지출·최근 기록은 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않으며 개인키·시드구문은 어디에도 입력하지 않습니다.</li>
+        </ul>
+        <ul class="cross">
+          <li data-i18n="grScope4">실제 온체인 서명·정산·지급은 하지 않습니다. 현재 카탈로그는 <code>mock</code> 모드(수신 주소 미설정)이며, 실결제 전환은 수신 전용 공개 주소 설정과 facilitator 연동 후에만 열립니다.</li>
+          <li data-i18n="grScope5">이 콘솔은 지갑을 만들거나 브라우저에 개인키를 보관하지 않습니다 — 메타마스크를 포함한 어떤 지갑 연결도 요구하지 않습니다.</li>
+          <li data-i18n="grScope6">국내 직접 크립토 수취를 열지 않습니다(<code>KR_DIRECT_CRYPTO_BLOCKED</code>). 사람이 매장에서 내는 결제는 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다.</li>
+        </ul>
+      </div>
+    </details>
+    <p class="gr-footnote" data-i18n="grFootNote">AIDODO는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 자금을 보관하지 않습니다. 이 콘솔은 공개된 참조 구현이며 실자금 결제가 아닙니다.</p>
   </div>
 </section>
 
@@ -1783,6 +2009,7 @@ intent.entity;     // "KR"</code></pre>
         <a href="#how" data-i18n="navHow">구조</a>
         <a href="#fee" data-i18n="navFee">수수료 비교</a>
         <a href="#x402" data-i18n="navX402">초소액</a>
+        <a href="#guardrails" data-i18n="navGuard">가드레일</a>
         <a href="#routes" data-i18n="navRoutes">라우팅</a>
         <a href="#partners" data-i18n="navPartners">파트너 상태</a>
         <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
@@ -1846,8 +2073,9 @@ intent.entity;     // "KR"</code></pre>
 </script>
 </footer>
 
-<script src="assets/pay-en.js?v=20261217drawer"></script>
+<script src="assets/pay-en.js?v=20261220guard"></script>
 <script type="module" src="assets/pay.js?v=20261218lang"></script>
+<script type="module" src="assets/guardrails.js?v=20261220guard"></script>
 <script src="assets/pay-rail.js?v=20261217drawer" defer></script>
 <script src="assets/pay-pickle.js?v=20261217drawer" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>

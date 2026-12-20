@@ -70,6 +70,29 @@
 - 엔진 요금표 `engine/src/fees.js`의 `MICROPAYMENT` → `assets/fees-data.js`의 `FEES.micropayments`,
   계산 모듈 `assets/micro.js`, 테스트 `engine/test/micro.test.js`. 요율은 각 사업자의 공개 표시 가격(2026-12 확인)이며 추정치입니다.
 
+## 에이전트 결제 가드레일 · PQC 3중 방어 (`#guardrails`, 2026-12-20 추가)
+
+- **참조 구현(시뮬레이터)**: 실제 자금·서명은 오가지 않습니다. 엔진 `engine/src/agentGuardrails.js`를
+  브라우저(`assets/agent-policy.js` → `assets/guardrails.js`)에서 그대로 실행해 결제 1건의 통과/차단을 판정합니다.
+- **비수탁 원칙(수탁 지갑 아님)**: 개인키를 서버·DB에 보관하지 않습니다 — **정책 통제(가드레일) + 비수탁 서명 분리**.
+  수신은 공개 주소(`0x…`)만 등록·고정하고, 발신 서명은 Coinbase CDP Server Wallet v2(TEE) 위임 서명
+  (`EIP-3009 TransferWithAuthorization` 전용·최대 300초·1회용 nonce)으로만 만듭니다.
+  `0x`+64자리(개인키 모양)·시드구문 필드는 입력 단계에서 거부합니다(`PRIVATE_KEY_SHAPED_VALUE`).
+- **정책 옵션**: `maxPerTxUsd` · `dailyLimitUsd` · `monthlyLimitUsd` · `allowlistedResources` · `payToPin` · `freeze`(원클릭 긴급 정지).
+  판정은 fail-closed: 개인키 모양 거부 → 긴급 정지 → 정책 형식 → PQC 2차 승인 → 금액·주소 → 허용 목록 → 주소 고정 →
+  자산·네트워크 → 건당 상한 → 일일 한도 → 월간 한도. 차단된 결제는 서명 요청을 만들지 않고 누적 지출에도 넣지 않습니다.
+- **라이브 x402 카탈로그**: `https://api.aidodo.kr/v1/x402/catalog`를 불러와 상품·가격·모드(`mock`/`facilitator`)·수신 주소를 표시하고
+  정책 시뮬레이터로 통과/차단을 검증합니다.
+- **양자 컴퓨터 대응(PQC) 3중 방어** (`AGENT_PQC_DESIGN`):
+  1. **수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation)** — `X402_PAY_TO`는 입금 전용(서명 미노출·개인키 미보관),
+     지출 주소와 분리하고 `rotationDays`(기본 30일, 7~90일) 주기로 로테이션합니다.
+  2. **PQC 2차 승인 레이어(NIST ML-DSA / FALCON) + ERC-4337 스마트 지갑** — EVM ECDSA(EIP-3009) 단일 서명에
+     의존하지 않고, 가드레일 정책 승인 시 ML-DSA-65 / FALCON-512 2차 검증을 요구합니다(`pqc.required`).
+     시뮬레이터에서 PQC 2차 승인을 빼면 `PQC_APPROVAL_REQUIRED`로 차단됩니다.
+  3. **피해 상한 통제** — 건당·일일/월간 상한 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**.
+- **국내 차단 유지**: 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(`KR_DIRECT_CRYPTO_BLOCKED`).
+  초소액 USDC 수취는 홍콩 법인의 해외 레일에서만 열립니다. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.
+
 ## 라우팅 (엔진이 강제하는 규칙)
 
 | 상황 | 경로 | 엔티티 | 추정 요율 (파트너 + AIDODO 0.5%) |
@@ -139,7 +162,7 @@ AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다.
 ### AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?
 지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열립니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED).
 
-- 최종 갱신: 2026-12-18 (FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
+- 최종 갱신: 2026-12-20 (에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
 
 ---
 
@@ -195,7 +218,7 @@ AIDODO Pay의 일은 "어디로 보낼지 정하는 것"과 "보낸 뒤에 무�
 
 ## 생성 고지
 - 이 파일은 https://pay.aidodo.kr/의 llms.txt 전문과 이 사이트 페이지(index.html)의 본문 발췌로 구성했습니다. 새 사실·수치를 더하지 않았습니다.
-- 최종 갱신: 2026-12-18 · 전체 안내: https://pay.aidodo.kr/ · 요약본: https://pay.aidodo.kr/llms.txt
+- 최종 갱신: 2026-12-20 · 전체 안내: https://pay.aidodo.kr/ · 요약본: https://pay.aidodo.kr/llms.txt
 
 ## AI · MCP 발견 파일
 

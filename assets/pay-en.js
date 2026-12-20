@@ -12,6 +12,7 @@ window.PAY_EN = {
   navHow: "Architecture",
   navFee: "Fees",
   navX402: "x402",
+  navGuard: "Guardrails",
   navRoutes: "Routing",
   navPartners: "Partners",
   navEntities: "Entities",
@@ -740,4 +741,104 @@ window.PAY_EN = {
   stF7d: "Approver, reason, hash chain",
   stAdminNote:
     "The reconciliation screen is for administrators — <a href=\"https://cloud.aidodo.kr/admin/#trace\">cloud.aidodo.kr/admin/#trace</a> (TRACE × PAY) · <a href=\"https://cloud.aidodo.kr/admin/#settlement\">Settlement</a>. Members see their own statements and settlement account in the account screen.",
+
+  /* agent payment guardrails (2026-12-20) */
+  grKicker: "AI agent wallet control · reference implementation",
+  grH: "No private key anywhere —<br>and the agent wallet stays under control",
+  grLead:
+    "No MetaMask, no browser wallet, no server private key. <b>This is not a custodial wallet that keeps private keys in a server or database — it separates policy control (guardrails) from non-custodial signing.</b> <b>On the receiving side only a public address (payTo) is registered and pinned</b>; on the sending (agent payment) side, signing happens through a <b>Coinbase CDP Server Wallet v2 (TEE) delegated signature</b> restricted to <code>EIP-3009 TransferWithAuthorization</code>. In front of it sits a <code>realmroot/wallet</code>-style policy engine: if any of the per-transaction cap, daily/monthly limits, allowed products, payee address pin or the one-click emergency freeze fails, <b>no signing request is created at all (fail-closed)</b>. Against quantum computers we add a <b>three-layer defence</b>: receive/spend address separation (public key never exposed · rotation), a PQC second-approval layer (ML-DSA/FALCON · ERC-4337), and a damage cap (Safe 2-of-3 · emergency freeze).",
+  grBadge1: "🛡 Non-custodial · no private key kept — policy control + signature separation (not a custodial wallet)",
+  grBadge2: "🔑 Receive-only address separated · public key never exposed · scheduled rotation",
+  grBadge3: "🧬 PQC second approval · ML-DSA / FALCON · ERC-4337",
+  grBadge4: "✍️ Safe 2-of-3 multisig",
+  grBadge5: "⏻ Per-transaction & daily caps + one-click emergency freeze",
+  grPqcKicker: "PQC · three-layer quantum-resistance design",
+  grPqcTitle: "We do not rely on a single ECDSA signature — a post-quantum (PQC) ready design",
+  grPqcLead:
+    "Assuming the worst — one key exposed to a quantum computer — we block it on three layers: address, signature and damage cap. This console creates no real PQC signature; it shows the policy engine's second-approval gate and the defence structure as they are.",
+  grPqc1h: "1 · Receive-only rotation — receive and spend addresses fully separated, public key never exposed",
+  grPqc1p:
+    "<code>X402_PAY_TO</code> is used only as a <b>receive-only</b> address and never for signing (no private key kept), so its public key is never exposed. It is fully separated from the spending address and rotated on the policy's <code>rotationDays</code> schedule (default 30 days).",
+  grPqc2h: "2 · PQC second-approval layer (ML-DSA / FALCON) + ERC-4337 smart wallet",
+  grPqc2p:
+    "We do not depend on a single EVM ECDSA (EIP-3009) signature. Only a payment that passes the guardrail policy gets a <b>NIST post-quantum signature (ML-DSA-65 / FALCON-512) second approval</b> before a signing request is built, and an <code>ERC-4337</code> smart wallet leaves room for verifier swaps, multisig and session-key policy. In the simulator below, removing the PQC second approval is blocked with <code>PQC_APPROVAL_REQUIRED</code>.",
+  grPqc3h: "3 · Per-transaction & daily caps + one-click emergency freeze + Safe 2-of-3 multisig",
+  grPqc3p:
+    "Even in the worst case of a leaked key, the <b>per-transaction cap</b>, <b>daily/monthly limits</b>, <b>one-click emergency freeze</b> and <b>Safe 2-of-3 multisig</b> cap the damage. However one key is compromised, the amount that can leave per payment and per day stays bounded by policy.",
+  grPqcReqL: "Require PQC second approval (pqc.required)",
+  grPqcReqH: "ML-DSA-65 primary · FALCON-512 fallback · ERC-4337 smart wallet path",
+  grRotL: "Receive address rotation period (days)",
+  grRotH: "Receive-Only Rotation · 7–90 days · rotate the receive-only X402_PAY_TO address on schedule",
+  grSimPqcL: "Include PQC second-approval verification (ML-DSA-65)",
+  grSimPqcH: "Turn it off to try a request without the PQC second approval and see it blocked (PQC_APPROVAL_REQUIRED)",
+  grScope7:
+    "This console is <b>not a custodial wallet</b> — no private key is kept in a server or database; policy control (guardrails) and non-custodial signing (CDP TEE) are separated. PQC three-layer defence: receive-only rotation (public key never exposed) / PQC second approval (ML-DSA · FALCON) + ERC-4337 / caps · emergency freeze · Safe 2-of-3.",
+  grC1k: "01 · Zero Private Key",
+  grC1h: "No private key — public receive addresses only",
+  grC1p:
+    "Neither the server nor the browser accepts a private key or seed phrase. Receiving is shown only as one of: a Coinbase CDP Server Wallet v2 receive address, a Safe multisig or a hardware cold wallet public address (<code>0x…</code>). A <code>0x</code>+64-hex value (private-key shape) is rejected at input.",
+  grC2k: "02 · CDP TEE delegated signing",
+  grC2h: "EIP-3009-only policy signature",
+  grC2p:
+    "Signing on the sending side happens only inside Coinbase's TEE secure enclave. The delegation policy is pinned to one function, <code>EIP-3009 TransferWithAuthorization</code>: a signature outside the exact amount, payee address, a maximum 300-second validity window or the single-use nonce cannot be produced.",
+  grC3k: "03 · Policy engine",
+  grC3h: "realmroot/wallet-style pre-signing block",
+  grC3p:
+    "Before any signature, the policy engine decides — emergency freeze → allowlisted resources (<code>allowlistedResources</code>) → payee pin (<code>payToPin</code>) → per-transaction cap (<code>maxPerTx</code>) → daily limit (<code>dailyLimit</code>) → monthly limit (<code>monthlyLimit</code>). A blocked payment creates no signing request and is not added to spend.",
+  grC4k: "04 · Non-custodial · KR block",
+  grC4h: "Direct crypto receipt in Korea stays closed",
+  grC4p:
+    "Direct stablecoin receipt where Korea is a party is blocked (<code>KR_DIRECT_CRYPTO_BLOCKED</code>). Micro-USDC receipt opens only on the Hong Kong entity's overseas rail. AIDODO holds no funds (not a VASP, PG or FX business), and this console is a <b>reference implementation · simulator</b>.",
+  grPolKicker: "POLICY · policy engine",
+  grPolTitle: "Agent spend policy settings",
+  grSavedNote: "Auto-saved · this browser only",
+  grSavedFail: "Save failed — this session only",
+  grFreezeH: "Emergency freeze",
+  grFreezeS: "One click blocks every agent signature and x402 payment immediately",
+  grFreezeHint: "The freeze state is checked first, before any signing request is created. Click again to release.",
+  grMaxPerTxL: "Maximum per transaction (maxPerTx)",
+  grMaxPerTxH: "A single payment cannot exceed this amount · e.g. $0.50 / $2.00",
+  grDailyL: "Daily cumulative spend limit (dailyLimit)",
+  grDailyH: "Resets to 0 when the UTC date changes",
+  grMonthlyL: "Monthly cumulative spend limit (monthlyLimit)",
+  grMonthlyH: "Resets to 0 when the UTC month changes",
+  grAllowL: "Allowlisted products and merchants (allowlistedResources)",
+  grAllowH: "Pick only the paths from the live x402 catalog below that agents may pay. Anything outside the list is blocked.",
+  grPayToL: "Pinned payee address (payToPin)",
+  grPayToH: "Public receive address only. Leave blank to use the catalog payTo; when pinned, payments to any other address are blocked.",
+  grPayToPh: "0x… (blank = not pinned)",
+  grJsonSum: "Policy JSON preview (including the signing policy)",
+  grCatKicker: "LIVE CATALOG · api.aidodo.kr",
+  grCatTitle: "Live x402 catalog",
+  grCatRetry: "Reload catalog",
+  grSimTitle: "Policy simulator",
+  grSimLead:
+    "Pick a catalog product and attempt a payment; it is judged with the limits, allowlist and emergency freeze set above. An allowed payment is added to cumulative spend; a blocked one adds nothing.",
+  grSimProductL: "Product to pay (live catalog)",
+  grSimBtn: "Attempt payment (policy check)",
+  grSim5Btn: "Attempt 5 in a row",
+  grResetLedger: "Reset simulated spend",
+  grSimNote:
+    "Reference-implementation simulator — no real funds or signatures move. The decision runs the <code>engine/src/agentGuardrails.js</code> policy engine right in this browser.",
+  grDelSum: "CDP TEE delegated signing request (EIP-3009 TransferWithAuthorization)",
+  grLedgerTitle: "Simulated cumulative spend (UTC)",
+  grTodayK: "Today",
+  grMonthK: "This month",
+  grHistoryTitle: "Recent simulations",
+  grNoHistory: "No attempts yet",
+  grScopeSum: "What this console does and does not do",
+  grScope1:
+    "It really evaluates each payment in the browser with the policy engine (<code>engine/src/agentGuardrails.js</code>) — using the live catalog's products, prices and payee address as they are.",
+  grScope2:
+    "Only for an allowed payment it builds and shows the CDP TEE delegated signing request (EIP-3009 TransferWithAuthorization) — atomic amount, payee address, validity (≤ 300 s) and single-use nonce.",
+  grScope3:
+    "Settings, cumulative spend and recent history stay only in this browser (localStorage). Nothing is sent to a server, and no private key or seed phrase is entered anywhere.",
+  grScope4:
+    "It does not sign, settle or move anything onchain. The catalog is currently in <code>mock</code> mode (no receive address configured); real payments open only after a receive-only public address and the facilitator are connected.",
+  grScope5:
+    "This console creates no wallet and keeps no private key in the browser — it asks for no wallet connection, MetaMask included.",
+  grScope6:
+    "It does not open direct crypto receipt in Korea (<code>KR_DIRECT_CRYPTO_BLOCKED</code>). What a person pays in a shop keeps the card, Korean PG and licensed-partner rails.",
+  grFootNote:
+    "AIDODO is not a VASP, payment gateway or FX business and holds no funds. This console is a public reference implementation and not a real-money payment.",
 };

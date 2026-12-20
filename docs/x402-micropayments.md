@@ -107,3 +107,48 @@ B2B 월말 인보이스(0.5%) 정산 옆에 **AI 에이전트 전용 초소액 �
 - 적용 접점 단가($0.001~$0.07 등)는 **설계 예시**입니다. 실제 과금은 각 서비스의 호출 단가표로 확정해야 합니다.
 - 390px 확인용 임시 하네스(`qa-mobile390.html`)는 검증 후 삭제했습니다(라이브 404 확인).
 - 문의 폼 CORS(`ALLOWED_ORIGINS`에 `https://pay.aidodo.kr` 누락)는 이번 작업 전부터 있던 사항으로, 그대로입니다(`DEPLOY_STATUS.md` 참고).
+
+## 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 (2026-12-20 추가)
+
+2026-12-20 대표 지시("그럼 만들자. 더 안전하게." + "지갑을 만드는 거지? 정말 안전하게 만들어야 하는데. 그리고 양자 컴퓨터 대응해 갖고 만들어야 돼")에 따라 `#guardrails` 섹션(에이전트 결제 가드레일 콘솔)을 추가했다.
+
+### 비수탁 원칙 — 수탁 지갑이 아니라 정책 통제 + 비수탁 서명 분리
+
+- 서버·브라우저에 개인키·시드구문을 두지 않는다. **수탁 지갑(개인키를 서버·DB에 보관)이 아니라** 정책 통제(가드레일)와 비수탁 서명을 분리한 구조다.
+- 수신 측: 공개 수신 주소(`0x…`, Coinbase CDP Server Wallet v2 수신 주소 / Safe 멀티시그 / 콜드 월렛 공개 주소)만 등록·표시·고정(`payToPin`).
+- 발신(에이전트 결제) 측: Coinbase CDP Server Wallet v2(TEE) 위임 서명 — `EIP-3009 TransferWithAuthorization` 전용 정책(최대 300초 유효기간·1회용 nonce·정확한 금액·고정 수신 주소).
+- `0x`+64자리(개인키 모양)·시드구문 필드는 정책·요청 입력 단계에서 거부한다(`PRIVATE_KEY_SHAPED_VALUE`). 메타마스크 등 어떤 지갑 연결도 요구하지 않는다.
+- 국내 직접 크립토 수취 차단(`KR_DIRECT_CRYPTO_BLOCKED`)·홍콩 법인 해외 레일·비수탁(VASP·PG·외국환업자 아님)·참조 구현(시범·Mock) 고지는 그대로 유지.
+
+### 정책 엔진 (`engine/src/agentGuardrails.js`, 브라우저는 `assets/agent-policy.js` 재수출)
+
+| 옵션 | 의미 |
+|---|---|
+| `maxPerTxUsd` | 건당 최대 결제 상한 (예: `$0.50` / `$2.00`, 프리셋 칩 제공) |
+| `dailyLimitUsd` / `monthlyLimitUsd` | 일일·월간 누적 지출 한도 (UTC 날짜·월 경계에서 초기화) |
+| `allowlistedResources` | 허용된 상품·가맹점 경로 (`/v1/x402/audit`, `/v1/x402/verify-entity` — 라이브 카탈로그에서 생성) |
+| `payToPin` | 수신 주소 고정 (비우면 미고정, 고정 시 다른 주소는 전부 차단) |
+| `freeze` | 원클릭 긴급 정지(Emergency Freeze) — 모든 에이전트 서명·x402 결제 즉시 차단 |
+| `pqc.required` | PQC 2차 승인 필수 (기본 켜짐) |
+| `receive.rotationDays` | 수신 전용 주소 로테이션 주기 (기본 30일, 7~90일) |
+| `multisig` | Safe 2-of-3 멀티시그 (고정) |
+
+판정은 fail-closed이며 순서는 `PRIVATE_KEY_SHAPED_VALUE → EMERGENCY_FREEZE → INVALID_POLICY → PQC_APPROVAL_REQUIRED → INVALID_AMOUNT → INVALID_PAYTO → RESOURCE_NOT_ALLOWLISTED → PAYTO_MISMATCH → ASSET_MISMATCH → NETWORK_MISMATCH → MAX_PER_TX_EXCEEDED → DAILY_LIMIT_EXCEEDED → MONTHLY_LIMIT_EXCEEDED → ALLOWED`. 차단된 결제는 서명 요청을 만들지 않고 누적 지출 원장에도 넣지 않는다.
+
+### 양자 컴퓨터 대응(PQC) 3중 방어 (`AGENT_PQC_DESIGN`)
+
+1. **수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation)** — `X402_PAY_TO`는 입금 전용으로만 쓰고 서명에 쓰지 않아(개인키 미보관) 공개키가 노출되지 않는다. 지출 주소와 완전히 분리하고 `rotationDays`(기본 30일) 주기로 로테이션한다.
+2. **PQC 2차 승인 레이어(NIST ML-DSA / FALCON) + ERC-4337 스마트 지갑** — EVM ECDSA(EIP-3009) 단일 서명에 의존하지 않는다. 가드레일 정책을 통과한 결제만 양자내성 서명(`ML-DSA-65` / `FALCON-512`, 허용: `ML-DSA-65`·`ML-DSA-87`·`FALCON-512`·`FALCON-1024`) 2차 승인을 붙여 서명 요청을 만든다. 시뮬레이터에서 PQC 2차 승인을 빼면 `PQC_APPROVAL_REQUIRED`로 차단된다. `ERC-4337` 스마트 지갑으로 검증자 교체·멀티시그·세션 키 정책 확장 경로를 둔다.
+3. **피해 상한 통제** — 건당 상한 + 일일/월간 누적 한도 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**. 최악의 키 노출 시나리오에서도 1건·1일·1개월 피해 상한이 정책으로 묶인다.
+
+### 라이브 카탈로그 연동 · 정책 시뮬레이터
+
+- `https://api.aidodo.kr/v1/x402/catalog`를 실제로 불러와 상품·가격·모드(`mock`/`facilitator`)·네트워크·수신 주소(`pay_to_configured`)·`settle_before_serve`를 표시한다. 실패 시 기본 상품 목록으로 시뮬레이션하고 "카탈로그 다시 불러오기"로 재시도한다.
+- 상품을 고른 뒤 **결제 시도(단건) · 연속 5회 시도 · 누적 지출 초기화**로 정책 통과/차단을 검증한다. 통과한 결제에 한해 CDP TEE 위임 서명 요청(EIP-3009) 구조(금액 atomic·수신 주소·유효기간·nonce·pqc·receive·multisig)를 보여 준다.
+- 설정·누적 지출·최근 기록은 브라우저 `localStorage`(`aidodo-pay-guardrails-v1`)에만 저장한다. 서버로 보내지 않는다.
+
+### 검증 (2026-12-20)
+
+- 엔진 `engine/test/agentGuardrails.test.js` 21건 + 사이트 `test/guardrails.test.js` 7건 포함 `npm test` → 사이트 13건 · 엔진 128건 전부 통과.
+- 로컬 Playwright QA 60/60 통과: 라이브 카탈로그 모양 응답으로 1440·390 × KO/EN — 통과·건당 상한·일일/월간 한도·허용목록·수신주소 고정·개인키 모양 거부·PQC 2차 승인 차단·긴급 정지·연속 5회·드로어 링크·언어 전환, 가로 넘침 0, 오류 2종(로컬 CORS 차단분) 제외 콘솔 오류 0.
+- 스크린샷: `screenshots/guardrails-20261220/`.

@@ -36,6 +36,8 @@ assets/pay-en.js      영문 사전(window.PAY_EN) — data-i18n 키 262개
 assets/sim.js         시뮬레이터 순수 계산 (DOM 없음, 엔진 테스트가 대조)
 assets/fees-data.js   엔진 수수료표에서 자동 생성 (직접 수정 금지)
 assets/fees.json      같은 표의 JSON (문서·검증용)
+assets/agent-policy.js  브라우저용 정책 엔진 재수출 (단일 기준: engine/src/agentGuardrails.js)
+assets/guardrails.js  에이전트 결제 가드레일 콘솔 UI (라이브 x402 카탈로그·정책 시뮬레이터)
 engine/               결제 오케스트레이션 코어
 docs/                 CNAME·운영 메모
 screenshots/          실제 브라우저 캡처
@@ -54,7 +56,7 @@ cd engine && npm test            # 표가 어긋나면 fees.test.js 가 실패
 
 ```
 cd engine
-npm test          # 94 tests
+npm test          # 128 tests (2026-12-20 기준)
 npm run demo      # 선택: 샌드박스 시나리오 출력
 ```
 
@@ -68,6 +70,21 @@ npm run demo      # 선택: 샌드박스 시나리오 출력
   없으면 crypto 를 열지 않는다 (`STABLECOIN_JURISDICTION_REVIEW`).
 - 환불·수동 정산은 `awaiting_approval` → 사람 승인 1회 실행.
 - 일일 한도 초과는 `held_for_review`.
+
+## 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 (`#guardrails`, 2026-12-20)
+
+`pay.aidodo.kr`에 **메타마스크 없이 자체 통제하는 비수탁 AI 에이전트 x402 지갑 정책·한도·긴급 정지 가드레일**을 참조 구현(시뮬레이터)으로 추가했습니다.
+
+- **단일 기준 엔진**: `engine/src/agentGuardrails.js` (18+ 테스트는 `engine/test/agentGuardrails.test.js`) — 브라우저는 `assets/agent-policy.js`가 같은 파일을 재수출해 그대로 실행합니다.
+- **비수탁 원칙(수탁 지갑 아님)**: 개인키를 서버·DB에 보관하는 수탁 지갑이 아니라 **정책 통제(가드레일) + 비수탁 서명 분리** 구조입니다. 수신은 공개 주소(`0x…`)만 등록·고정하고, 발신 서명은 Coinbase CDP Server Wallet v2(TEE) 위임 서명(EIP-3009 `TransferWithAuthorization` 전용)으로만 만듭니다. `0x`+64자리(개인키 모양)·시드구문 필드는 입력 단계에서 거부합니다(`PRIVATE_KEY_SHAPED_VALUE`).
+- **정책 옵션**: `maxPerTxUsd`(건당 상한) · `dailyLimitUsd` · `monthlyLimitUsd` · `allowlistedResources`(허용 상품·가맹점) · `payToPin`(수신 주소 고정) · `freeze`(원클릭 긴급 정지). 판정 순서는 fail-closed(개인키 모양 거부 → 긴급 정지 → 정책 형식 → PQC 2차 승인 → 금액·주소 → 허용 목록 → 주소 고정 → 자산·네트워크 → 건당 → 일일 → 월간).
+- **라이브 x402 카탈로그**: `https://api.aidodo.kr/v1/x402/catalog`를 실제로 불러와 상품·가격·모드(`mock`/`facilitator`)·수신 주소를 표시하고, 고른 상품으로 정책 시뮬레이터(단건·연속 5회·누적 지출 초기화)를 실행합니다. 카탈로그를 못 불러오면 기본 상품 목록으로 시뮬레이션합니다.
+- **양자 컴퓨터 대응(PQC) 3중 방어** (`AGENT_PQC_DESIGN`):
+  1. **수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation)** — `X402_PAY_TO`는 입금 전용(서명 미노출), 지출 주소와 분리, `rotationDays`(기본 30일·7~90일) 로테이션.
+  2. **PQC 2차 승인 레이어(NIST ML-DSA / FALCON) + ERC-4337 스마트 지갑** — EVM ECDSA(EIP-3009) 단일 서명에 의존하지 않고, 가드레일 승인 시 ML-DSA-65/FALCON-512 2차 검증을 요구(`pqc.required`, 시뮬레이터에서 빼면 `PQC_APPROVAL_REQUIRED` 차단). ERC-4337 스마트 지갑 확장 경로.
+  3. **피해 상한 통제** — 건당·일일/월간 상한 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**.
+- **정적 회귀 테스트**: `test/guardrails.test.js` · `npm test` = 사이트 13건 + 엔진 128건 전부 통과.
+- **문서**: `docs/x402-micropayments.md` · `DEPLOY_STATUS.md` 2026-12-20 항목 · `llms.txt`.
 
 ## 배포
 
