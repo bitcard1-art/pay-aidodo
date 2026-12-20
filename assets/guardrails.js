@@ -944,6 +944,10 @@ function renderBudgetJson() {
     treasury: state.budgets.treasury,
     platformBudgets: state.budgets.platformBudgets,
   };
+  /* 비한국어 화면에서는 수금 금고 라벨도 현지어(labelEn)로 보인다 — JSON 에 한글이 섞이지 않게. */
+  if (currentLang() !== "ko" && view.treasury && view.treasury.labelEn) {
+    view.treasury = Object.assign({}, view.treasury, { label: view.treasury.labelEn });
+  }
   el.textContent = JSON.stringify(view, null, 2);
 }
 

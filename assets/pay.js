@@ -291,7 +291,7 @@ function renderSim() {
     criterion: simCriterion ? simCriterion.value : "balanced",
   });
 
-  out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인 (설립 준비)") : tr("simEntityHk", "AIDODO 홍콩 법인 (설립 후)");
+  out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인 (설립 추진 중)") : tr("simEntityHk", "AIDODO 홍콩 법인 (설립 예정)");
   out.rail.textContent = current === "ko" ? r.labelKo : r.labelEn;
   out.meta.textContent = `${tr("simPartner", "파트너")} ${partnerName(r.partner)} · ${current === "ko" ? r.settlementEta : r.settlementEtaEn} · ${r.settlementCurrency}`;
   out.partnerFee.textContent = `${usd(r.partnerFeeUsd)} · ${r.ratePct}%${r.fixedUsd > 0 ? ` + ${usd(r.fixedUsd)}` : ""}`;
@@ -479,7 +479,7 @@ function renderMicro() {
     payeeEntity: mx.entity ? mx.entity.value : "HK",
   });
 
-  mx.badge.textContent = r.entity === "HK" ? tr("mxEntityHkBadge", "AIDODO 홍콩 법인 (설립 후)") : tr("mxEntityKrBadge", "AIDODO 한국 법인 · 선불 충전");
+  mx.badge.textContent = r.entity === "HK" ? tr("mxEntityHkBadge", "AIDODO 홍콩 법인 (설립 예정)") : tr("mxEntityKrBadge", "AIDODO 한국 법인 · 선불 충전");
   mx.railOut.textContent = current === "ko" ? r.railLabelKo : r.railLabelEn;
   mx.meta.textContent = current === "ko" ? r.railMetaKo : r.railMetaEn;
 

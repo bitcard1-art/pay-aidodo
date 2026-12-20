@@ -1514,3 +1514,11 @@ a.hub-mrow-name:hover{text-decoration:underline;}
 /* 일본어·중국어(번체)는 한글 keep-all 대신 표준 줄바꿈 — 긴 문장이 그리드/표 폭을 밀어내지 않게 */
 html[lang="ja"] body, html[lang="zh-Hans"] body{word-break:normal;overflow-wrap:anywhere;}
 html[lang="ja"] .sec-h, html[lang="zh-Hans"] .sec-h, html[lang="ja"] .hero-h, html[lang="zh-Hans"] .hero-h{word-break:auto-phrase;}
+/* 2026-12-20 — 좁은 화면에서 정산 엔티티 카드(긴 영문 라벨)가 컨테이너를 밀어내지 않게 */
+@media (max-width:820px){
+  .grid>*{min-width:0;}
+  .ent-card{min-width:0;padding:18px 16px;}
+  .ent-top{flex-wrap:wrap;}
+  .ent-name,.ent-role,.ent-list li,.ent-fee{overflow-wrap:anywhere;}
+  .ent-role .st{white-space:normal;}
+}
