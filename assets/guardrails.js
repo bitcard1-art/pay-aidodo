@@ -71,7 +71,7 @@ const FALLBACK_PRODUCTS = [
 const T = {
   ko: {
     freezeOn: "긴급 정지 ON — 모든 에이전트 서명·x402 결제가 차단됩니다",
-    freezeOff: "정상 가동 — 정책 한도를 모두 통과한 결제만 서명 요청을 만듭니다",
+    freezeOff: "정상 가동 — 정책 한도를 통과한 결제만 서명 요청을 만듭니다",
     savedOk: "자동 저장 · 이 브라우저에만",
     savedFail: "저장 실패 — 이번 세션에만 적용",
     loading: "라이브 카탈로그를 불러오는 중…",
@@ -116,7 +116,7 @@ const T = {
       PQC_APPROVAL_REQUIRED:
         "PQC 2차 승인(ML-DSA / FALCON)이 없어 차단했습니다. 양자내성 서명 검증을 붙여야 서명 요청을 만듭니다.",
       PLATFORM_FREEZE:
-        "{platform} 지출 버킷이 긴급 정지 상태라 차단했습니다. 이 플랫폼만 잠겼고 나머지 11개 플랫폼과 수금 금고는 별도 버킷으로 분리되어 있습니다.",
+        "{platform} 지출 버킷이 긴급 정지 상태라 차단했습니다. 이 플랫폼만 잠겼고 나머지 12개 도메인과 수금 금고는 별도 버킷으로 분리되어 있습니다.",
       PLATFORM_DAILY_LIMIT_EXCEEDED:
         "{platform} 지출 버킷 오늘 누적 {pSpentToday} + 이번 결제 {amount} > 플랫폼 일일 한도 {pDailyLimit}. 이 플랫폼 버킷만 차단됩니다.",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED:
@@ -175,7 +175,7 @@ const T = {
       client: "의뢰인",
       admin: "관리자",
     },
-    bkSummary: "정지 {frozen} · 정상 {active} · 12개 플랫폼",
+    bkSummary: "정지 {frozen} · 정상 {active} · 13개 도메인",
     bkStateOn: "정상",
     bkStateFrozen: "정지",
     bkFreezeWord: "긴급정지",
@@ -189,7 +189,7 @@ const T = {
   },
   en: {
     freezeOn: "Emergency freeze ON — all agent signing and x402 payments are blocked",
-    freezeOff: "Normal — only payments that pass every policy check get a signing request",
+    freezeOff: "Normal — only payments that pass the policy checks get a signing request",
     savedOk: "Auto-saved · this browser only",
     savedFail: "Save failed — applies to this session only",
     loading: "Loading the live catalog…",
@@ -234,7 +234,7 @@ const T = {
       PQC_APPROVAL_REQUIRED:
         "Blocked: the PQC secondary approval (ML-DSA / FALCON) is missing. A post-quantum signature verification is required before a signing request is made.",
       PLATFORM_FREEZE:
-        "Blocked: the {platform} spend bucket is emergency-frozen. Only this platform is locked — the other 11 platforms and the Treasury are separated into their own buckets.",
+        "Blocked: the {platform} spend bucket is emergency-frozen. Only this platform is locked — the other 12 domains and the Treasury are separated into their own buckets.",
       PLATFORM_DAILY_LIMIT_EXCEEDED:
         "{platform} bucket today {pSpentToday} + this payment {amount} > platform daily limit {pDailyLimit}. Only this platform bucket is blocked.",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED:
@@ -293,7 +293,7 @@ const T = {
       client: "Client",
       admin: "Admin",
     },
-    bkSummary: "Frozen {frozen} · active {active} · 12 platforms",
+    bkSummary: "Frozen {frozen} · active {active} · 13 domains",
     bkStateOn: "Active",
     bkStateFrozen: "Frozen",
     bkFreezeWord: "Freeze",
@@ -307,7 +307,7 @@ const T = {
   },
   ja: {
     "freezeOn": "緊急停止 ON — 全エージェントの署名・x402 決済がブロックされます",
-    "freezeOff": "正常稼働 — ポリシー上限をすべて通過した決済のみ署名リクエストを作成します",
+    "freezeOff": "正常稼働 — ポリシー上限を通過した決済のみ署名リクエストを作成します",
     "savedOk": "自動保存 · このブラウザのみ",
     "savedFail": "保存失敗 — このセッションのみに適用",
     "loading": "ライブカタログを読み込み中…",
@@ -400,7 +400,7 @@ const T = {
       "client": "依頼人",
       "admin": "管理者"
     },
-    "bkSummary": "停止 {frozen} · 正常 {active} · 12プラットフォーム",
+    "bkSummary": "停止 {frozen} · 正常 {active} · 13ドメイン",
     "bkStateOn": "正常",
     "bkStateFrozen": "停止",
     "bkFreezeWord": "緊急停止",
@@ -414,7 +414,7 @@ const T = {
   },
   zh: {
     "freezeOn": "緊急停止 ON — 所有代理簽署與 x402 付款都會被阻擋",
-    "freezeOff": "正常運作 — 只有通過全部政策上限的付款才會建立簽署請求",
+    "freezeOff": "正常運作 — 只有通過政策上限的付款才會建立簽署請求",
     "savedOk": "自動儲存 · 僅此瀏覽器",
     "savedFail": "儲存失敗 — 僅本次工作階段有效",
     "loading": "正在載入即時目錄…",
@@ -451,7 +451,7 @@ const T = {
       "INVALID_NONCE": "委託簽署 nonce 格式不正確。",
       "PRIVATE_KEY_SHAPED_VALUE": "不接受私鑰形狀（0x + 64 碼）的值。",
       "PQC_APPROVAL_REQUIRED": "因缺少 PQC 二次核准（ML-DSA / FALCON）而被阻擋。須附加抗量子簽章驗證才會建立簽署請求。",
-      "PLATFORM_FREEZE": "{platform} 支出桶處於緊急停止狀態而被阻擋。僅此平台被鎖定，其餘 11 個平台與收款金庫則分離為各自獨立的桶。",
+      "PLATFORM_FREEZE": "{platform} 支出桶處於緊急停止狀態而被阻擋。僅此平台被鎖定，其餘 12 個網域與收款金庫則分離為各自獨立的桶。",
       "PLATFORM_DAILY_LIMIT_EXCEEDED": "{platform} 支出桶今日累計 {pSpentToday} + 本次付款 {amount} > 平台每日上限 {pDailyLimit}。僅阻擋此平台桶。",
       "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "{platform} 支出桶本月累計 {pSpentMonth} + 本次付款 {amount} > 平台每月上限 {pMonthlyLimit}。僅阻擋此平台桶。",
       "PLATFORM_UNKNOWN": "未知的平台支出桶（{platform}）。"
@@ -507,7 +507,7 @@ const T = {
       "client": "委託人",
       "admin": "管理員"
     },
-    "bkSummary": "停止 {frozen} · 正常 {active} · 12 個平台",
+    "bkSummary": "停止 {frozen} · 正常 {active} · 13 個網域",
     "bkStateOn": "正常",
     "bkStateFrozen": "停止",
     "bkFreezeWord": "緊急停止",
@@ -521,7 +521,7 @@ const T = {
   },
   vi: {
     "freezeOn": "Đóng băng khẩn cấp ON — mọi chữ ký của agent và thanh toán x402 đều bị chặn",
-    "freezeOff": "Hoạt động bình thường — chỉ khoản thanh toán vượt qua mọi giới hạn chính sách mới tạo yêu cầu ký",
+    "freezeOff": "Hoạt động bình thường — chỉ khoản thanh toán vượt qua các giới hạn chính sách mới tạo yêu cầu ký",
     "savedOk": "Tự động lưu · chỉ trên trình duyệt này",
     "savedFail": "Lưu thất bại — chỉ áp dụng cho phiên này",
     "loading": "Đang tải danh mục trực tiếp…",
@@ -558,7 +558,7 @@ const T = {
       "INVALID_NONCE": "Nonce chữ ký ủy quyền không hợp lệ.",
       "PRIVATE_KEY_SHAPED_VALUE": "Không chấp nhận giá trị có dạng khóa riêng tư (0x + 64 ký tự).",
       "PQC_APPROVAL_REQUIRED": "Bị chặn vì thiếu phê duyệt cấp 2 PQC (ML-DSA / FALCON). Cần xác minh chữ ký hậu lượng tử mới tạo yêu cầu ký.",
-      "PLATFORM_FREEZE": "Bị chặn vì ngân sách chi tiêu của {platform} đang đóng băng khẩn cấp. Chỉ nền tảng này bị khóa; 11 nền tảng còn lại và két thu tiền được tách thành ngân sách riêng.",
+      "PLATFORM_FREEZE": "Bị chặn vì ngân sách chi tiêu của {platform} đang đóng băng khẩn cấp. Chỉ nền tảng này bị khóa; 12 tên miền còn lại và két thu tiền được tách thành ngân sách riêng.",
       "PLATFORM_DAILY_LIMIT_EXCEEDED": "Ngân sách {platform} hôm nay {pSpentToday} + khoản này {amount} > hạn mức ngày của nền tảng {pDailyLimit}. Chỉ ngân sách nền tảng này bị chặn.",
       "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "Ngân sách {platform} tháng này {pSpentMonth} + khoản này {amount} > hạn mức tháng của nền tảng {pMonthlyLimit}. Chỉ ngân sách nền tảng này bị chặn.",
       "PLATFORM_UNKNOWN": "Ngân sách chi tiêu nền tảng không xác định ({platform})."
@@ -614,7 +614,7 @@ const T = {
       "client": "Khách hàng",
       "admin": "Quản trị viên"
     },
-    "bkSummary": "Đóng băng {frozen} · hoạt động {active} · 12 nền tảng",
+    "bkSummary": "Đóng băng {frozen} · hoạt động {active} · 13 tên miền",
     "bkStateOn": "Hoạt động",
     "bkStateFrozen": "Đóng băng",
     "bkFreezeWord": "Đóng băng",
@@ -700,7 +700,7 @@ const state = {
   lastProduct: null,
   lastDelegation: null,
   lastBatch: null,
-  /* 수금 금고 × 12개 플랫폼 지출 버킷 */
+  /* 수금 금고 × 13개 도메인 지출 버킷 */
   budgets: emptyPlatformBudgets(new Date()),
   selectedPlatform: "pay",
   treasuryLast: null,
@@ -914,7 +914,7 @@ function renderPolicyJson() {
   el.textContent = JSON.stringify(view, null, 2);
 }
 
-/* ---------- 수금 금고(Treasury) · 12개 플랫폼 지출 버킷 ---------- */
+/* ---------- 수금 금고(Treasury) · 13개 도메인 지출 버킷 ---------- */
 function platformByKey(key) {
   return AIDODO_PLATFORMS.find((p) => p.key === key) || null;
 }
@@ -1365,7 +1365,7 @@ function runAttempts(n) {
       result = out.result;
       if (out.result.allowed) {
         allowed = true;
-        // ③ 통과한 결제만 그 플랫폼 버킷에 합산(다른 11개·수금 금고는 그대로)
+        // ③ 통과한 결제만 그 플랫폼 버킷에 합산(다른 12개 도메인·수금 금고는 그대로)
         const rec = evaluateAndRecordPlatform(state.budgets, platform, { amountUsd: product.usd }, now);
         state.budgets = rec.budgets;
         delegation = buildDelegationAuthorization(state.policy, request, { at: now });

@@ -169,7 +169,7 @@ test("payhub: EN 사전이 섹션의 모든 data-i18n 키를 덮는다", () => {
   for (const k of koKeys) assert.ok(enKeys.has(k), `동적 EN 키 ${k} 가 필요하다`);
 });
 
-test("payhub: ② 정산 연결 카드 6개(Trade·B2B·BPO·Cloud·AXC·GEO)와 ③ 12개 플랫폼 매트릭스가 있다", () => {
+test("payhub: ② 정산 연결 카드 6개(Trade·B2B·BPO·Cloud·AXC·GEO)와 ③ 13개 도메인 · 11대 핵심 플랫폼 매트릭스가 있다", () => {
   for (const id of ["hubTrade", "hubB2b", "hubBpo", "hubCloud", "hubAxc", "hubGeo"]) {
     assert.ok(H.includes(`id="${id}"`), `#${id} 카드가 있어야 한다`);
   }
@@ -190,10 +190,10 @@ test("payhub: ② 정산 연결 카드 6개(Trade·B2B·BPO·Cloud·AXC·GEO)와
   assert.match(H, /Starter 월 150만 원 · Pro 월 300만 원/);
   assert.match(H, /\$149/);
   assert.match(H, /월 29,000원/);
-  // 12개 플랫폼 매트릭스 — aidodo·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·cs·pay
+  // 13개 도메인 매트릭스 — aidodo·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·job·cs·pay
   const rows = (H.match(/class="hub-mrow(?:\s|")/g) || []).length;
-  assert.equal(rows, 12, "12개 플랫폼 매트릭스 행");
-  for (const name of ["aidodo.kr", "AXC", "Cloud", "B2B", "Trade", "BPO", "PRO", "KAMF", "Showcase", "GEO", "CS", "Pay"]) {
+  assert.equal(rows, 13, "13개 도메인 매트릭스 행");
+  for (const name of ["aidodo.kr", "AXC", "Cloud", "B2B", "Trade", "BPO", "PRO", "KAMF", "Showcase", "GEO", "Job", "CS", "Pay"]) {
     assert.ok(H.includes(`>${name}</a>`), `매트릭스에 ${name} 이 있어야 한다`);
   }
   // 경계 표기 — 시범/설계 vs 법인 후 실결제 정직 표기
@@ -201,7 +201,7 @@ test("payhub: ② 정산 연결 카드 6개(Trade·B2B·BPO·Cloud·AXC·GEO)와
   assert.match(H, /법인 후 실결제/);
   assert.match(H, /정적 카드입니다\(라이브 API 읽기 아님\)/);
   assert.match(en, /PLATFORM LINK · TRADE/);
-  assert.match(en, /All 12 AIDODO platforms/);
+  assert.match(en, /All 13 AIDODO domains/);
   assert.match(en, /real payment after incorporation/);
   assert.ok(css.includes(".hub-matrix{"), "매트릭스 스타일이 있어야 한다");
 });

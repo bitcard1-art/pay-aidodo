@@ -1,5 +1,5 @@
-// 수금 금고(Treasury) × 12개 플랫폼 지출 버킷(Operating) 분리 테스트 (2026-12-20)
-//  · 12개 플랫폼(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo·trade·cs) 각각의 일일 한도·
+// 수금 금고(Treasury) × 13개 도메인 지출 버킷(Operating) 분리 테스트 (2026-12-20)
+//  · 13개 도메인(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo·trade·cs) 각각의 일일 한도·
 //    개별 긴급정지·누적 지출이 서로 섞이지 않는다.
 //  · 한 플랫폼을 정지해도 나머지 11개와 수금 금고는 그대로 안전하다.
 //  · 수금 금고는 Safe 2-of-3 입금 전용 — 에이전트 출금은 0원 불가, PQC 로테이션.
@@ -27,16 +27,16 @@ import {
 } from "../src/agentGuardrails.js";
 
 const AT = "2026-12-20T07:00:00.000Z";
-const EXPECTED_KEYS = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "cs"];
+const EXPECTED_KEYS = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "job", "cs"];
 
-test("treasury: 12개 플랫폼 키와 기본 지출 버킷(일일 한도·개별 긴급정지·누적 지출)이 있다", () => {
+test("treasury: 13개 도메인 키와 기본 지출 버킷(일일 한도·개별 긴급정지·누적 지출)이 있다", () => {
   assert.deepEqual([...AIDODO_PLATFORM_KEYS], EXPECTED_KEYS);
-  assert.equal(AIDODO_PLATFORMS.length, 12);
+  assert.equal(AIDODO_PLATFORMS.length, 13);
   for (const p of AIDODO_PLATFORMS) {
     assert.ok(p.host.endsWith("aidodo.kr"), `${p.key} 호스트`);
   }
   const b = emptyPlatformBudgets(AT);
-  assert.equal(Object.keys(b.platformBudgets).length, 12);
+  assert.equal(Object.keys(b.platformBudgets).length, 13);
   for (const key of EXPECTED_KEYS) {
     const bk = b.platformBudgets[key];
     assert.equal(bk.dailyLimitUsd, DEFAULT_PLATFORM_BUDGETS.dailyLimitUsd);
@@ -56,7 +56,7 @@ test("treasury: 12개 플랫폼 키와 기본 지출 버킷(일일 한도·개�
   assert.equal(b.treasury.pqcRotation, true);
 });
 
-test("treasury: normalizePlatformBudgets — 12개 키 보장·음수/누락 보정·알 수 없는 키 무시·UTC 일/월 롤", () => {
+test("treasury: normalizePlatformBudgets — 13개 키 보장·음수/누락 보정·알 수 없는 키 무시·UTC 일/월 롤", () => {
   const norm = normalizePlatformBudgets(
     {
       platformBudgets: {
@@ -67,7 +67,7 @@ test("treasury: normalizePlatformBudgets — 12개 키 보장·음수/누락 보
     },
     AT
   );
-  assert.equal(Object.keys(norm.platformBudgets).length, 12);
+  assert.equal(Object.keys(norm.platformBudgets).length, 13);
   assert.equal(norm.platformBudgets.pay.dailyLimitUsd, 1.25);
   assert.equal(norm.platformBudgets.pay.freeze, true);
   assert.equal(norm.platformBudgets.pay.spentTodayUsd, 0.4);
@@ -118,11 +118,11 @@ test("treasury: 한 플랫폼(pay)을 정지해도 나머지 11개 버킷과 수
   }
 
   const sum = summarizePlatformBudgets(frozen, AT);
-  assert.equal(sum.total, 12);
+  assert.equal(sum.total, 13);
   assert.equal(sum.frozenCount, 1);
-  assert.equal(sum.activeCount, 11);
+  assert.equal(sum.activeCount, 12);
   assert.deepEqual(sum.frozen, ["pay"]);
-  assert.equal(sum.active.length, 11);
+  assert.equal(sum.active.length, 12);
   assert.equal(sum.treasuryUnaffected, true);
   assert.equal(sum.treasury.threshold, "2-of-3");
 

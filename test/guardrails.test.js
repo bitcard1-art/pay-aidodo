@@ -237,7 +237,7 @@ test("guardrails(통합회원): 상단 Google 로그인 위젯과 #guardrails �
   assert.match(grjs, /evaluateAndRecord/);
 });
 
-test("guardrails(분리): ① 수금 금고(Treasury) 카드와 ② 12개 플랫폼 지출 버킷 목록이 있다", () => {
+test("guardrails(분리): ① 수금 금고(Treasury) 카드와 ② 13개 도메인 지출 버킷 목록이 있다", () => {
   // UI — 수금 금고 카드
   for (const id of ["grSplit", "grTreasury", "grTreasuryBadge", "grTreasuryTry", "grTreasuryResult", "grBuckets", "grBucketsSummary", "grBudgetJson", "grSimPlatform"]) {
     assert.ok(G.includes(`id="${id}"`), `#${id} 분리 뷰 요소`);
@@ -249,15 +249,15 @@ test("guardrails(분리): ① 수금 금고(Treasury) 카드와 ② 12개 플랫
   assert.match(G, /정책 엔진상 에이전트의 임의 출금 요청을 차단하도록 설계돼 있습니다/);
   assert.match(G, /0원|\$0/);
   assert.match(G, /PQC/);
-  assert.match(G, /12개 플랫폼/);
-  assert.match(G, /플랫폼별 개별 한도/);
-  assert.match(G, /나머지 11개/);
+  assert.match(G, /13개 도메인/);
+  assert.match(G, /도메인별 개별 한도/);
+  assert.match(G, /나머지 12개/);
   // 브라우저 모듈이 엔진의 분리 모델·함수를 그대로 쓴다
   for (const sym of ["AIDODO_PLATFORMS", "emptyPlatformBudgets", "normalizePlatformBudgets", "evaluatePlatformSpend", "evaluateAndRecordPlatform", "freezePlatform", "resetPlatformSpending", "summarizePlatformBudgets", "evaluateTreasuryAction", "normalizeTreasury", "TREASURY_MODEL"]) {
     assert.ok(grjs.includes(sym), `guardrails.js 가 ${sym} 를 써야 한다`);
   }
-  // 엔진 — 12개 플랫폼 키 · platformBudgets · treasury
-  for (const key of ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "cs"]) {
+  // 엔진 — 13개 도메인 키 · platformBudgets · treasury
+  for (const key of ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "job", "cs"]) {
     assert.match(engineFile, new RegExp(`key: "${key}"`), `플랫폼 키 ${key}`);
   }
   assert.match(engineFile, /export const AIDODO_PLATFORMS/);

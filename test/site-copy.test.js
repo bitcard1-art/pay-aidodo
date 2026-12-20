@@ -128,12 +128,12 @@ test("review: SentBe 등 송금 파트너는 예정·협의 대기형으로 적�
 
 test("review: 한국·홍콩 법인 상태를 설립 전으로 통일한다", () => {
   const ent = section("entities");
-  assert.match(ent, /설립 준비 중/);
+  assert.match(ent, /설립 추진 중/);
   assert.match(ent, /12월 30일 세무사 미팅 예정/);
-  assert.match(ent, /설립 후 적용 예정/);
+  assert.match(ent, /설립 예정 · 개설 후 적용/);
   assert.match(ent, /아직 설립 전/);
   assert.match(html, /주식회사 AIDODO는 아직 설립 전/);
-  assert.match(html, /한국 AIDODO 법인은 설립 준비 중/);
+  assert.match(html, /한국 AIDODO 법인은 설립 추진 중/);
 });
 
 test("review: 모바일에서는 플로팅 AI 버튼을 숨기고 본문 버튼으로 연다", () => {

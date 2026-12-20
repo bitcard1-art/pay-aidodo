@@ -47,6 +47,18 @@ ariaNodes.forEach((el) => {
   ARIA_KO[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label") || "";
 });
 
+const titleNodes = Array.from(document.querySelectorAll("[data-i18n-title]"));
+const TITLE_KO = {};
+titleNodes.forEach((el) => {
+  TITLE_KO[el.getAttribute("data-i18n-title")] = el.getAttribute("title") || "";
+});
+
+const labelNodes = Array.from(document.querySelectorAll("[data-i18n-label]"));
+const LABEL_KO = {};
+labelNodes.forEach((el) => {
+  LABEL_KO[el.getAttribute("data-i18n-label")] = el.getAttribute("data-label") || "";
+});
+
 const koTitle = document.title;
 const descEl = document.querySelector('meta[name="description"]');
 const koDesc = descEl ? descEl.getAttribute("content") : "";
@@ -84,6 +96,16 @@ function applyLang(lang) {
     const k = el.getAttribute("data-i18n-aria");
     const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : ARIA_KO[k];
     if (typeof v === "string") el.setAttribute("aria-label", v);
+  });
+  titleNodes.forEach((el) => {
+    const k = el.getAttribute("data-i18n-title");
+    const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : TITLE_KO[k];
+    if (typeof v === "string") el.setAttribute("title", v);
+  });
+  labelNodes.forEach((el) => {
+    const k = el.getAttribute("data-i18n-label");
+    const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : LABEL_KO[k];
+    if (typeof v === "string") el.setAttribute("data-label", v);
   });
   document.documentElement.setAttribute("lang", HLANG_ATTR[current] || current);
   document.title = current !== "ko" && dict.metaTitle ? dict.metaTitle : koTitle;

@@ -69,7 +69,7 @@ export const AGENT_PQC_SCHEMES = Object.freeze(["ML-DSA-65", "ML-DSA-87", "FALCO
 
 /**
  * 양자 컴퓨터 대응(PQC) 3중 방어 설계 — UI·문서·정책 JSON·테스트가 같은 문장을 쓴다.
- *  1) 수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation): X402_PAY_TO 는 입금 전용,
+ *  1) 수신/지출 주소 분리 · 공개키 미노출(Receive-Only Rotation): X402_PAY_TO 는 입금 전용,
  *     서명에 쓰지 않아 공개키가 노출되지 않고, 지출 주소와 분리하며 주기적으로 로테이션한다.
  *  2) PQC 2차 승인 레이어(ML-DSA / FALCON) + ERC-4337 스마트 지갑: EVM ECDSA 단일 서명에
  *     의존하지 않고 가드레일 정책 승인 시 PQC 2차 검증·스마트 지갑 확장 경로를 둔다.
@@ -82,7 +82,7 @@ export const AGENT_PQC_DESIGN = Object.freeze({
   layers: Object.freeze([
     Object.freeze({
       id: "receive-only-rotation",
-      title: "수신/지출 주소 완전 분리 · 공개키 미노출 (Receive-Only Rotation)",
+      title: "수신/지출 주소 분리 · 공개키 미노출 (Receive-Only Rotation)",
       detail:
         "X402_PAY_TO 는 입금 전용 주소로만 쓰고 서명에 쓰지 않아(개인키 미보관) 공개키가 노출되지 않는다. 지출 주소와 완전히 분리하고 주기적으로 로테이션한다.",
     }),
@@ -665,15 +665,15 @@ export function usdToAtomic(usd, decimals = 6) {
 }
 
 /* ============================================================================
-   수금 금고(Treasury) × 12개 플랫폼 지출 버킷(Operating) 분리 — 2026-12-20
-   대표님 지시: 12개 플랫폼(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo·trade·cs)의
+   수금 금고(Treasury) × 13개 도메인 지출 버킷(Operating) 분리 — 2026-12-20
+   대표님 지시: 13개 도메인(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo·trade·job·cs)의
    '수금용(들어오는 돈)'과 '지출용(에이전트가 쓰는 소액 용돈)'을 분리해 통제한다.
    · 수금 금고(treasury): Safe 2-of-3 입금 전용 — 에이전트 출금 불가(한도 0원), PQC 로테이션.
    · 플랫폼 지출 버킷(platformBudgets): 플랫폼별 일일/월간 한도·개별 긴급정지·누적 지출.
-   · 한 플랫폼을 정지해도 나머지 11개 플랫폼과 수금 금고는 바뀌지 않는다(완전 분리).
+   · 한 도메인을 정지해도 나머지 12개 도메인과 수금 금고는 바뀌지 않는다(역할 분리).
    ========================================================================== */
 
-/** AIDODO 12개 플랫폼 — 지출 버킷의 단일 기준 목록. */
+/** AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + CS) — 지출 버킷의 단일 기준 목록. */
 export const AIDODO_PLATFORMS = Object.freeze([
   Object.freeze({ key: "aidodo", name: "AIDODO", host: "aidodo.kr", role: "대표 허브" }),
   Object.freeze({ key: "axc", name: "AXC", host: "axc.aidodo.kr", role: "AX 경영진단" }),
@@ -686,6 +686,7 @@ export const AIDODO_PLATFORMS = Object.freeze([
   Object.freeze({ key: "pay", name: "Pay", host: "pay.aidodo.kr", role: "결제 오케스트레이션" }),
   Object.freeze({ key: "geo", name: "GEO", host: "geo.aidodo.kr", role: "AI 검색 진단" }),
   Object.freeze({ key: "trade", name: "Trade", host: "trade.aidodo.kr", role: "AI 무역장터" }),
+  Object.freeze({ key: "job", name: "Job", host: "job.aidodo.kr", role: "글로벌 고용·체류 사례" }),
   Object.freeze({ key: "cs", name: "CS", host: "cs.aidodo.kr", role: "통합 고객센터" }),
 ]);
 export const AIDODO_PLATFORM_KEYS = Object.freeze(AIDODO_PLATFORMS.map((p) => p.key));
@@ -845,7 +846,7 @@ export function emptyPlatformBudgets(at = new Date()) {
   return { version: 1, dayKey, monthKey, treasury: normalizeTreasury({}), platformBudgets };
 }
 
-/** 플랫폼 지출 버킷 상태를 정규화한다(12개 키 전부 보장 · 날짜 경계 롤 · 한도/정지 유지). */
+/** 플랫폼 지출 버킷 상태를 정규화한다(13개 키 전부 보장 · 날짜 경계 롤 · 한도/정지 유지). */
 export function normalizePlatformBudgets(input = {}, at = new Date()) {
   const when = toDate(at);
   const src = input && typeof input === "object" ? input : {};
@@ -884,7 +885,7 @@ export function normalizePlatformBudgets(input = {}, at = new Date()) {
   return { version: 1, dayKey, monthKey, treasury: normalizeTreasury(src.treasury || {}), platformBudgets };
 }
 
-/** 플랫폼 한 곳의 긴급정지 스위치만 바꾼다 — 나머지 11개와 수금 금고는 그대로다. */
+/** 플랫폼 한 곳의 긴급정지 스위치만 바꾼다 — 나머지 12개와 수금 금고는 그대로다. */
 export function freezePlatform(budgetsInput, platformKey, frozen = true, at = new Date()) {
   const when = toDate(at);
   const budgets = normalizePlatformBudgets(budgetsInput, when);
@@ -1001,7 +1002,7 @@ export function evaluateAndRecordPlatform(budgetsInput, platformKey, request = {
   return { result, budgets };
 }
 
-/** 12개 버킷 현황 요약 — 정지/정상 개수와 수금 금고 무영향(untouched)을 돌려준다. */
+/** 13개 버킷 현황 요약 — 정지/정상 개수와 수금 금고 무영향(untouched)을 돌려준다. */
 export function summarizePlatformBudgets(budgetsInput, at = new Date()) {
   const when = toDate(at);
   const budgets = normalizePlatformBudgets(budgetsInput, when);
