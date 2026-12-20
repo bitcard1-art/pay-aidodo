@@ -663,3 +663,395 @@ export function usdToAtomic(usd, decimals = 6) {
   if (!Number.isFinite(v) || v < 0) return "0";
   return String(Math.round(v * 10 ** decimals));
 }
+
+/* ============================================================================
+   수금 금고(Treasury) × 12개 플랫폼 지출 버킷(Operating) 분리 — 2026-12-20
+   대표님 지시: 12개 플랫폼(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo·trade·cs)의
+   '수금용(들어오는 돈)'과 '지출용(에이전트가 쓰는 소액 용돈)'을 분리해 통제한다.
+   · 수금 금고(treasury): Safe 2-of-3 입금 전용 — 에이전트 출금 불가(한도 0원), PQC 로테이션.
+   · 플랫폼 지출 버킷(platformBudgets): 플랫폼별 일일/월간 한도·개별 긴급정지·누적 지출.
+   · 한 플랫폼을 정지해도 나머지 11개 플랫폼과 수금 금고는 바뀌지 않는다(완전 분리).
+   ========================================================================== */
+
+/** AIDODO 12개 플랫폼 — 지출 버킷의 단일 기준 목록. */
+export const AIDODO_PLATFORMS = Object.freeze([
+  Object.freeze({ key: "aidodo", name: "AIDODO", host: "aidodo.kr", role: "대표 허브" }),
+  Object.freeze({ key: "axc", name: "AXC", host: "axc.aidodo.kr", role: "AX 경영진단" }),
+  Object.freeze({ key: "cloud", name: "AX Cloud", host: "cloud.aidodo.kr", role: "기업 AI SaaS" }),
+  Object.freeze({ key: "bpo", name: "BPO", host: "bpo.aidodo.kr", role: "AI 아웃소싱" }),
+  Object.freeze({ key: "b2b", name: "B2B", host: "b2b.aidodo.kr", role: "B2B 중개 데스크" }),
+  Object.freeze({ key: "pro", name: "PRO", host: "pro.aidodo.kr", role: "전문가 AI 분신" }),
+  Object.freeze({ key: "showcase", name: "Showcase", host: "showcase.aidodo.kr", role: "생애·판단 기록" }),
+  Object.freeze({ key: "kamf", name: "KAMF", host: "kamf.aidodo.kr", role: "매장 AI 매니저" }),
+  Object.freeze({ key: "pay", name: "Pay", host: "pay.aidodo.kr", role: "결제 오케스트레이션" }),
+  Object.freeze({ key: "geo", name: "GEO", host: "geo.aidodo.kr", role: "AI 검색 진단" }),
+  Object.freeze({ key: "trade", name: "Trade", host: "trade.aidodo.kr", role: "AI 무역장터" }),
+  Object.freeze({ key: "cs", name: "CS", host: "cs.aidodo.kr", role: "통합 고객센터" }),
+]);
+export const AIDODO_PLATFORM_KEYS = Object.freeze(AIDODO_PLATFORMS.map((p) => p.key));
+
+/** 플랫폼 지출 버킷 판정 코드. */
+export const PLATFORM_GUARD_CODES = Object.freeze({
+  ALLOWED: "ALLOWED",
+  PLATFORM_UNKNOWN: "PLATFORM_UNKNOWN",
+  PLATFORM_FREEZE: "PLATFORM_FREEZE",
+  PLATFORM_DAILY_LIMIT_EXCEEDED: "PLATFORM_DAILY_LIMIT_EXCEEDED",
+  PLATFORM_MONTHLY_LIMIT_EXCEEDED: "PLATFORM_MONTHLY_LIMIT_EXCEEDED",
+});
+
+export const PLATFORM_GUARD_SEQUENCE = Object.freeze([
+  "PLATFORM_UNKNOWN",
+  "INVALID_AMOUNT",
+  "PLATFORM_FREEZE",
+  "PLATFORM_DAILY_LIMIT_EXCEEDED",
+  "PLATFORM_MONTHLY_LIMIT_EXCEEDED",
+  "ALLOWED",
+]);
+
+/** 플랫폼 지출 버킷 기본값 — 에이전트가 쓰는 소액 용돈(일일 $0.50 · 월간 $5.00). */
+export const DEFAULT_PLATFORM_BUDGETS = Object.freeze({
+  dailyLimitUsd: 0.5,
+  monthlyLimitUsd: 5.0,
+  freeze: false,
+});
+
+/**
+ * 수금 금고(Treasury) 메타 — Safe 2-of-3 입금 전용 · 에이전트 출금 불가(한도 0원) · PQC 로테이션.
+ * 어떤 입력이 와도 아래 보안 속성은 완화되지 않는다(normalizeTreasury 가 강제).
+ */
+export const TREASURY_MODEL = Object.freeze({
+  id: "treasury",
+  label: "수금 금고 (Treasury)",
+  labelEn: "Treasury (collections vault)",
+  provider: "Safe",
+  threshold: "2-of-3",
+  depositOnly: true,
+  agentWithdrawAllowed: false,
+  agentWithdrawLimitUsd: 0,
+  custody: false,
+  privateKeyStored: false,
+  receiveOnly: true,
+  pqcRotation: true,
+  pqcRotationDays: 30,
+  pqcSchemes: Object.freeze(["ML-DSA-65", "FALCON-512"]),
+  note: "Safe 2-of-3 입금 전용 수금 금고 — 에이전트는 출금할 수 없습니다(한도 0원). PQC 수신 주소 로테이션.",
+});
+
+export const TREASURY_CODES = Object.freeze({
+  TREASURY_DEPOSIT_ACCEPTED: "TREASURY_DEPOSIT_ACCEPTED",
+  TREASURY_AGENT_WITHDRAWAL_BLOCKED: "TREASURY_AGENT_WITHDRAWAL_BLOCKED",
+  TREASURY_MULTISIG_REQUIRED: "TREASURY_MULTISIG_REQUIRED",
+  TREASURY_ACTION_NOT_ALLOWED: "TREASURY_ACTION_NOT_ALLOWED",
+});
+
+/**
+ * 글로벌 급여·송금 파트너 오케스트레이션 레일 — 비수탁 (자금 미보관).
+ * AIDODO는 돈을 들고 넘기지 않고, 인가받은 소액해외송금 라이선스 파트너사 API를 연결한다.
+ *   1순위(메인): SentBe — SENDA B2B API · Kala(스테이블코인 오프램프) · 174개국 · 대량 급여 정산·x402 연계 최적
+ *   보완(베트남·현장 수령): Hanpass (BIDV 등 100+ 은행 · 평균 3분 · 캐시픽업) · GME Remit (SPS / VAS B2B API)
+ *   상태: 법인 설립 후 파트너 제휴 대기.
+ */
+export const REMITTANCE_PARTNER_RAIL = Object.freeze({
+  partnerRail: "licensed_remittance_partner",
+  custody: false,
+  status: "법인 설립 후 파트너 제휴 대기",
+  statusEn: "Waiting for partner agreements after entity incorporation",
+  model: "non-custodial orchestration — AIDODO never holds or moves funds; the licensed remittance partner executes the remittance under its own licence",
+  mainRail: Object.freeze({
+    id: "sentbe",
+    name: "SentBe",
+    nameKo: "센트비",
+    priority: 1,
+    products: Object.freeze(["SENDA B2B API", "Kala"]),
+    coverage: "174개국 · 31개 통화",
+    description: "SENDA B2B API(대량 급여 정산·최대 174개국) · Kala(스테이블코인 오프램프)",
+    fit: "대량 급여 정산·x402 연계 최적",
+  }),
+  supplementaryRails: Object.freeze([
+    Object.freeze({
+      id: "hanpass",
+      name: "Hanpass",
+      nameKo: "한패스",
+      priority: 2,
+      products: Object.freeze(["해외송금 API"]),
+      coverage: "베트남 BIDV 등 100+ 은행 · 평균 3분 · 캐시픽업",
+      description: "베트남 BIDV 등 100+ 은행 · 평균 3분 · 캐시픽업",
+      fit: "베트남·현장 수령 보완 레일",
+    }),
+    Object.freeze({
+      id: "gme",
+      name: "GME Remit",
+      nameKo: "지엠이 리밋",
+      priority: 2,
+      products: Object.freeze(["SPS", "VAS B2B API"]),
+      coverage: "SPS(24/7 대량 크로스보더 지급) · VAS(가상계좌 수금)",
+      description: "SPS(24/7 대량 크로스보더 지급) · VAS(가상계좌 수금)",
+      fit: "베트남 현지 은행·현장 수령 보완 레일",
+    }),
+  ]),
+  principles: Object.freeze([
+    "AIDODO는 자금을 보관하지 않습니다 (non-custodial).",
+    "법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 자기 이름과 라이선스로 수행합니다.",
+    "AIDODO 법인 설립 후 정식 API 제휴 연동을 기다립니다.",
+  ]),
+});
+
+export function normalizePlatformKey(value) {
+  const raw = cleanText(value, 80).toLowerCase();
+  if (!raw) return "";
+  if (AIDODO_PLATFORM_KEYS.includes(raw)) return raw;
+  const host = raw.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  const hit = AIDODO_PLATFORMS.find((p) => p.host === host || p.key === host.split(".")[0]);
+  return hit ? hit.key : "";
+}
+
+/** 수금 금고 메타를 정규화한다 — 어떤 입력이 와도 보안 속성은 강제로 유지된다. */
+export function normalizeTreasury(input = {}) {
+  const src = input && typeof input === "object" ? input : {};
+  const rawRot = Number(src.pqcRotationDays ?? src.rotationDays ?? TREASURY_MODEL.pqcRotationDays);
+  const rotationDays = Math.min(90, Math.max(7, Number.isFinite(rawRot) ? Math.round(rawRot) : TREASURY_MODEL.pqcRotationDays));
+  return {
+    ...TREASURY_MODEL,
+    pqcRotationDays: rotationDays,
+    provider: "Safe",
+    threshold: "2-of-3",
+    depositOnly: true,
+    agentWithdrawAllowed: false,
+    agentWithdrawLimitUsd: 0,
+    custody: false,
+    privateKeyStored: false,
+    receiveOnly: true,
+    pqcRotation: true,
+  };
+}
+
+/** 빈 플랫폼 지출 버킷 상태(수금 금고 메타 포함)를 만든다. */
+export function emptyPlatformBudgets(at = new Date()) {
+  const { dayKey, monthKey } = dateKeys(at);
+  const platformBudgets = {};
+  for (const p of AIDODO_PLATFORMS) {
+    platformBudgets[p.key] = {
+      dailyLimitUsd: DEFAULT_PLATFORM_BUDGETS.dailyLimitUsd,
+      monthlyLimitUsd: DEFAULT_PLATFORM_BUDGETS.monthlyLimitUsd,
+      freeze: false,
+      dayKey,
+      monthKey,
+      spentTodayUsd: 0,
+      spentThisMonthUsd: 0,
+      txToday: 0,
+      txMonth: 0,
+    };
+  }
+  return { version: 1, dayKey, monthKey, treasury: normalizeTreasury({}), platformBudgets };
+}
+
+/** 플랫폼 지출 버킷 상태를 정규화한다(12개 키 전부 보장 · 날짜 경계 롤 · 한도/정지 유지). */
+export function normalizePlatformBudgets(input = {}, at = new Date()) {
+  const when = toDate(at);
+  const src = input && typeof input === "object" ? input : {};
+  const srcMap = src.platformBudgets && typeof src.platformBudgets === "object"
+    ? src.platformBudgets
+    : (src.platforms && typeof src.platforms === "object" ? src.platforms : src);
+  const { dayKey, monthKey } = dateKeys(when);
+  const num = (v, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? round6(Math.max(0, n)) : fallback;
+  };
+  const platformBudgets = {};
+  for (const p of AIDODO_PLATFORMS) {
+    const direct = srcMap[p.key];
+    const raw = direct && typeof direct === "object"
+      ? direct
+      : (srcMap[p.host] && typeof srcMap[p.host] === "object" ? srcMap[p.host] : {});
+    const rolled = rollLedger(
+      {
+        dayKey: raw.dayKey,
+        monthKey: raw.monthKey,
+        spentTodayUsd: raw.spentTodayUsd,
+        spentThisMonthUsd: raw.spentThisMonthUsd,
+        txToday: raw.txToday,
+        txMonth: raw.txMonth,
+      },
+      when
+    );
+    platformBudgets[p.key] = {
+      dailyLimitUsd: num(raw.dailyLimitUsd, DEFAULT_PLATFORM_BUDGETS.dailyLimitUsd),
+      monthlyLimitUsd: num(raw.monthlyLimitUsd, DEFAULT_PLATFORM_BUDGETS.monthlyLimitUsd),
+      freeze: raw.freeze === true || raw.freeze === "true",
+      ...rolled,
+    };
+  }
+  return { version: 1, dayKey, monthKey, treasury: normalizeTreasury(src.treasury || {}), platformBudgets };
+}
+
+/** 플랫폼 한 곳의 긴급정지 스위치만 바꾼다 — 나머지 11개와 수금 금고는 그대로다. */
+export function freezePlatform(budgetsInput, platformKey, frozen = true, at = new Date()) {
+  const when = toDate(at);
+  const budgets = normalizePlatformBudgets(budgetsInput, when);
+  const key = normalizePlatformKey(platformKey);
+  if (key && budgets.platformBudgets[key]) {
+    budgets.platformBudgets[key] = { ...budgets.platformBudgets[key], freeze: Boolean(frozen) };
+  }
+  return budgets;
+}
+
+/** 플랫폼 누적 지출만 0으로 되돌린다(한도·정지 상태·수금 금고는 유지). */
+export function resetPlatformSpending(budgetsInput, at = new Date()) {
+  const when = toDate(at);
+  const budgets = normalizePlatformBudgets(budgetsInput, when);
+  for (const key of AIDODO_PLATFORM_KEYS) {
+    const b = budgets.platformBudgets[key];
+    budgets.platformBudgets[key] = { ...b, spentTodayUsd: 0, spentThisMonthUsd: 0, txToday: 0, txMonth: 0 };
+  }
+  return budgets;
+}
+
+/**
+ * 플랫폼 지출 버킷 1건을 판정한다(순수 함수).
+ * 순서: PLATFORM_UNKNOWN → INVALID_AMOUNT → PLATFORM_FREEZE → PLATFORM_DAILY_LIMIT_EXCEEDED →
+ *       PLATFORM_MONTHLY_LIMIT_EXCEEDED → ALLOWED.
+ */
+export function evaluatePlatformSpend(budgetsInput, platformKey, request = {}, at = new Date()) {
+  const when = toDate(at);
+  const budgets = normalizePlatformBudgets(budgetsInput, when);
+  const key = normalizePlatformKey(platformKey);
+  const req = request && typeof request === "object" ? request : {};
+  const amountUsd = round6(Number(req.amountUsd));
+  const amountM = micro(amountUsd);
+  const validAmount = Number.isFinite(amountUsd) && amountUsd > 0;
+  const bucket = key ? budgets.platformBudgets[key] : null;
+
+  const dailyLimitM = bucket ? micro(bucket.dailyLimitUsd) || 0 : 0;
+  const monthlyLimitM = bucket ? micro(bucket.monthlyLimitUsd) || 0 : 0;
+  const dailySpentM = bucket ? micro(bucket.spentTodayUsd) || 0 : 0;
+  const monthlySpentM = bucket ? micro(bucket.spentThisMonthUsd) || 0 : 0;
+
+  const base = {
+    at: when.toISOString(),
+    platform: key || cleanText(platformKey, 60),
+    request: { amountUsd: Number.isFinite(amountUsd) ? amountUsd : null },
+    limits: bucket ? { dailyLimitUsd: bucket.dailyLimitUsd, monthlyLimitUsd: bucket.monthlyLimitUsd } : null,
+    spend: bucket
+      ? {
+          spentTodayUsd: bucket.spentTodayUsd,
+          spentThisMonthUsd: bucket.spentThisMonthUsd,
+          remainingDailyUsd: round6(Math.max(0, dailyLimitM - dailySpentM) / 1e6),
+          remainingMonthlyUsd: round6(Math.max(0, monthlyLimitM - monthlySpentM) / 1e6),
+        }
+      : null,
+    ledger: bucket ? { ...rollLedger(bucket, when) } : null,
+    treasury: {
+      untouched: true,
+      depositOnly: budgets.treasury.depositOnly,
+      agentWithdrawAllowed: budgets.treasury.agentWithdrawAllowed,
+      agentWithdrawLimitUsd: budgets.treasury.agentWithdrawLimitUsd,
+    },
+  };
+  const checks = [];
+  const done = (code) => ({
+    ...base,
+    allowed: code === PLATFORM_GUARD_CODES.ALLOWED,
+    code,
+    checks,
+  });
+
+  checks.push(check(PLATFORM_GUARD_CODES.PLATFORM_UNKNOWN, Boolean(key)));
+  if (!key || !bucket) return done(PLATFORM_GUARD_CODES.PLATFORM_UNKNOWN);
+
+  checks.push(check(AGENT_GUARD_CODES.INVALID_AMOUNT, validAmount));
+  if (!validAmount) return done(AGENT_GUARD_CODES.INVALID_AMOUNT);
+
+  checks.push(check(PLATFORM_GUARD_CODES.PLATFORM_FREEZE, !bucket.freeze));
+  if (bucket.freeze) return done(PLATFORM_GUARD_CODES.PLATFORM_FREEZE);
+
+  const safeAmountM = Number.isFinite(amountM) ? amountM : 0;
+  const dailyOk = dailySpentM + safeAmountM <= dailyLimitM;
+  checks.push(check(PLATFORM_GUARD_CODES.PLATFORM_DAILY_LIMIT_EXCEEDED, dailyOk));
+  if (!dailyOk) return done(PLATFORM_GUARD_CODES.PLATFORM_DAILY_LIMIT_EXCEEDED);
+
+  const monthlyOk = monthlySpentM + safeAmountM <= monthlyLimitM;
+  checks.push(check(PLATFORM_GUARD_CODES.PLATFORM_MONTHLY_LIMIT_EXCEEDED, monthlyOk));
+  if (!monthlyOk) return done(PLATFORM_GUARD_CODES.PLATFORM_MONTHLY_LIMIT_EXCEEDED);
+
+  checks.push(check(PLATFORM_GUARD_CODES.ALLOWED, true));
+  return done(PLATFORM_GUARD_CODES.ALLOWED);
+}
+
+/** 플랫폼 지출 버킷 판정 + 통과 시 그 플랫폼 버킷에만 합산. 차단 건은 아무 버킷도 바꾸지 않는다. */
+export function evaluateAndRecordPlatform(budgetsInput, platformKey, request = {}, at = new Date()) {
+  const when = toDate(at);
+  const result = evaluatePlatformSpend(budgetsInput, platformKey, request, when);
+  const budgets = normalizePlatformBudgets(budgetsInput, when);
+  if (!result.allowed) return { result, budgets };
+  const key = result.platform;
+  const b = budgets.platformBudgets[key];
+  const spent = recordSpend(
+    {
+      dayKey: b.dayKey,
+      monthKey: b.monthKey,
+      spentTodayUsd: b.spentTodayUsd,
+      spentThisMonthUsd: b.spentThisMonthUsd,
+      txToday: b.txToday,
+      txMonth: b.txMonth,
+    },
+    result.request.amountUsd,
+    when
+  );
+  budgets.platformBudgets[key] = { ...b, ...spent };
+  return { result, budgets };
+}
+
+/** 12개 버킷 현황 요약 — 정지/정상 개수와 수금 금고 무영향(untouched)을 돌려준다. */
+export function summarizePlatformBudgets(budgetsInput, at = new Date()) {
+  const when = toDate(at);
+  const budgets = normalizePlatformBudgets(budgetsInput, when);
+  const frozen = AIDODO_PLATFORM_KEYS.filter((k) => budgets.platformBudgets[k].freeze);
+  const active = AIDODO_PLATFORM_KEYS.filter((k) => !budgets.platformBudgets[k].freeze);
+  const sum = (field) => round6(AIDODO_PLATFORM_KEYS.reduce((a, k) => a + (micro(budgets.platformBudgets[k][field]) || 0) / 1e6, 0));
+  return {
+    total: AIDODO_PLATFORM_KEYS.length,
+    frozen,
+    active,
+    frozenCount: frozen.length,
+    activeCount: active.length,
+    dailyLimitTotalUsd: sum("dailyLimitUsd"),
+    spentTodayTotalUsd: sum("spentTodayUsd"),
+    monthlyLimitTotalUsd: sum("monthlyLimitUsd"),
+    spentThisMonthTotalUsd: sum("spentThisMonthUsd"),
+    treasury: budgets.treasury,
+    treasuryUnaffected: true,
+    note: "freezing a platform only locks that platform's spend bucket — the other platforms and the deposit-only treasury are unaffected",
+  };
+}
+
+/**
+ * 수금 금고 행위 판정 — 입금은 받고(입금 전용), 에이전트 출금은 어떤 금액도 차단한다.
+ * 사람이 하더라도 Safe 2-of-3 멀티시그 승인이 필요하다(자동 출금 없음).
+ */
+export function evaluateTreasuryAction(treasuryInput = {}, action = {}) {
+  const treasury = normalizeTreasury(treasuryInput);
+  const act = action && typeof action === "object" ? action : {};
+  const type = cleanText(act.type, 20).toLowerCase();
+  const actor = cleanText(act.actor, 24).toLowerCase();
+  const amountUsd = round6(Number(act.amountUsd));
+  const when = toDate(act.at ?? new Date());
+  const base = {
+    at: when.toISOString(),
+    treasury,
+    action: {
+      type: type || "unknown",
+      actor: actor || "unknown",
+      amountUsd: Number.isFinite(amountUsd) ? amountUsd : 0,
+    },
+  };
+  if (type === "deposit") {
+    return { ...base, allowed: true, code: TREASURY_CODES.TREASURY_DEPOSIT_ACCEPTED };
+  }
+  if (type === "withdraw") {
+    if (actor === "agent" || actor === "ai" || actor === "ai_agent" || actor === "agent_wallet") {
+      return { ...base, allowed: false, code: TREASURY_CODES.TREASURY_AGENT_WITHDRAWAL_BLOCKED };
+    }
+    return { ...base, allowed: false, code: TREASURY_CODES.TREASURY_MULTISIG_REQUIRED };
+  }
+  return { ...base, allowed: false, code: TREASURY_CODES.TREASURY_ACTION_NOT_ALLOWED };
+}

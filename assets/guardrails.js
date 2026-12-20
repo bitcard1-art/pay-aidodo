@@ -12,6 +12,19 @@ import {
   rollLedger,
   emptyLedger,
   AGENT_GUARD_CODES,
+  AIDODO_PLATFORMS,
+  AIDODO_PLATFORM_KEYS,
+  PLATFORM_GUARD_CODES,
+  emptyPlatformBudgets,
+  normalizePlatformBudgets,
+  evaluatePlatformSpend,
+  evaluateAndRecordPlatform,
+  freezePlatform,
+  resetPlatformSpending,
+  summarizePlatformBudgets,
+  normalizeTreasury,
+  evaluateTreasuryAction,
+  TREASURY_MODEL,
 } from "./agent-policy.js";
 
 const CATALOG_URL = "https://api.aidodo.kr/v1/x402/catalog";
@@ -96,6 +109,13 @@ const T = {
       PRIVATE_KEY_SHAPED_VALUE: "개인키 모양(0x + 64자리) 값은 받지 않습니다.",
       PQC_APPROVAL_REQUIRED:
         "PQC 2차 승인(ML-DSA / FALCON)이 없어 차단했습니다. 양자내성 서명 검증을 붙여야 서명 요청을 만듭니다.",
+      PLATFORM_FREEZE:
+        "{platform} 지출 버킷이 긴급 정지 상태라 차단했습니다. 이 플랫폼만 잠겼고 나머지 11개 플랫폼과 수금 금고는 그대로 안전합니다.",
+      PLATFORM_DAILY_LIMIT_EXCEEDED:
+        "{platform} 지출 버킷 오늘 누적 {pSpentToday} + 이번 결제 {amount} > 플랫폼 일일 한도 {pDailyLimit}. 이 플랫폼 버킷만 차단됩니다.",
+      PLATFORM_MONTHLY_LIMIT_EXCEEDED:
+        "{platform} 지출 버킷 이번 달 누적 {pSpentMonth} + 이번 결제 {amount} > 플랫폼 월간 한도 {pMonthlyLimit}. 이 플랫폼 버킷만 차단됩니다.",
+      PLATFORM_UNKNOWN: "알 수 없는 플랫폼 지출 버킷입니다({platform}).",
     },
     checkNames: {
       PRIVATE_KEY_SHAPED_VALUE: "개인키 모양 거부",
@@ -111,6 +131,10 @@ const T = {
       DAILY_LIMIT_EXCEEDED: "일일 한도",
       MONTHLY_LIMIT_EXCEEDED: "월간 한도",
       PQC_APPROVAL_REQUIRED: "PQC 2차 승인",
+      PLATFORM_UNKNOWN: "플랫폼 버킷",
+      PLATFORM_FREEZE: "플랫폼 긴급정지",
+      PLATFORM_DAILY_LIMIT_EXCEEDED: "플랫폼 일일 한도",
+      PLATFORM_MONTHLY_LIMIT_EXCEEDED: "플랫폼 월간 한도",
       ALLOWED: "최종 통과",
     },
     ledgerMeta: "오늘 {n}건 · 이번 달 {m}건 · UTC {day} 기준 · 시뮬레이션 값",
@@ -126,6 +150,35 @@ const T = {
     errNum: "한도는 0 이상의 숫자여야 합니다.",
     errRot: "로테이션 주기는 7~90일 사이의 정수여야 합니다.",
     payToPlaceholder: "0x… (비우면 미고정)",
+    memberLoadingTitle: "AIDODO 통합회원 확인 중…",
+    memberLoadingSub: "Google OAuth 세션을 확인하고 있습니다.",
+    memberGuestTitle: "AIDODO 통합회원 — Google 로그인",
+    memberGuestSub:
+      "비로그인 상태에서도 아래 가드레일 시뮬레이터는 그대로 동작합니다. Google 로그인(AIDODO 통합회원)하면 회원 프로필·권한이 여기에 표시됩니다.",
+    memberName: "{name} 님",
+    memberGoogle: "Google OAuth 세션 확인됨 · AIDODO 통합회원",
+    memberLogin: "Google로 로그인",
+    memberPayMy: "내 인보이스 · 정산 계좌 (Pay MY)",
+    memberRolesAria: "회원 권한",
+    roles: {
+      supplier: "B2B 공급(판매)",
+      buyer: "B2B 바이어(구매)",
+      owner: "사장님",
+      customer: "손님",
+      expert: "전문가",
+      client: "의뢰인",
+      admin: "관리자",
+    },
+    bkSummary: "정지 {frozen} · 정상 {active} · 12개 플랫폼",
+    bkStateOn: "정상",
+    bkStateFrozen: "정지",
+    bkFreezeWord: "긴급정지",
+    bkDailyL: "일일 한도",
+    bkToday: "오늘 {spent} / {limit}",
+    bkFreezeAria: "{name} 지출 버킷 긴급정지",
+    trBlocked: "차단 — {code} · 에이전트는 수금 금고에서 0원도 출금할 수 없습니다 (출금 한도 $0).",
+    trTryAgain: "다시 시도 (에이전트 출금 시도)",
+    trIdle: "출금 시도 0건 — 에이전트는 이 금고에서 아무것도 출금할 수 없습니다",
   },
   en: {
     freezeOn: "Emergency freeze ON — all agent signing and x402 payments are blocked",
@@ -173,6 +226,13 @@ const T = {
       PRIVATE_KEY_SHAPED_VALUE: "Values shaped like a private key (0x + 64 hex) are rejected.",
       PQC_APPROVAL_REQUIRED:
         "Blocked: the PQC secondary approval (ML-DSA / FALCON) is missing. A post-quantum signature verification is required before a signing request is made.",
+      PLATFORM_FREEZE:
+        "Blocked: the {platform} spend bucket is emergency-frozen. Only this platform is locked — the other 11 platforms and the Treasury stay safe.",
+      PLATFORM_DAILY_LIMIT_EXCEEDED:
+        "{platform} bucket today {pSpentToday} + this payment {amount} > platform daily limit {pDailyLimit}. Only this platform bucket is blocked.",
+      PLATFORM_MONTHLY_LIMIT_EXCEEDED:
+        "{platform} bucket this month {pSpentMonth} + this payment {amount} > platform monthly limit {pMonthlyLimit}. Only this platform bucket is blocked.",
+      PLATFORM_UNKNOWN: "Unknown platform spend bucket ({platform}).",
     },
     checkNames: {
       PRIVATE_KEY_SHAPED_VALUE: "Private-key shape",
@@ -188,6 +248,10 @@ const T = {
       DAILY_LIMIT_EXCEEDED: "Daily limit",
       MONTHLY_LIMIT_EXCEEDED: "Monthly limit",
       PQC_APPROVAL_REQUIRED: "PQC second approval",
+      PLATFORM_UNKNOWN: "Platform bucket",
+      PLATFORM_FREEZE: "Platform emergency freeze",
+      PLATFORM_DAILY_LIMIT_EXCEEDED: "Platform daily limit",
+      PLATFORM_MONTHLY_LIMIT_EXCEEDED: "Platform monthly limit",
       ALLOWED: "Final pass",
     },
     ledgerMeta: "{n} today · {m} this month · UTC {day} · simulated values",
@@ -203,6 +267,35 @@ const T = {
     errNum: "Limits must be numbers of 0 or more.",
     errRot: "The rotation period must be a whole number of 7 to 90 days.",
     payToPlaceholder: "0x… (blank = not pinned)",
+    memberLoadingTitle: "Checking your AIDODO account…",
+    memberLoadingSub: "Checking the Google OAuth session.",
+    memberGuestTitle: "AIDODO account — sign in with Google",
+    memberGuestSub:
+      "The guardrail simulator below works without signing in. Sign in with Google (AIDODO account) to see your profile and roles here.",
+    memberName: "{name}",
+    memberGoogle: "Google OAuth session verified · AIDODO account",
+    memberLogin: "Sign in with Google",
+    memberPayMy: "My invoices · settlement account (Pay MY)",
+    memberRolesAria: "Member roles",
+    roles: {
+      supplier: "B2B supplier",
+      buyer: "B2B buyer",
+      owner: "Owner",
+      customer: "Guest",
+      expert: "Expert",
+      client: "Client",
+      admin: "Admin",
+    },
+    bkSummary: "Frozen {frozen} · active {active} · 12 platforms",
+    bkStateOn: "Active",
+    bkStateFrozen: "Frozen",
+    bkFreezeWord: "Freeze",
+    bkDailyL: "Daily limit",
+    bkToday: "Today {spent} / {limit}",
+    bkFreezeAria: "{name} spend bucket emergency freeze",
+    trBlocked: "Blocked — {code} · an agent cannot withdraw even 1 cent from the Treasury (withdrawal limit $0).",
+    trTryAgain: "Try again (agent withdrawal attempt)",
+    trIdle: "0 withdrawal attempts — an agent can withdraw nothing from this vault",
   },
 };
 
@@ -257,6 +350,9 @@ function fmtTime(d) {
   }
 }
 
+const SESSION_URL = "https://api.aidodo.kr/v1/account/session?probe=1";
+const ACCOUNT_URL = "https://cloud.aidodo.kr/account/";
+
 const state = {
   policy: normalizePolicy({}),
   ledger: emptyLedger(new Date()),
@@ -270,6 +366,12 @@ const state = {
   lastProduct: null,
   lastDelegation: null,
   lastBatch: null,
+  /* 수금 금고 × 12개 플랫폼 지출 버킷 */
+  budgets: emptyPlatformBudgets(new Date()),
+  selectedPlatform: "pay",
+  treasuryLast: null,
+  /* AIDODO 통합회원(Google OAuth) 세션 */
+  member: { status: "loading", session: null },
 };
 
 function loadState() {
@@ -283,10 +385,14 @@ function loadState() {
     state.policy = normalizePolicy(raw.policy || {});
     state.ledger = rollLedger(raw.ledger || {}, new Date());
     state.history = Array.isArray(raw.history) ? raw.history.slice(0, 8) : [];
+    state.budgets = normalizePlatformBudgets(raw.budgets || {}, new Date());
+    state.selectedPlatform = AIDODO_PLATFORM_KEYS.includes(raw.selectedPlatform) ? raw.selectedPlatform : "pay";
   } else {
     state.policy = normalizePolicy({});
     state.ledger = emptyLedger(new Date());
     state.history = [];
+    state.budgets = emptyPlatformBudgets(new Date());
+    state.selectedPlatform = "pay";
   }
 }
 
@@ -294,7 +400,13 @@ function saveState() {
   try {
     localStorage.setItem(
       STORE_KEY,
-      JSON.stringify({ policy: state.policy, ledger: state.ledger, history: state.history.slice(0, 8) })
+      JSON.stringify({
+        policy: state.policy,
+        ledger: state.ledger,
+        history: state.history.slice(0, 8),
+        budgets: state.budgets,
+        selectedPlatform: state.selectedPlatform,
+      })
     );
     return true;
   } catch (e) {
@@ -463,6 +575,270 @@ function renderPolicyJson() {
   el.textContent = JSON.stringify(view, null, 2);
 }
 
+/* ---------- 수금 금고(Treasury) · 12개 플랫폼 지출 버킷 ---------- */
+function platformByKey(key) {
+  return AIDODO_PLATFORMS.find((p) => p.key === key) || null;
+}
+
+function platformLabel(key) {
+  const p = platformByKey(key);
+  return p ? p.name : String(key || "");
+}
+
+function currPlatform() {
+  return AIDODO_PLATFORM_KEYS.includes(state.selectedPlatform) ? state.selectedPlatform : "pay";
+}
+
+function buildPlatformSelect() {
+  const sel = $("grSimPlatform");
+  if (!sel) return;
+  sel.innerHTML = AIDODO_PLATFORMS.map(
+    (p) => `<option value="${escapeHtml(p.key)}">${escapeHtml(p.name)} — ${escapeHtml(p.host)}</option>`
+  ).join("");
+  sel.value = currPlatform();
+}
+
+function renderBudgetJson() {
+  const el = $("grBudgetJson");
+  if (!el) return;
+  const view = {
+    treasury: state.budgets.treasury,
+    platformBudgets: state.budgets.platformBudgets,
+  };
+  el.textContent = JSON.stringify(view, null, 2);
+}
+
+function renderBucketsSummary() {
+  const el = $("grBucketsSummary");
+  if (!el) return;
+  const sum = summarizePlatformBudgets(state.budgets, new Date());
+  el.textContent = t("bkSummary", { frozen: sum.frozenCount, active: sum.activeCount });
+  el.classList.toggle("is-frozen", sum.frozenCount > 0);
+}
+
+function refreshBucket(key) {
+  const b = state.budgets.platformBudgets[key];
+  if (!b) return;
+  const p = platformByKey(key);
+  const card = document.querySelector(`[data-bk-card="${key}"]`);
+  if (!card) return;
+  const frozen = Boolean(b.freeze);
+  card.dataset.state = frozen ? "frozen" : "on";
+  const sw = card.querySelector("[data-bk-freeze]");
+  if (sw) {
+    sw.setAttribute("aria-checked", frozen ? "true" : "false");
+    const aria = t("bkFreezeAria", { name: p ? p.name : key });
+    sw.setAttribute("aria-label", aria);
+    sw.title = aria;
+  }
+  const pill = card.querySelector("[data-bk-state]");
+  if (pill) pill.textContent = frozen ? t("bkStateFrozen") : t("bkStateOn");
+  const spent = card.querySelector("[data-bk-spent]");
+  if (spent) spent.textContent = t("bkToday", { spent: fmtUsd(b.spentTodayUsd), limit: fmtUsd(b.dailyLimitUsd) });
+  const bar = card.querySelector("[data-bk-bar]");
+  if (bar) {
+    const pct = b.dailyLimitUsd > 0 ? Math.max(0, Math.min(100, (b.spentTodayUsd / b.dailyLimitUsd) * 100)) : 100;
+    bar.style.width = pct.toFixed(1) + "%";
+    const wrap = bar.parentElement;
+    if (wrap) {
+      wrap.classList.toggle("is-near", pct >= 80 && pct < 100);
+      wrap.classList.toggle("is-full", pct >= 100);
+    }
+  }
+}
+
+function refreshBucketsUi() {
+  for (const key of AIDODO_PLATFORM_KEYS) refreshBucket(key);
+  renderBucketsSummary();
+  renderBudgetJson();
+}
+
+function buildPlatformBuckets() {
+  const host = $("grBuckets");
+  if (!host) return;
+  host.innerHTML = AIDODO_PLATFORMS.map((p) => {
+    const b = state.budgets.platformBudgets[p.key];
+    const aria = escapeHtml(t("bkFreezeAria", { name: p.name }));
+    return (
+      `<div class="gr-bucket" role="listitem" data-bk-card="${p.key}" data-state="${b.freeze ? "frozen" : "on"}">` +
+        `<div class="gr-bk-top">` +
+          `<span class="gr-bk-name"><b>${escapeHtml(p.name)}</b><code>${escapeHtml(p.host)}</code></span>` +
+          `<span class="gr-bk-state" data-bk-state>${escapeHtml(b.freeze ? t("bkStateFrozen") : t("bkStateOn"))}</span>` +
+          `<button class="gr-bk-freeze" type="button" role="switch" aria-checked="${b.freeze ? "true" : "false"}" data-bk-freeze="${p.key}" aria-label="${aria}" title="${aria}">` +
+            `<span class="gr-bk-switch-lbl">${escapeHtml(t("bkFreezeWord"))}</span>` +
+            `<span class="gr-bk-track" aria-hidden="true"><span></span></span>` +
+          `</button>` +
+        `</div>` +
+        `<div class="gr-bk-mid">` +
+          `<label class="gr-bk-limit"><span>${escapeHtml(t("bkDailyL"))}</span>` +
+            `<span class="gr-usd"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" min="0" step="0.01" value="${fmtNumInput(b.dailyLimitUsd)}" data-bk-daily="${p.key}" aria-label="${escapeHtml(p.name)} ${escapeHtml(t("bkDailyL"))}"></span>` +
+          `</label>` +
+          `<span class="gr-bk-spent" data-bk-spent>${escapeHtml(t("bkToday", { spent: fmtUsd(b.spentTodayUsd), limit: fmtUsd(b.dailyLimitUsd) }))}</span>` +
+        `</div>` +
+        `<div class="gr-bar gr-bk-bar" aria-hidden="true"><span data-bk-bar="${p.key}"></span></div>` +
+      `</div>`
+    );
+  }).join("");
+  refreshBucketsUi();
+}
+
+function onBucketDailyInput(key, input) {
+  const b = state.budgets.platformBudgets[key];
+  if (!b) return;
+  const n = Number(input.value);
+  if (input.value.trim() === "" || !Number.isFinite(n) || n < 0) return;
+  state.budgets = normalizePlatformBudgets(state.budgets, new Date());
+  state.budgets.platformBudgets[key] = { ...state.budgets.platformBudgets[key], dailyLimitUsd: Math.round(n * 1e6) / 1e6 };
+  state.lastResult = null;
+  state.lastDelegation = null;
+  state.lastBatch = null;
+  markSaved();
+  refreshBucket(key);
+  renderBucketsSummary();
+  renderBudgetJson();
+  renderResult();
+}
+
+function toggleBucketFreeze(key) {
+  const b = state.budgets.platformBudgets[key];
+  if (!b) return;
+  state.budgets = freezePlatform(state.budgets, key, !b.freeze, new Date());
+  state.lastResult = null;
+  state.lastDelegation = null;
+  state.lastBatch = null;
+  markSaved();
+  refreshBucketsUi();
+  renderResult();
+}
+
+/* ---------- 수금 금고(Treasury) — 입금 전용 · 에이전트 출금 0원 ---------- */
+function renderTreasury() {
+  const res = $("grTreasuryResult");
+  const btn = $("grTreasuryTry");
+  if (btn) btn.textContent = t("trTryAgain");
+  if (!res) return;
+  if (!state.treasuryLast) {
+    res.dataset.state = "idle";
+    res.textContent = t("trIdle");
+    return;
+  }
+  res.dataset.state = "block";
+  res.textContent = t("trBlocked", { code: state.treasuryLast.code });
+}
+
+function tryTreasuryWithdraw() {
+  const out = evaluateTreasuryAction(state.budgets.treasury, { type: "withdraw", actor: "agent", amountUsd: 0.01 });
+  state.treasuryLast = out;
+  renderTreasury();
+}
+
+/* ---------- AIDODO 통합회원(Google OAuth) 세션 ---------- */
+function normalizeMemberSession(s) {
+  if (!s || s.authenticated !== true) return null;
+  const u = s.user && typeof s.user === "object" ? s.user : {};
+  return {
+    name: String(u.name || "").trim(),
+    email: String(u.email || "").trim(),
+    isAdmin: Boolean(u.isAdmin),
+    roles: Array.isArray(s.roles) ? s.roles.map((r) => String(r || "").toLowerCase()).filter(Boolean) : [],
+    activeRole: String(s.activeRole || "").toLowerCase(),
+  };
+}
+
+function applyMember(session) {
+  const m = normalizeMemberSession(session);
+  state.member = m ? { status: "member", session: m } : { status: "guest", session: null };
+  renderMember();
+}
+
+function roleLabel(role) {
+  const labels = (T[currentLang()] || T.ko).roles || T.ko.roles;
+  return labels[role] || role;
+}
+
+function renderMember() {
+  const box = $("grMember");
+  const nameEl = $("grMemberName");
+  const subEl = $("grMemberSub");
+  const avEl = $("grMemberAv");
+  const rolesEl = $("grMemberRoles");
+  const login = $("grMemberLogin");
+  if (!box || !nameEl || !subEl || !login) return;
+  /* 동적 텍스트는 pay.js 사전 적용 대상에서 뺀다 — 언어 전환은 이 모듈이 다시 그린다 */
+  nameEl.removeAttribute("data-i18n");
+  subEl.removeAttribute("data-i18n");
+  login.removeAttribute("data-i18n");
+  const st = state.member.status;
+  box.dataset.state = st;
+  if (st === "loading") {
+    if (avEl) avEl.textContent = "G";
+    nameEl.textContent = t("memberLoadingTitle");
+    subEl.textContent = t("memberLoadingSub");
+    login.textContent = t("memberLogin");
+    login.href = ACCOUNT_URL;
+    if (rolesEl) { rolesEl.hidden = true; rolesEl.innerHTML = ""; }
+    return;
+  }
+  if (st !== "member" || !state.member.session) {
+    if (avEl) avEl.textContent = "G";
+    nameEl.textContent = t("memberGuestTitle");
+    subEl.textContent = t("memberGuestSub");
+    login.textContent = t("memberLogin");
+    login.href = ACCOUNT_URL + "?next=" + encodeURIComponent(location.origin + location.pathname + location.search);
+    if (rolesEl) { rolesEl.hidden = true; rolesEl.innerHTML = ""; }
+    return;
+  }
+  const m = state.member.session;
+  const display = m.name || m.email || "AIDODO";
+  if (avEl) avEl.textContent = (m.name || m.email || "A").slice(0, 1).toUpperCase();
+  nameEl.textContent = m.name ? t("memberName", { name: m.name }) : display;
+  subEl.textContent = (m.email ? m.email + " · " : "") + t("memberGoogle");
+  login.textContent = t("memberPayMy");
+  login.href = ACCOUNT_URL + "?tab=invoices";
+  if (rolesEl) {
+    const list = m.roles.slice();
+    if (m.isAdmin && !list.includes("admin")) list.unshift("admin");
+    const active = m.activeRole || list[0] || "";
+    rolesEl.hidden = false;
+    rolesEl.setAttribute("aria-label", t("memberRolesAria"));
+    rolesEl.innerHTML = list.length
+      ? list
+          .map((r) => `<span class="gr-role${r === active ? " is-active" : ""}${r === "admin" ? " is-admin" : ""}">${escapeHtml(roleLabel(r))}</span>`)
+          .join("")
+      : `<span class="gr-role is-active">${escapeHtml(roleLabel(active || "customer"))}</span>`;
+  }
+}
+
+function startMemberWatch() {
+  const acc = window.aidodoAccount;
+  if (acc && typeof acc.getSession === "function") {
+    const cur = acc.getSession();
+    if (cur && cur.authenticated) applyMember(cur);
+    if (typeof acc.refresh === "function") {
+      Promise.resolve(acc.refresh()).then(applyMember).catch(() => {});
+    } else {
+      applyMember(cur);
+    }
+    return;
+  }
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    if (window.aidodoAccount) {
+      clearInterval(timer);
+      startMemberWatch();
+      return;
+    }
+    if (tries >= 40) {
+      clearInterval(timer);
+      fetch(SESSION_URL, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => applyMember(d))
+        .catch(() => applyMember(null));
+    }
+  }, 200);
+}
+
 /* ---------- allowlist ---------- */
 function allowPaths() {
   const seen = new Set();
@@ -616,6 +992,7 @@ function runAttempts(n) {
   const product = state.products.find((p) => p.id === state.selectedId);
   if (!product) return;
   const now = new Date();
+  const platform = currPlatform();
   let last = null;
   let okCount = 0;
   let delegation = null;
@@ -632,21 +1009,36 @@ function runAttempts(n) {
     if (pqcBox && pqcBox.checked) {
       request.pqcApproval = { scheme: state.policy.pqc.primaryScheme, verified: true };
     }
-    const out = evaluateAndRecord(state.policy, request, state.ledger, now);
-    state.ledger = out.ledger;
-    last = out.result;
-    if (out.result.allowed) {
-      okCount += 1;
-      delegation = buildDelegationAuthorization(state.policy, request, { at: now });
+    // ① 플랫폼 지출 버킷 먼저 판정 — 그 플랫폼만의 일일/월간 한도와 개별 긴급정지
+    const platCheck = evaluatePlatformSpend(state.budgets, platform, { amountUsd: product.usd }, now);
+    let result;
+    let allowed = false;
+    if (!platCheck.allowed) {
+      result = platCheck;
+    } else {
+      // ② 전역 에이전트 정책 판정
+      const out = evaluateAndRecord(state.policy, request, state.ledger, now);
+      state.ledger = out.ledger;
+      result = out.result;
+      if (out.result.allowed) {
+        allowed = true;
+        // ③ 통과한 결제만 그 플랫폼 버킷에 합산(다른 11개·수금 금고는 그대로)
+        const rec = evaluateAndRecordPlatform(state.budgets, platform, { amountUsd: product.usd }, now);
+        state.budgets = rec.budgets;
+        delegation = buildDelegationAuthorization(state.policy, request, { at: now });
+      }
     }
+    last = result;
+    if (allowed) okCount += 1;
     state.history.unshift({
       t: fmtTime(now),
       id: product.id,
       name: product.name,
       name_en: product.name_en || product.name,
       price: product.display,
-      allowed: out.result.allowed,
-      code: out.result.code,
+      allowed,
+      code: result.code,
+      platform,
     });
   }
   state.history = state.history.slice(0, 8);
@@ -657,6 +1049,7 @@ function runAttempts(n) {
   markSaved();
   renderResult();
   renderLedger();
+  refreshBucketsUi();
   renderHistory();
 }
 
@@ -677,6 +1070,8 @@ function localizedResultText(result, product) {
   }
   const map = (T[lang] || T.ko).codeText || T.ko.codeText;
   const tpl = map[result.code] || result.code;
+  const pKey = result.platform && AIDODO_PLATFORM_KEYS.includes(result.platform) ? result.platform : currPlatform();
+  const pb = state.budgets.platformBudgets[pKey] || {};
   let out = tpl
     .split("{maxPerTx}").join(fmtUsd(state.policy.maxPerTxUsd))
     .split("{dailyLimit}").join(fmtUsd(state.policy.dailyLimitUsd))
@@ -684,7 +1079,12 @@ function localizedResultText(result, product) {
     .split("{spentToday}").join(fmtUsd(result.ledger.spentTodayUsd))
     .split("{spentMonth}").join(fmtUsd(result.ledger.spentThisMonthUsd))
     .split("{amount}").join(product ? product.display : fmtUsd(result.request.amountUsd))
-    .split("{path}").join(result.request.path || "—");
+    .split("{path}").join(result.request.path || "—")
+    .split("{platform}").join(escapeHtml(platformLabel(pKey)))
+    .split("{pDailyLimit}").join(fmtUsd(pb.dailyLimitUsd))
+    .split("{pMonthlyLimit}").join(fmtUsd(pb.monthlyLimitUsd))
+    .split("{pSpentToday}").join(fmtUsd(pb.spentTodayUsd))
+    .split("{pSpentMonth}").join(fmtUsd(pb.spentThisMonthUsd));
   if (state.lastBatch) out += escapeHtml(t("batch", state.lastBatch));
   return out;
 }
@@ -768,7 +1168,8 @@ function renderHistory() {
     .map((h) => {
       const nm = lang === "en" && h.name_en ? h.name_en : h.name;
       const verb = h.allowed ? t("histAllow") : t("histBlock");
-      return `<li class="${h.allowed ? "is-allow" : "is-block"}"><span class="dot"></span><span>${escapeHtml(h.t)} · ${escapeHtml(nm || h.id)} ${escapeHtml(h.price || "")} · ${escapeHtml(verb)}</span><span class="h-code">${escapeHtml(h.code)}</span></li>`;
+      const plat = h.platform ? escapeHtml(platformLabel(h.platform)) + " · " : "";
+      return `<li class="${h.allowed ? "is-allow" : "is-block"}"><span class="dot"></span><span>${escapeHtml(h.t)} · ${plat}${escapeHtml(nm || h.id)} ${escapeHtml(h.price || "")} · ${escapeHtml(verb)}</span><span class="h-code">${escapeHtml(h.code)}</span></li>`;
     })
     .join("");
 }
@@ -782,6 +1183,9 @@ function renderAllowlistAndAll() {
   renderResult();
   renderLedger();
   renderHistory();
+  renderMember();
+  renderTreasury();
+  buildPlatformBuckets();
   const pin = $("grPayToPin");
   if (pin) pin.placeholder = t("payToPlaceholder");
   const saved = $("grSaved");
@@ -850,14 +1254,50 @@ function bind() {
   if (rst) {
     rst.addEventListener("click", () => {
       state.ledger = emptyLedger(new Date());
+      state.budgets = resetPlatformSpending(state.budgets, new Date());
       state.lastResult = null;
       state.lastDelegation = null;
       state.lastBatch = null;
       markSaved();
       renderResult();
       renderLedger();
+      refreshBucketsUi();
     });
   }
+
+  /* 플랫폼 지출 버킷 선택 · 개별 일일 한도 · 개별 긴급정지 스위치 */
+  const platSel = $("grSimPlatform");
+  if (platSel) {
+    platSel.addEventListener("change", () => {
+      state.selectedPlatform = AIDODO_PLATFORM_KEYS.includes(platSel.value) ? platSel.value : "pay";
+      state.lastResult = null;
+      state.lastDelegation = null;
+      state.lastBatch = null;
+      markSaved();
+      renderResult();
+    });
+  }
+  const buckets = $("grBuckets");
+  if (buckets) {
+    buckets.addEventListener("input", (ev) => {
+      const inp = ev.target && ev.target.closest ? ev.target.closest("[data-bk-daily]") : null;
+      if (inp) onBucketDailyInput(inp.getAttribute("data-bk-daily"), inp);
+    });
+    buckets.addEventListener("click", (ev) => {
+      const sw = ev.target && ev.target.closest ? ev.target.closest("[data-bk-freeze]") : null;
+      if (sw) toggleBucketFreeze(sw.getAttribute("data-bk-freeze"));
+    });
+  }
+  const trTry = $("grTreasuryTry");
+  if (trTry) trTry.addEventListener("click", tryTreasuryWithdraw);
+
+  /* AIDODO 통합회원 위젯(account-widget.js) 세션 이벤트 */
+  document.addEventListener("aidodo:account", (ev) => {
+    const d = ev && ev.detail;
+    if (!d) return;
+    if (d.session && d.session.authenticated) applyMember(d.session);
+    else if (d.status === "guest") applyMember(null);
+  });
   const pqcBox = $("grPqcApproval");
   if (pqcBox) {
     pqcBox.addEventListener("change", () => {
@@ -881,6 +1321,10 @@ function init() {
   loadState();
   fillForm();
   buildAllowlist();
+  buildPlatformSelect();
+  buildPlatformBuckets();
+  renderTreasury();
+  renderMember();
   renderFreeze();
   renderPolicyJson();
   renderLedger();
@@ -888,6 +1332,7 @@ function init() {
   renderResult();
   bind();
   loadCatalog();
+  startMemberWatch();
 }
 
 if (root) init();

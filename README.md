@@ -83,8 +83,18 @@ npm run demo      # 선택: 샌드박스 시나리오 출력
   1. **수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation)** — `X402_PAY_TO`는 입금 전용(서명 미노출), 지출 주소와 분리, `rotationDays`(기본 30일·7~90일) 로테이션.
   2. **PQC 2차 승인 레이어(NIST ML-DSA / FALCON) + ERC-4337 스마트 지갑** — EVM ECDSA(EIP-3009) 단일 서명에 의존하지 않고, 가드레일 승인 시 ML-DSA-65/FALCON-512 2차 검증을 요구(`pqc.required`, 시뮬레이터에서 빼면 `PQC_APPROVAL_REQUIRED` 차단). ERC-4337 스마트 지갑 확장 경로.
   3. **피해 상한 통제** — 건당·일일/월간 상한 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**.
-- **정적 회귀 테스트**: `test/guardrails.test.js` · `npm test` = 사이트 13건 + 엔진 128건 전부 통과.
+- **정적 회귀 테스트**: `test/guardrails.test.js` · `npm test` = 사이트 16건 + 엔진 137건 전부 통과.
 - **문서**: `docs/x402-micropayments.md` · `DEPLOY_STATUS.md` 2026-12-20 항목 · `llms.txt`.
+
+## 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 레일 (2026-12-20 추가)
+
+- **통합회원(Google OAuth) 연동** — 상단 계정 위젯(`cloud.aidodo.kr/assets/account-widget.js`, `api.aidodo.kr/v1/account/session?probe=1` SSO 쿠키)과 `#guardrails`의 회원 스트립(`#grMember`)을 연결했습니다. 비로그인 상태에서도 가드레일 시뮬레이터는 그대로 동작하고, 로그인하면 회원 이름·이메일·권한(`roles`·`activeRole`·관리자)이 표시되며 `내 인보이스 · 정산 계좌 (Pay MY)` 링크가 열립니다. 메타마스크 연결 버튼·개인키 입력창은 없습니다(Google 로그인 + 카드·선불 크레딧 + AI 한도·긴급정지).
+- **수금 금고(Treasury) × 12개 플랫폼 지출 버킷(Operating)** — 엔진 `engine/src/agentGuardrails.js`:
+  - `AIDODO_PLATFORMS` 12개(`aidodo`·`axc`·`cloud`·`bpo`·`b2b`·`pro`·`showcase`·`kamf`·`pay`·`geo`·`trade`·`cs`) · `DEFAULT_PLATFORM_BUDGETS`(일일 $0.50·월간 $5.00, 개별 `freeze`) · `emptyPlatformBudgets` · `normalizePlatformBudgets` · `evaluatePlatformSpend` · `evaluateAndRecordPlatform` · `freezePlatform` · `resetPlatformSpending` · `summarizePlatformBudgets`.
+  - `TREASURY_MODEL` — Safe 2-of-3 **입금 전용** 수금 금고 · `agentWithdrawAllowed:false` · `agentWithdrawLimitUsd:0` · `custody:false` · `pqcRotation:true`(기본 30일, ML-DSA-65/FALCON-512). `evaluateTreasuryAction`은 입금만 통과(`TREASURY_DEPOSIT_ACCEPTED`)하고 에이전트 출금은 0원도 차단(`TREASURY_AGENT_WITHDRAWAL_BLOCKED`)합니다.
+  - UI `#guardrails`: ① **수금 금고 카드**(`#grTreasury` — 입금 전용·AI 출금 0원 시뮬레이션) ② **12개 플랫폼 지출 버킷 목록**(`#grBuckets` — 플랫폼별 일일 한도 입력·개별 긴급정지 스위치·누적 지출 바) ③ 시뮬레이터의 플랫폼 선택(`#grSimPlatform`). 한 플랫폼을 정지하면 그 버킷만 `PLATFORM_FREEZE`로 잠기고 나머지 11개와 수금 금고는 그대로입니다. 설정·누적은 localStorage에만 저장됩니다.
+- **글로벌 급여·송금 파트너 레일(`#remittance`)** — `REMITTANCE_PARTNER_RAIL`: `partnerRail:"licensed_remittance_partner"` · `custody:false` · `status:"법인 설립 후 파트너 제휴 대기"`. 메인 SentBe(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국), 베트남·현장 수령 보완 Hanpass(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · GME Remit(`SPS`·`VAS` B2B API). AIDODO는 자금을 보관·송금하지 않는 비수탁 오케스트레이션입니다.
+- **테스트**: `engine/test/treasury.test.js` 9건 · `test/guardrails.test.js` 3건 추가(사이트 16건 + 엔진 137건).
 
 ## 배포
 

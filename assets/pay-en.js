@@ -841,4 +841,50 @@ window.PAY_EN = {
     "It does not open direct crypto receipt in Korea (<code>KR_DIRECT_CRYPTO_BLOCKED</code>). What a person pays in a shop keeps the card, Korean PG and licensed-partner rails.",
   grFootNote:
     "AIDODO is not a VASP, payment gateway or FX business and holds no funds. This console is a public reference implementation and not a real-money payment.",
+
+  /* member strip · treasury × 12 platform budgets · remittance rail (2026-12-20) */
+  navRemit: "Remittance rail",
+  grMemberLoadingTitle: "Checking your AIDODO account…",
+  grMemberLoadingSub: "Checking the Google OAuth session.",
+  grMemberLogin: "Sign in with Google",
+  grMemberChip1: "Google sign-in · AIDODO account",
+  grMemberChip2: "Card · prepaid credit top-up",
+  grMemberChip3: "AI limits · one-click emergency freeze",
+  grSplitKicker: "TREASURY × OPERATING · collection vault and spend buckets separated",
+  grSplitTitle: "Money coming in (Treasury) and money AI spends (12 platform spend buckets) are controlled separately",
+  grSplitLead:
+    "The Treasury is <b>Safe 2-of-3 deposit-only</b> — an agent cannot withdraw a single cent (withdrawal limit $0 · PQC rotation). The small allowance an AI spends is held in 12 per-platform spend buckets, each with its own daily limit and individual emergency-freeze switch, so freezing one platform leaves the other 11 and the Treasury untouched.",
+  grTrKicker: "① TREASURY · collection vault",
+  grTrTitle: "Treasury — Safe 2-of-3 deposit-only, AI withdrawal impossible ($0)",
+  grTrBadge: "Deposit-only · withdrawals locked",
+  grTrK1: "Deposits (collections)",
+  grTrV1: "Receive only — every platform's collection lands in this vault",
+  grTrK2: "Withdrawal authority",
+  grTrV2: "No agent withdrawal · limit $0 (only people with 2-of-3 approval)",
+  grTrK3: "Signing structure",
+  grTrV3: "Safe 2-of-3 multisig · non-custodial (no private key kept)",
+  grTrK4: "Post-quantum (PQC)",
+  grTrV4: "Receive-only address rotated every 30 days · ML-DSA-65 / FALCON-512 second approval",
+  grTrTry: "Simulate an agent withdrawal attempt",
+  grTrIdle: "0 withdrawal attempts — an agent can withdraw nothing from this vault",
+  grBudgetJsonSum: "Treasury · platform spend buckets JSON preview",
+  grBucketsTitle: "② 12 platform spend buckets — individual daily limits and emergency-freeze switches",
+  grBucketsNote: "Freezing one platform locks only that platform's bucket. The other 11 platforms and the Treasury are in no way affected.",
+  grSimPlatformL: "Spend platform bucket (12)",
+  grScope8:
+    "The Treasury is Safe 2-of-3 deposit-only and an agent withdrawal is impossible ($0). The small allowance an agent spends is split into 12 per-platform spend buckets (platformBudgets), each with its own daily limit and individual emergency freeze. Freezing one platform leaves the other 11 and the Treasury safe.",
+  rmKicker: "Global payroll · remittance partner rail · non-custodial orchestration",
+  rmH: "AIDODO never carries money across —<br>it connects licensed remittance partners",
+  rmLead:
+    "AI assistants and <code>pay.aidodo.kr</code> broker payroll and home-country allowances for global workers such as foreign employees in Korea, but <b>AIDODO holds no funds and does not remit directly (non-custodial)</b>. When an AI assistant creates the order, a <b>licensed small-value overseas remittance partner API</b> performs the actual transfer under its own name and licence.",
+  rmStatus: "Waiting for partner agreements after entity incorporation",
+  rmMainTag: "Priority 1 · main rail",
+  rmMainP:
+    "SENDA B2B API settles bulk payroll to up to 174 countries in 31 currencies, and Kala (stablecoin off-ramp) connects x402-linked settlement — <b>the best fit for bulk payroll and x402 settlement</b>.",
+  rmSupTag: "Supplementary · Vietnam · cash pickup",
+  rmSupTag2: "Supplementary · local banks in Vietnam",
+  rmHanP: "100+ banks including BIDV in Vietnam · average 3-minute transfer · cash pickup. A fast supplementary rail for workers paid on the spot.",
+  rmGmeP: "SPS (24/7 bulk cross-border payout) and VAS (virtual account collection) B2B APIs — covering local banks and cash pickup in Vietnam.",
+  rmPrinciple:
+    "<b>Principle — non-custodial orchestration.</b> AIDODO holds no funds (custody: false); the legal remittance is performed by a licensed small-value overseas remittance partner; formal API partnerships wait until the AIDODO entity is incorporated (waiting for partner agreements after entity incorporation).",
 };

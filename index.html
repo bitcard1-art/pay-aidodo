@@ -405,7 +405,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261220guard">
+<link rel="stylesheet" href="assets/pay.css?v=20261220split">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body class="has-rail">
@@ -432,6 +432,7 @@
       <a class="rail-a" href="#fee" data-rail-spy><span>수수료 비교</span><i>Fee calculator</i></a>
       <a class="rail-a" href="#x402" data-rail-spy><span>AI 초소액 x402</span><i>Micropayments</i></a>
       <a class="rail-a" href="#guardrails" data-rail-spy><span>에이전트 결제 가드레일</span><i>Agent guardrails</i></a>
+      <a class="rail-a" href="#remittance" data-rail-spy><span>글로벌 급여·송금 레일</span><i>Payroll · remittance</i></a>
       <a class="rail-a" href="#settle" data-rail-spy><span>정산 · TRACE</span><i>Settlement &amp; TRACE</i></a>
       <a class="rail-a" href="#partners" data-rail-spy><span>파트너·계약 상태</span><i>Partner status</i></a>
     </div>
@@ -1109,6 +1110,22 @@
       <li data-i18n="grBadge5">⏻ 건당·일일 상한 + 원클릭 긴급 정지</li>
     </ul>
 
+    <!-- AIDODO 통합회원(Google OAuth) — 로그인하지 않아도 시뮬레이터는 그대로 동작, 로그인하면 회원 프로필·권한 표시 -->
+    <div class="gr-member reveal" id="grMember" data-state="loading" aria-live="polite">
+      <span class="gr-member-av" id="grMemberAv" aria-hidden="true">G</span>
+      <div class="gr-member-tx">
+        <b id="grMemberName" data-i18n="grMemberLoadingTitle">AIDODO 통합회원 확인 중…</b>
+        <span id="grMemberSub" data-i18n="grMemberLoadingSub">Google OAuth 세션을 확인하고 있습니다.</span>
+        <div class="gr-member-roles" id="grMemberRoles" hidden></div>
+      </div>
+      <a class="btn btn-primary btn-sm gr-member-login" id="grMemberLogin" href="https://cloud.aidodo.kr/account/" data-i18n="grMemberLogin">Google로 로그인</a>
+      <ul class="gr-member-chips" aria-label="통합회원 · 결제 수단 · AI 통제">
+        <li data-i18n="grMemberChip1">Google 로그인 · AIDODO 통합회원</li>
+        <li data-i18n="grMemberChip2">카드 · 선불 크레딧 충전</li>
+        <li data-i18n="grMemberChip3">AI 한도 · 원클릭 긴급정지</li>
+      </ul>
+    </div>
+
     <div class="grid g4 reveal gr-principles" style="margin-top:30px">
       <div class="card gr-pc">
         <span class="num" data-i18n="grC1k">01 · Zero Private Key</span>
@@ -1155,6 +1172,50 @@
           <p data-i18n="grPqc3p">최악의 키 노출 상황에서도 <b>건당 상한</b>·<b>일일/월간 누적 한도</b>·<b>원클릭 긴급 정지</b>·<b>Safe 2-of-3 멀티시그</b>가 피해 상한을 통제합니다. 키 하나가 뚫려도 한 번에·하루에 빠져나갈 수 있는 금액이 정책으로 묶입니다.</p>
         </li>
       </ol>
+    </div>
+
+    <!-- ① 수금 금고(Treasury) × ② 12개 플랫폼 지출 버킷(Operating) 분리 -->
+    <div class="gr-split reveal" id="grSplit" aria-labelledby="grSplitTitle">
+      <div class="gr-split-head">
+        <span class="gr-k" data-i18n="grSplitKicker">TREASURY × OPERATING · 수금 금고와 지출 버킷 분리</span>
+        <h3 id="grSplitTitle" data-i18n="grSplitTitle">들어오는 돈(수금 금고)과 AI가 쓰는 돈(12개 플랫폼 지출 버킷)을 분리해 통제합니다</h3>
+        <p data-i18n="grSplitLead">수금 금고는 <b>Safe 2-of-3 입금 전용</b> — 에이전트는 한 푼도 출금할 수 없습니다(출금 한도 0원 · PQC 로테이션). AI가 쓰는 소액 용돈은 12개 플랫폼별 지출 버킷에 각각의 일일 한도와 개별 긴급정지 스위치로 묶여 있어, 한 플랫폼을 정지해도 나머지 11개와 수금 금고는 그대로 안전합니다.</p>
+      </div>
+
+      <article class="gr-treasury" id="grTreasury" data-state="deposit-only">
+        <div class="gr-treasury-head">
+          <span class="gr-treasury-ic" aria-hidden="true">🏦</span>
+          <div class="gr-treasury-title">
+            <span class="gr-k" data-i18n="grTrKicker">① TREASURY · 수금 금고</span>
+            <h4 id="grTreasuryTitle" data-i18n="grTrTitle">수금 금고 — Safe 2-of-3 입금 전용, AI 출금 0원 불가</h4>
+          </div>
+          <span class="gr-tr-badge" id="grTreasuryBadge" data-i18n="grTrBadge">입금 전용 · 출금 잠금</span>
+        </div>
+        <ul class="gr-tr-grid">
+          <li><span data-i18n="grTrK1">입금 (수금)</span><b data-i18n="grTrV1">받기만 합니다 — 모든 플랫폼 수금이 이 금고로</b></li>
+          <li><span data-i18n="grTrK2">출금 권한</span><b data-i18n="grTrV2">에이전트 출금 불가 · 한도 $0 (사람 2-of-3 승인만)</b></li>
+          <li><span data-i18n="grTrK3">서명 구조</span><b data-i18n="grTrV3">Safe 2-of-3 멀티시그 · 비수탁 (개인키 미보관)</b></li>
+          <li><span data-i18n="grTrK4">양자내성 (PQC)</span><b data-i18n="grTrV4">수신 전용 주소 30일 로테이션 · ML-DSA-65 / FALCON-512 2차 승인</b></li>
+        </ul>
+        <div class="gr-tr-acts">
+          <button class="btn btn-outline btn-sm" id="grTreasuryTry" type="button" data-i18n="grTrTry">에이전트 출금 시도 시뮬레이션</button>
+          <span class="gr-tr-result" id="grTreasuryResult" role="status" aria-live="polite" data-i18n="grTrIdle">출금 시도 0건 — 에이전트는 이 금고에서 아무것도 출금할 수 없습니다</span>
+        </div>
+      </article>
+
+      <div class="gr-buckets">
+        <div class="gr-buckets-head">
+          <h4 id="grBucketsTitle" data-i18n="grBucketsTitle">② 12개 플랫폼 지출 버킷 — 플랫폼별 개별 한도 · 개별 긴급정지</h4>
+          <p class="gr-buckets-sum" id="grBucketsSummary" aria-live="polite">—</p>
+        </div>
+        <div class="gr-bucket-list" id="grBuckets" role="list" aria-labelledby="grBucketsTitle"></div>
+        <p class="gr-buckets-note" data-i18n="grBucketsNote">한 플랫폼의 긴급정지는 그 플랫폼 버킷만 잠급니다. 나머지 11개 플랫폼과 수금 금고에는 어떤 영향도 가지 않습니다.</p>
+      </div>
+
+      <details class="gr-json gr-budget-json">
+        <summary data-i18n="grBudgetJsonSum">수금 금고 · 플랫폼 지출 버킷 JSON 미리보기</summary>
+        <pre class="code"><code id="grBudgetJson">—</code></pre>
+      </details>
     </div>
 
     <div class="gr-console reveal">
@@ -1252,6 +1313,10 @@
         </div>
         <div class="gr-sim-row">
           <div class="field gr-sim-pick">
+            <label for="grSimPlatform" data-i18n="grSimPlatformL">지출 플랫폼 버킷 (12개)</label>
+            <select id="grSimPlatform"></select>
+          </div>
+          <div class="field gr-sim-pick">
             <label for="grSimProduct" data-i18n="grSimProductL">결제할 상품 (라이브 카탈로그)</label>
             <select id="grSimProduct" disabled><option value="">—</option></select>
           </div>
@@ -1302,6 +1367,7 @@
       <div class="gr-scope-body">
         <ul class="tick">
           <li data-i18n="grScope7">이 콘솔은 <b>수탁 지갑이 아닙니다</b> — 개인키를 서버·DB에 보관하지 않고, 정책 통제(가드레일)와 비수탁 서명(CDP TEE)을 분리합니다. 양자내성(PQC) 3중 방어: 수신 전용 주소 분리·공개키 미노출·로테이션 / PQC 2차 승인(ML-DSA·FALCON)+ERC-4337 / 상한·긴급 정지·Safe 2-of-3.</li>
+          <li data-i18n="grScope8">수금 금고(Treasury)는 Safe 2-of-3 입금 전용으로 에이전트 출금이 0원 불가이고, 에이전트가 쓰는 소액 용돈은 12개 플랫폼별 지출 버킷(platformBudgets)으로 분리되어 각자의 일일 한도와 개별 긴급정지를 가집니다. 한 플랫폼을 정지해도 나머지 11개와 수금 금고는 안전합니다.</li>
           <li data-i18n="grScope1">정책 엔진(<code>engine/src/agentGuardrails.js</code>)으로 결제 1건의 통과/차단을 브라우저에서 실제로 판정합니다 — 라이브 카탈로그의 상품·가격·수신 주소를 그대로 씁니다.</li>
           <li data-i18n="grScope2">통과한 결제에 한해 CDP TEE 위임 서명 요청(EIP-3009 TransferWithAuthorization)의 구조를 만들고 보여 줍니다 — 금액(atomic)·수신 주소·유효기간(≤300초)·1회용 nonce.</li>
           <li data-i18n="grScope3">설정·누적 지출·최근 기록은 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않으며 개인키·시드구문은 어디에도 입력하지 않습니다.</li>
@@ -1314,6 +1380,43 @@
       </div>
     </details>
     <p class="gr-footnote" data-i18n="grFootNote">AIDODO는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 자금을 보관하지 않습니다. 이 콘솔은 공개된 참조 구현이며 실자금 결제가 아닙니다.</p>
+  </div>
+</section>
+
+<!-- ============ REMITTANCE · 글로벌 급여·송금 파트너 레일 ============ -->
+<section class="sec" id="remittance" aria-labelledby="rmTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="rmKicker">글로벌 급여 · 송금 파트너 레일 · 비수탁 오케스트레이션</span>
+      <h2 class="sec-h" id="rmTitle" data-i18n="rmH">AIDODO는 돈을 들고 넘기지 않습니다 —<br>인가받은 송금 라이선스 파트너를 연결합니다</h2>
+      <p class="sec-lead" data-i18n="rmLead">한국에서 일하는 외국인 근로자 등 글로벌 노동자의 급여와 본국 용돈 송금을 AI 비서와 <code>pay.aidodo.kr</code>이 중개하되, AIDODO는 <b>자금을 보관하지 않고 직접 송금하지도 않습니다(비수탁)</b>. AI 비서가 주문을 만들면 <b>인가받은 소액해외송금 라이선스 파트너사 API</b>가 자기 이름과 라이선스로 실제 송금을 수행합니다.</p>
+    </div>
+    <ul class="rm-meta reveal" aria-label="파트너 레일 파라미터">
+      <li><span>partnerRail</span><code id="rmPartnerRail">licensed_remittance_partner</code></li>
+      <li><span>custody</span><code id="rmCustody">false</code></li>
+      <li><span>status</span><code id="rmStatus" data-i18n="rmStatus">법인 설립 후 파트너 제휴 대기</code></li>
+    </ul>
+    <div class="grid g3 reveal rm-cards" style="margin-top:20px">
+      <article class="card rm-card rm-main">
+        <span class="rm-tag" data-i18n="rmMainTag">1순위 · 메인 레일</span>
+        <h3>SentBe <small>센트비</small></h3>
+        <p class="rm-products"><code>SENDA</code> B2B API · <code>Kala</code></p>
+        <p data-i18n="rmMainP">SENDA B2B API로 대량 급여를 최대 174개국·31개 통화로 정산하고, 스테이블코인 오프램프 Kala로 x402 연계 정산까지 — <b>대량 급여 정산·x402 연계 최적</b>.</p>
+      </article>
+      <article class="card rm-card">
+        <span class="rm-tag" data-i18n="rmSupTag">보완 레일 · 베트남 · 현장 수령</span>
+        <h3>Hanpass <small>한패스</small></h3>
+        <p class="rm-products">해외송금 API</p>
+        <p data-i18n="rmHanP">베트남 BIDV 등 100+ 은행 · 평균 3분 송금 · 캐시픽업. 현장에서 바로 받는 근로자에게 빠르게 닿는 보완 레일입니다.</p>
+      </article>
+      <article class="card rm-card">
+        <span class="rm-tag" data-i18n="rmSupTag2">보완 레일 · 베트남 현지 은행</span>
+        <h3>GME Remit</h3>
+        <p class="rm-products"><code>SPS</code> · <code>VAS</code> B2B API</p>
+        <p data-i18n="rmGmeP">SPS(24/7 대량 크로스보더 지급)와 VAS(가상계좌 수금) B2B API. 베트남 현지 은행·현장 수령을 보완합니다.</p>
+      </article>
+    </div>
+    <div class="callout reveal" style="margin-top:20px" data-i18n="rmPrinciple"><b>원칙 — 비수탁 오케스트레이션.</b> AIDODO는 자금을 미보관(custody: false)하고, 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행하며, AIDODO 법인 설립 후 정식 API 제휴 연동을 기다립니다(법인 설립 후 파트너 제휴 대기).</div>
   </div>
 </section>
 
@@ -2010,6 +2113,7 @@ intent.entity;     // "KR"</code></pre>
         <a href="#fee" data-i18n="navFee">수수료 비교</a>
         <a href="#x402" data-i18n="navX402">초소액</a>
         <a href="#guardrails" data-i18n="navGuard">가드레일</a>
+        <a href="#remittance" data-i18n="navRemit">송금 레일</a>
         <a href="#routes" data-i18n="navRoutes">라우팅</a>
         <a href="#partners" data-i18n="navPartners">파트너 상태</a>
         <a href="#entities" data-i18n="navEntities">정산 엔티티</a>
@@ -2073,9 +2177,9 @@ intent.entity;     // "KR"</code></pre>
 </script>
 </footer>
 
-<script src="assets/pay-en.js?v=20261220guard"></script>
+<script src="assets/pay-en.js?v=20261220split"></script>
 <script type="module" src="assets/pay.js?v=20261218lang"></script>
-<script type="module" src="assets/guardrails.js?v=20261220guard"></script>
+<script type="module" src="assets/guardrails.js?v=20261220split"></script>
 <script src="assets/pay-rail.js?v=20261217drawer" defer></script>
 <script src="assets/pay-pickle.js?v=20261217drawer" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
@@ -2086,7 +2190,8 @@ intent.entity;     // "KR"</code></pre>
   if (!host) return;
   var css = "@media (max-width:430px){:host([data-aidodo-site='pay']) .aw-btn{padding:0 9px;gap:0;}" +
     ":host([data-aidodo-site='pay']) .aw-lbl{display:inline;font-size:12px;letter-spacing:0;}" +
-    ":host([data-aidodo-site='pay']) .aw-ico{display:none;}}";
+    ":host([data-aidodo-site='pay']) .aw-ico{display:none;}" +
+    ":host([data-aidodo-site='pay']) .aw-my{display:none;}}";
   var tries = 0;
   (function paint() {
     var root = host.shadowRoot;

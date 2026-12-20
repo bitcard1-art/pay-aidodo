@@ -208,3 +208,110 @@ test("guardrails(PQC): 양자 컴퓨터 대응 3중 방어와 비수탁 원칙�
   assert.match(engineFile, /smartWallet: "ERC-4337"/);
   assert.match(engineFile, /{ provider: "Safe", threshold: "2-of-3", enabled: true }/);
 });
+
+test("guardrails(통합회원): 상단 Google 로그인 위젯과 #guardrails 회원 프로필·권한 표시가 api.aidodo.kr 세션에 연결된다", () => {
+  // 상단 계정 위젯(AIDODO 통합회원 SSO) — Google OAuth는 cloud.aidodo.kr/account/ 에서 한다
+  assert.match(html, /id="aidodoAccount"[^>]*data-aidodo-account[^>]*data-site="pay"/);
+  assert.match(html, /https:\/\/cloud\.aidodo\.kr\/assets\/account-widget\.js/);
+  // #guardrails 회원 스트립
+  for (const id of ["grMember", "grMemberAv", "grMemberName", "grMemberSub", "grMemberRoles", "grMemberLogin"]) {
+    assert.ok(G.includes(`id="${id}"`), `#${id} 회원 스트립 요소`);
+  }
+  assert.match(G, /Google\s*로그인|Google로 로그인/);
+  assert.match(G, /AIDODO 통합회원/);
+  assert.match(G, /카드 · 선불 크레딧/);
+  assert.match(G, /AI 한도 · 원클릭 긴급정지/);
+  // 비로그인 상태에서도 시뮬레이터는 그대로 동작하고, 로그인하면 회원 프로필·권한을 보여 준다
+  assert.match(G, /로그인하지 않아도/);
+  assert.match(grjs, /비로그인 상태에서도/);
+  assert.match(grjs, /https:\/\/api\.aidodo\.kr\/v1\/account\/session\?probe=1/);
+  assert.match(grjs, /window\.aidodoAccount|aidodoAccount/);
+  assert.match(grjs, /aidodo:account/);
+  assert.match(grjs, /grMemberRoles/);
+  assert.match(grjs, /roleLabel/);
+  assert.match(grjs, /isAdmin/);
+  assert.match(grjs, /activeRole/);
+  // 원칙 유지 — 메타마스크 연결 버튼·개인키/시드 입력창 없음
+  assert.doesNotMatch(grjs, /metamask\s*connect|connectMetamask|eth_requestAccounts/i);
+  assert.doesNotMatch(G, /type="password"|<input[^>]+(private|mnemonic|seed)/i);
+  assert.match(grjs, /evaluateAndRecord/);
+});
+
+test("guardrails(분리): ① 수금 금고(Treasury) 카드와 ② 12개 플랫폼 지출 버킷 목록이 있다", () => {
+  // UI — 수금 금고 카드
+  for (const id of ["grSplit", "grTreasury", "grTreasuryBadge", "grTreasuryTry", "grTreasuryResult", "grBuckets", "grBucketsSummary", "grBudgetJson", "grSimPlatform"]) {
+    assert.ok(G.includes(`id="${id}"`), `#${id} 분리 뷰 요소`);
+  }
+  assert.match(G, /수금 금고/);
+  assert.match(G, /Safe 2-of-3/);
+  assert.match(G, /입금 전용/);
+  assert.match(G, /에이전트 출금 불가/);
+  assert.match(G, /0원|\$0/);
+  assert.match(G, /PQC/);
+  assert.match(G, /12개 플랫폼/);
+  assert.match(G, /플랫폼별 개별 한도/);
+  assert.match(G, /나머지 11개/);
+  // 브라우저 모듈이 엔진의 분리 모델·함수를 그대로 쓴다
+  for (const sym of ["AIDODO_PLATFORMS", "emptyPlatformBudgets", "normalizePlatformBudgets", "evaluatePlatformSpend", "evaluateAndRecordPlatform", "freezePlatform", "resetPlatformSpending", "summarizePlatformBudgets", "evaluateTreasuryAction", "normalizeTreasury", "TREASURY_MODEL"]) {
+    assert.ok(grjs.includes(sym), `guardrails.js 가 ${sym} 를 써야 한다`);
+  }
+  // 엔진 — 12개 플랫폼 키 · platformBudgets · treasury
+  for (const key of ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "cs"]) {
+    assert.match(engineFile, new RegExp(`key: "${key}"`), `플랫폼 키 ${key}`);
+  }
+  assert.match(engineFile, /export const AIDODO_PLATFORMS/);
+  assert.match(engineFile, /export const DEFAULT_PLATFORM_BUDGETS/);
+  assert.match(engineFile, /export const TREASURY_MODEL/);
+  assert.match(engineFile, /export function emptyPlatformBudgets/);
+  assert.match(engineFile, /export function normalizePlatformBudgets/);
+  assert.match(engineFile, /export function evaluatePlatformSpend/);
+  assert.match(engineFile, /export function evaluateAndRecordPlatform/);
+  assert.match(engineFile, /export function freezePlatform/);
+  assert.match(engineFile, /export function summarizePlatformBudgets/);
+  assert.match(engineFile, /export function evaluateTreasuryAction/);
+  assert.match(engineFile, /platformBudgets/);
+  assert.match(engineFile, /treasury/);
+  assert.match(engineFile, /depositOnly: true/);
+  assert.match(engineFile, /agentWithdrawAllowed: false/);
+  assert.match(engineFile, /agentWithdrawLimitUsd: 0/);
+  assert.match(engineFile, /pqcRotation: true/);
+  // EN 사전도 새 분리 뷰 문구를 덮는다
+  for (const k of ["grSplitTitle", "grTrTitle", "grBucketsTitle", "grBucketsNote", "grSimPlatformL", "grBudgetJsonSum", "grScope8"]) {
+    assert.match(en, new RegExp(`\\b${k}:`), `EN 키 ${k}`);
+  }
+});
+
+test("guardrails(송금): 글로벌 급여·송금 파트너 레일 섹션과 비수탁 파라미터가 KO/EN으로 있다", () => {
+  const R = section("remittance");
+  assert.match(html, /<a class="rail-a" href="#remittance" data-rail-spy>/);
+  assert.match(R, /id="rmPartnerRail"[^>]*>licensed_remittance_partner</);
+  assert.match(R, /id="rmCustody"[^>]*>false</);
+  assert.match(R, /법인 설립 후 파트너 제휴 대기/);
+  // 권장안 — 메인 SentBe(SENDA·Kala·174개국) · 보완 Hanpass(BIDV·100+·3분·캐시픽업) · GME Remit(SPS·VAS)
+  assert.match(R, /SentBe/);
+  assert.match(R, /SENDA/);
+  assert.match(R, /Kala/);
+  assert.match(R, /174개국/);
+  assert.match(R, /Hanpass/);
+  assert.match(R, /BIDV/);
+  assert.match(R, /100\+/);
+  assert.match(R, /캐시픽업/);
+  assert.match(R, /GME Remit/);
+  assert.match(R, /SPS/);
+  assert.match(R, /VAS/);
+  assert.match(R, /비수탁/);
+  assert.match(R, /보관하지/);
+  assert.match(R, /라이선스/);
+  // EN 사전이 이 섹션의 모든 data-i18n 키를 덮는다
+  for (const m of R.matchAll(/data-i18n="([^"]+)"/g)) {
+    assert.match(en, new RegExp(`\\b${m[1]}:`), `EN 키 ${m[1]} 가 필요하다`);
+  }
+  // 엔진 메타
+  assert.match(engineFile, /export const REMITTANCE_PARTNER_RAIL/);
+  assert.match(engineFile, /partnerRail: "licensed_remittance_partner"/);
+  assert.match(engineFile, /custody: false/);
+  assert.match(engineFile, /status: "법인 설립 후 파트너 제휴 대기"/);
+  assert.match(engineFile, /SENDA B2B API/);
+  assert.match(engineFile, /Kala/);
+  assert.match(engineFile, /"SPS", "VAS B2B API"/);
+});

@@ -93,6 +93,13 @@
 - **국내 차단 유지**: 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(`KR_DIRECT_CRYPTO_BLOCKED`).
   초소액 USDC 수취는 홍콩 법인의 해외 레일에서만 열립니다. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.
 
+## 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 레일 (2026-12-20 추가)
+
+- **통합회원(Google OAuth)**: 상단 계정 위젯(`cloud.aidodo.kr/assets/account-widget.js`, `api.aidodo.kr/v1/account/session?probe=1` SSO 쿠키)과 `#guardrails` 회원 스트립(`#grMember`)이 연동됩니다. 비로그인 상태에서도 가드레일 시뮬레이터는 그대로 동작하고, 로그인하면 회원 이름·이메일·권한(`roles`·`activeRole`)이 표시됩니다. 메타마스크 연결 버튼·개인키 입력창은 없습니다(Google 로그인 + 카드·선불 크레딧 + AI 한도·긴급정지).
+- **수금 금고(Treasury)**: `TREASURY_MODEL` — **Safe 2-of-3 입금 전용**, `agentWithdrawAllowed:false`, `agentWithdrawLimitUsd:0`, `custody:false`, `pqcRotation:true`(기본 30일 · ML-DSA-65 / FALCON-512). `evaluateTreasuryAction`은 입금만 받고(`TREASURY_DEPOSIT_ACCEPTED`), 에이전트 출금은 0원도 차단(`TREASURY_AGENT_WITHDRAWAL_BLOCKED`)합니다.
+- **12개 플랫폼 지출 버킷(`platformBudgets`)**: `aidodo`·`axc`·`cloud`·`bpo`·`b2b`·`pro`·`showcase`·`kamf`·`pay`·`geo`·`trade`·`cs` 각각에 일일/월간 한도·개별 긴급정지(`freeze`)·누적 지출이 분리됩니다(기본 일일 $0.50·월간 $5.00). 한 플랫폼을 정지해도 그 버킷만 `PLATFORM_FREEZE`로 잠기고 나머지 11개와 수금 금고는 그대로입니다.
+- **글로벌 급여·송금 파트너 레일(`#remittance`)**: `partnerRail:"licensed_remittance_partner"`, `custody:false`, `status:"법인 설립 후 파트너 제휴 대기"` — 비수탁 오케스트레이션입니다. 메인 SentBe(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국·31개 통화), 베트남·현장 수령 보완 Hanpass(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · GME Remit(`SPS`·`VAS` B2B API). AIDODO는 자금을 보관·송금하지 않으며 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행합니다.
+
 ## 라우팅 (엔진이 강제하는 규칙)
 
 | 상황 | 경로 | 엔티티 | 추정 요율 (파트너 + AIDODO 0.5%) |
@@ -162,7 +169,7 @@ AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다.
 ### AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?
 지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열립니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED).
 
-- 최종 갱신: 2026-12-20 (에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
+- 최종 갱신: 2026-12-20b (수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 파트너 레일 · 이전: 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
 
 ---
 
