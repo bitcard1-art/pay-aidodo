@@ -887,4 +887,76 @@ window.PAY_EN = {
   rmGmeP: "SPS (24/7 bulk cross-border payout) and VAS (virtual account collection) B2B APIs — covering local banks and cash pickup in Vietnam.",
   rmPrinciple:
     "<b>Principle — non-custodial orchestration.</b> AIDODO holds no funds (custody: false); the legal remittance is performed by a licensed small-value overseas remittance partner; formal API partnerships wait until the AIDODO entity is incorporated (waiting for partner agreements after entity incorporation).",
+
+  /* central deposit & payout hub — Pro · KAMF links (2026-12-20) */
+  navHub: "Deposit & payout hub",
+  hubKicker: "PAY HUB · central deposits, payouts and platform links",
+  hubH: "Every deposit and payout rail in one place,<br>Pro and KAMF linked straight to Pay",
+  hubLead:
+    "Money comes in through overseas x402 (pilot) and Korean PG top-up (after incorporation), and goes out through Korean PG payout and foreign-worker / overseas remittance (after incorporation). <b>pay.aidodo.kr brings the deposit and payout rails together</b>, and the Pro and KAMF link cards below read the live settings and status from <code>api.aidodo.kr</code> to show how far each link reaches today. Every rail stands on one principle: <b>non-custodial, zero private keys</b>.",
+  hubAxisH: "Three-axis deposit & payout roadmap",
+  hubAxisP: "Pending items (partner agreements after incorporation) and pilots (test only) are marked separately — contracted partners are still 0.",
+  hubAx1k: "01 · INCOMING",
+  hubAx1h: "① Deposit — the way in",
+  hubAx1a: "Korean PG top-up",
+  hubPillLater: "After incorporation",
+  hubAx1ap:
+    "Top up prepaid credits through a Korean PG (card · account) — partner agreement and integration are scheduled after incorporation.",
+  hubAx1b: "Overseas x402",
+  hubPillPilot: "Pilot",
+  hubAx1bp:
+    "AI micropayment x402 test — recorded only on the <code>x402_test_points</code> settlement rail as a pilot/test, not real money. Direct crypto receipt in Korea is blocked (<code>KR_DIRECT_CRYPTO_BLOCKED</code>).",
+  hubAx2k: "02 · PAYOUT · SETTLEMENT",
+  hubAx2h: "② Payout · settlement — the way out",
+  hubAx2a: "Korean PG payout",
+  hubAx2ap:
+    "Pay settled funds out through a Korean PG payout agent — partner agreement and integration after incorporation.",
+  hubAx2b: "Foreign-worker · overseas remittance",
+  hubAx2bp:
+    "SentBe · Hanpass · GME Remit — licensed remittance partners transfer under their own name; partnership is scheduled after incorporation.",
+  hubAx3k: "03 · PRINCIPLE",
+  hubAx3h: "③ Non-custodial · zero private key",
+  hubAx3a:
+    "<b>Non-custodial</b> — AIDODO never holds or remits funds (<code>custody: false</code> · not a VASP, PG or FX business).",
+  hubAx3b:
+    "<b>Zero private key</b> — no private key on any server or browser; only public receive addresses are registered (CDP TEE delegated signing · EIP-3009).",
+  hubAx3c:
+    "<b>Damage caps</b> — Safe 2-of-3 collection vault (deposit-only) · $0 AI withdrawal · one-click emergency freeze · PQC three-layer defence stay in force.",
+  hubLinksH: "Platform links — what is connected today",
+  hubLinksP:
+    "Status lines, badges and balances on the cards are read live from <code>api.aidodo.kr</code> (read-only, this browser only).",
+  hubProKicker: "PLATFORM LINK · PRO",
+  hubProH: "Pro · 0.1 KRW per second test points",
+  hubProLead:
+    "Pro's amateur chat is an x402 micropayment test that meters conversation at <b>0.1 KRW per second (6 KRW/min · 360 KRW/h)</b>. No real amount is charged or transferred — only <b>test points</b> are deducted, on the <code>x402_test_points</code> settlement rail. This card reads the settings and status from <code>api.aidodo.kr</code> live to show the link to the Pay hub.",
+  hubProRateK: "Rate",
+  hubProRailK: "Settlement rail",
+  hubProGrantK: "First grant · max",
+  hubProStatusK: "API status",
+  hubWalletK: "TEST WALLET",
+  hubWalletInputL: "Load by test wallet ID",
+  hubWalletPh: "w_…",
+  hubWalletLoad: "Load wallet",
+  hubWalletHint:
+    "Enter a test wallet ID (w_…) created in Pro's #amMeter to read its balance and usage here (read-only).",
+  hubProCta: "Start on Pro · #amMeter →",
+  hubProCta2: "See the x402 micropayment design",
+  hubKamfKicker: "PLATFORM LINK · KAMF",
+  hubKamfH: "KAMF · Foreign-worker remittance welfare",
+  hubKamfLead:
+    "Companies and small-business owners send a <b>pre-application</b>, and foreign workers register <b>interest</b>, at <code>kamf.aidodo.kr/my/</code> — and those applications connect to Pay's <b>remittance rail (#remittance)</b>. Actual remittance opens after AIDODO incorporation, when licensed remittance partners are contracted (non-custodial).",
+  hubKamfKindK: "Request types",
+  hubKamfEntityK: "Eligible",
+  hubKamfScaleK: "Size · nationality",
+  hubKamfStoreK: "Storage",
+  hubKamfStatusK: "API status",
+  hubKamfS1h: "KAMF MY pre-application",
+  hubKamfS1p: "Companies, small-business owners and workers apply / register interest at kamf.aidodo.kr/my/",
+  hubKamfS2h: "CS consultation · TRACE log",
+  hubKamfS2p: "Requests are recorded in the CS consultation log and the TRACE log",
+  hubKamfS3h: "Pay remittance rail (#remittance)",
+  hubKamfS3p: "SentBe · Hanpass · GME Remit — partner agreements scheduled after incorporation",
+  hubKamfCta: "Apply at KAMF MY →",
+  hubKamfCta2: "See the remittance rail",
+  hubRetry: "Reload",
 };

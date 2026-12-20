@@ -38,6 +38,7 @@ assets/fees-data.js   엔진 수수료표에서 자동 생성 (직접 수정 금
 assets/fees.json      같은 표의 JSON (문서·검증용)
 assets/agent-policy.js  브라우저용 정책 엔진 재수출 (단일 기준: engine/src/agentGuardrails.js)
 assets/guardrails.js  에이전트 결제 가드레일 콘솔 UI (라이브 x402 카탈로그·정책 시뮬레이터)
+assets/payhub.js      중앙 입출금·플랫폼 연결 허브 UI (#payhub — Pro 초당 0.1원 테스트 포인트 · KAMF 송금 복지 라이브 읽기)
 engine/               결제 오케스트레이션 코어
 docs/                 CNAME·운영 메모
 screenshots/          실제 브라우저 캡처
@@ -56,7 +57,7 @@ cd engine && npm test            # 표가 어긋나면 fees.test.js 가 실패
 
 ```
 cd engine
-npm test          # 128 tests (2026-12-20 기준)
+npm test          # 137 tests (2026-12-20 기준)
 npm run demo      # 선택: 샌드박스 시나리오 출력
 ```
 
@@ -95,6 +96,15 @@ npm run demo      # 선택: 샌드박스 시나리오 출력
   - UI `#guardrails`: ① **수금 금고 카드**(`#grTreasury` — 입금 전용·AI 출금 0원 시뮬레이션) ② **12개 플랫폼 지출 버킷 목록**(`#grBuckets` — 플랫폼별 일일 한도 입력·개별 긴급정지 스위치·누적 지출 바) ③ 시뮬레이터의 플랫폼 선택(`#grSimPlatform`). 한 플랫폼을 정지하면 그 버킷만 `PLATFORM_FREEZE`로 잠기고 나머지 11개와 수금 금고는 그대로입니다. 설정·누적은 localStorage에만 저장됩니다.
 - **글로벌 급여·송금 파트너 레일(`#remittance`)** — `REMITTANCE_PARTNER_RAIL`: `partnerRail:"licensed_remittance_partner"` · `custody:false` · `status:"법인 설립 후 파트너 제휴 대기"`. 메인 SentBe(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국), 베트남·현장 수령 보완 Hanpass(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · GME Remit(`SPS`·`VAS` B2B API). AIDODO는 자금을 보관·송금하지 않는 비수탁 오케스트레이션입니다.
 - **테스트**: `engine/test/treasury.test.js` 9건 · `test/guardrails.test.js` 3건 추가(사이트 16건 + 엔진 137건).
+
+## 중앙 입출금·플랫폼 연결 허브 (`#payhub` · Pro · KAMF, 2026-12-20 추가)
+
+`pay.aidodo.kr` 한 곳에 입출금 레일을 모으고, Pro·캄프가 Pay와 이어져 있는 상태를 라이브로 보여 주는 허브 섹션입니다(읽기 전용 · GET만 호출).
+
+- **입출금 레일 3축 로드맵** — ① 입금: 국내 PG 충전(법인 후) + 해외 x402(시범 · `x402_test_points`, 국내 직접 크립토 수취 `KR_DIRECT_CRYPTO_BLOCKED`) ② 출금·정산: 국내 PG 지급대행(법인 후) + 외국인·해외 송금 센트비·한패스·GME Remit(법인 후) ③ 비수탁·개인키 0 원칙(`custody:false` · Safe 2-of-3 입금 전용 수금 금고 · AI 출금 0원 · PQC 3중 방어). 계약 완료 파트너는 아직 0곳.
+- **Pro 초당 0.1원 테스트 포인트 연동 카드(`#hubPro`)** — `https://api.aidodo.kr/v1/pro/amateur-meter/config` · `/health` 라이브 읽기: 초당 0.1원(분당 6원·시간당 360원) · 정산 레일 `x402_test_points` · 첫 방문 100.0P·최대 1,000.0P · API 상태. 브라우저에 `walletId`가 있으면(주소 `?walletId=w_…` 또는 localStorage) `GET /v1/pro/amateur-meter/wallet/:walletId` 로 잔액·원장을 표시하고, 없으면 데모/안내 상태와 지갑 ID 입력칸을 보여 줍니다. `https://pro.aidodo.kr/#amMeter` 바로가기. 실제 금액 청구·이체는 없습니다(테스트 포인트 · `realMoney:false`).
+- **KAMF 외국인 근로자 송금 복지 연동 카드(`#hubKamf`)** — `https://api.aidodo.kr/v1/kamf/pay-welfare/health` 라이브 읽기: 접수 종류(`owner_apply` 사장님 사전 신청 · `worker_interest` 근로자 관심 접수) · 대상(`smb`·`sme`) · 규모 4단계 · 국적 9종 · CS 상담 원장·TRACE 원장 저장소 상태 · 시간당 20건 제한. `https://kamf.aidodo.kr/my/` 사전 신청 → Pay 송금 레일(`#remittance`) 흐름과 바로가기.
+- **KO/EN · 좌측 ☰ 서랍 `입출금 허브 · Pro·캄프` · 푸터 `입출금 허브` · `assets/payhub.js` · `test/payhub.test.js` 4건**.
 
 ## 배포
 

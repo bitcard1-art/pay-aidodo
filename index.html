@@ -405,7 +405,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261220split">
+<link rel="stylesheet" href="assets/pay.css?v=20261220hub">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body class="has-rail">
@@ -431,6 +431,7 @@
       <p class="rail-h">수수료 · 정산<i>Fees &amp; settlement</i></p>
       <a class="rail-a" href="#fee" data-rail-spy><span>수수료 비교</span><i>Fee calculator</i></a>
       <a class="rail-a" href="#x402" data-rail-spy><span>AI 초소액 x402</span><i>Micropayments</i></a>
+      <a class="rail-a" href="#payhub" data-rail-spy><span>입출금 허브 · Pro·캄프</span><i>Pay hub</i></a>
       <a class="rail-a" href="#guardrails" data-rail-spy><span>에이전트 결제 가드레일</span><i>Agent guardrails</i></a>
       <a class="rail-a" href="#remittance" data-rail-spy><span>글로벌 급여·송금 레일</span><i>Payroll · remittance</i></a>
       <a class="rail-a" href="#settle" data-rail-spy><span>정산 · TRACE</span><i>Settlement &amp; TRACE</i></a>
@@ -1089,6 +1090,148 @@
     <div class="x4-cta reveal">
       <button class="btn btn-light" type="button" id="openMicro" data-i18n="x4Cta">초소액 계산기 열기</button>
       <span class="x4-cta-note" data-i18n="x4CtaNote">단가 $0.001~$1.00 · 월 1,000~1,000,000건으로 바로 계산합니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAY HUB — 입출금·플랫폼 연결 중앙 허브 (Pro · KAMF) ============ -->
+<section class="sec" id="payhub" aria-labelledby="hubTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="hubKicker">PAY HUB · 중앙 입출금 · 플랫폼 연결</span>
+      <h2 class="sec-h" id="hubTitle" data-i18n="hubH">입출금 레일을 한곳에 모으고,<br>Pro·캄프와 Pay를 한 줄로 잇습니다</h2>
+      <p class="sec-lead" data-i18n="hubLead">해외 x402(시범)·국내 PG 충전(법인 후)으로 들어오고, 국내 PG 지급대행·외국인·해외 송금(법인 후)으로 나갑니다. <b>pay.aidodo.kr 한 곳에서 입출금 레일을 정리하고</b>, 아래 Pro·캄프 연동 카드는 <code>api.aidodo.kr</code>의 실제 설정·상태를 읽어 지금 어디까지 이어져 있는지 보여 줍니다. 모든 레일은 <b>비수탁·개인키 0</b> 원칙 위에 있습니다.</p>
+    </div>
+
+    <div class="hub-axis-head reveal">
+      <h3 data-i18n="hubAxisH">입출금 레일 3축 로드맵</h3>
+      <p data-i18n="hubAxisP">확정 전(법인 후 제휴·연동 예정)과 시범(테스트)을 구분해 적었습니다 — 계약 완료 파트너는 아직 0곳입니다.</p>
+    </div>
+    <div class="hub-axis reveal">
+      <article class="hub-ax" data-axis="in">
+        <span class="hub-ax-k" data-i18n="hubAx1k">01 · INCOMING</span>
+        <h4 data-i18n="hubAx1h">① 입금 — 들어오는 길</h4>
+        <ul class="hub-rail-list">
+          <li>
+            <div class="hub-rail-top"><b data-i18n="hubAx1a">국내 PG 충전</b><span class="hub-pill is-later" data-i18n="hubPillLater">법인 후</span></div>
+            <p data-i18n="hubAx1ap">카드·계좌 기반 국내 PG로 선불 크레딧을 충전하는 경로 — 법인 설립 후 PG 제휴·연동 예정입니다.</p>
+          </li>
+          <li>
+            <div class="hub-rail-top"><b data-i18n="hubAx1b">해외 x402</b><span class="hub-pill is-pilot" data-i18n="hubPillPilot">시범</span></div>
+            <p data-i18n="hubAx1bp">AI 초소액 x402 테스트 — 정산 레일 <code>x402_test_points</code>로만 기록하는 시범·테스트 단계이며 실자금이 아닙니다. 국내 직접 크립토 수취는 차단(<code>KR_DIRECT_CRYPTO_BLOCKED</code>)됩니다.</p>
+          </li>
+        </ul>
+      </article>
+      <article class="hub-ax" data-axis="out">
+        <span class="hub-ax-k" data-i18n="hubAx2k">02 · PAYOUT · SETTLEMENT</span>
+        <h4 data-i18n="hubAx2h">② 출금·정산 — 나가는 길</h4>
+        <ul class="hub-rail-list">
+          <li>
+            <div class="hub-rail-top"><b data-i18n="hubAx2a">국내 PG 지급대행</b><span class="hub-pill is-later" data-i18n="hubPillLater">법인 후</span></div>
+            <p data-i18n="hubAx2ap">정산 대금을 국내 PG 지급대행으로 지급하는 경로 — 법인 설립 후 제휴·연동 예정입니다.</p>
+          </li>
+          <li>
+            <div class="hub-rail-top"><b data-i18n="hubAx2b">외국인·해외 송금</b><span class="hub-pill is-later" data-i18n="hubPillLater">법인 후</span></div>
+            <p data-i18n="hubAx2bp">센트비(SentBe)·한패스(Hanpass)·GME Remit — 인가받은 송금 파트너가 자기 이름으로 송금하며 법인 설립 후 제휴 예정입니다.</p>
+          </li>
+        </ul>
+      </article>
+      <article class="hub-ax is-principle" data-axis="keep">
+        <span class="hub-ax-k" data-i18n="hubAx3k">03 · PRINCIPLE</span>
+        <h4 data-i18n="hubAx3h">③ 비수탁 · 개인키 0 원칙</h4>
+        <ul class="hub-keep">
+          <li data-i18n="hubAx3a"><b>비수탁</b> — AIDODO는 자금을 보관·송금하지 않습니다(<code>custody: false</code> · VASP·PG·외국환업자 아님).</li>
+          <li data-i18n="hubAx3b"><b>개인키 0</b> — 서버·브라우저 어디에도 개인키를 두지 않고 수신 주소만 등록합니다(CDP TEE 위임 서명 · EIP-3009).</li>
+          <li data-i18n="hubAx3c"><b>피해 상한</b> — Safe 2-of-3 수금 금고(입금 전용) · AI 출금 0원 · 원클릭 긴급 정지 · PQC 3중 방어를 유지합니다.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="hub-axis-head reveal hub-links-head">
+      <h3 data-i18n="hubLinksH">플랫폼 연결 — 지금 이어져 있는 곳</h3>
+      <p data-i18n="hubLinksP">카드의 상태 줄·배지·잔액은 <code>api.aidodo.kr</code>의 라이브 응답에서 읽습니다(읽기 전용, 이 브라우저에서만).</p>
+    </div>
+
+    <div class="grid g2 reveal hub-links">
+      <article class="card hub-card" id="hubPro" data-state="loading" aria-live="polite">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">⏱️</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubProKicker">PLATFORM LINK · PRO</span>
+            <h3 data-i18n="hubProH">Pro · 초당 0.1원 테스트 포인트</h3>
+          </div>
+          <span class="hub-badge" id="hubProBadge" data-state="loading">—</span>
+        </div>
+        <p data-i18n="hubProLead">Pro의 아마추어 대화는 <b>초당 0.1원(분당 6원·시간당 360원)</b>으로 시간을 재는 x402 초소액 과금 테스트입니다. 실제 금액은 청구·이체되지 않고 <b>테스트 포인트</b>로만 차감되며, 정산 레일은 <code>x402_test_points</code>입니다. 이 카드는 <code>api.aidodo.kr</code>의 설정·상태를 실시간으로 읽어 Pay 허브와의 연결을 보여 줍니다.</p>
+
+        <dl class="hub-live">
+          <div><dt data-i18n="hubProRateK">요금</dt><dd id="hubProRate">—</dd></div>
+          <div><dt data-i18n="hubProRailK">정산 레일</dt><dd id="hubProRail">—</dd></div>
+          <div><dt data-i18n="hubProGrantK">첫 적립 · 최대</dt><dd id="hubProGrant">—</dd></div>
+          <div><dt data-i18n="hubProStatusK">API 상태</dt><dd id="hubProStatus">—</dd></div>
+        </dl>
+
+        <div class="hub-wallet" id="hubProWalletBox" data-state="demo">
+          <div class="hub-wallet-head">
+            <span class="hub-ax-k" data-i18n="hubWalletK">TEST WALLET · 테스트 지갑</span>
+            <b class="hub-wallet-bal" id="hubProWalletBal">—</b>
+          </div>
+          <p class="hub-wallet-id" id="hubProWalletId">—</p>
+          <p class="hub-wallet-text" id="hubProWalletText">—</p>
+          <ul class="hub-ledger" id="hubProLedger"></ul>
+        </div>
+
+        <form class="hub-wallet-form" id="hubWalletForm" novalidate>
+          <label for="hubWalletInput" data-i18n="hubWalletInputL">테스트 지갑 ID로 불러오기</label>
+          <div class="hub-wallet-row">
+            <input id="hubWalletInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="64" placeholder="w_…" data-i18n-ph="hubWalletPh" aria-describedby="hubWalletHint">
+            <button class="btn btn-outline btn-sm" type="submit" data-i18n="hubWalletLoad">지갑 불러오기</button>
+          </div>
+          <p class="hub-hint" id="hubWalletHint" data-i18n="hubWalletHint">Pro의 #amMeter에서 만든 테스트 지갑 ID(w_…)를 넣으면 잔액·사용 내역을 여기서 그대로 읽습니다(읽기 전용).</p>
+          <p class="hub-err" id="hubWalletMsg" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <p class="hub-meta" id="hubProMeta">—</p>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://pro.aidodo.kr/#amMeter" target="_blank" rel="noopener" data-i18n="hubProCta">Pro에서 시작 · #amMeter →</a>
+          <a class="btn btn-outline btn-sm" href="#x402" data-i18n="hubProCta2">x402 초소액 설계 보기</a>
+          <button class="hub-linkbtn" type="button" id="hubProRetry" data-i18n="hubRetry">다시 불러오기</button>
+        </div>
+      </article>
+
+      <article class="card hub-card" id="hubKamf" data-state="loading" aria-live="polite">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">💳</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubKamfKicker">PLATFORM LINK · KAMF</span>
+            <h3 data-i18n="hubKamfH">KAMF · 외국인 근로자 송금 복지</h3>
+          </div>
+          <span class="hub-badge" id="hubKamfBadge" data-state="loading">—</span>
+        </div>
+        <p data-i18n="hubKamfLead">기업·소상공인 사장님의 <b>사전 신청</b>과 외국인 근로자의 <b>관심 접수</b>를 <code>kamf.aidodo.kr/my/</code>에서 받고, 그 신청이 Pay의 <b>송금 레일(#remittance)</b>로 이어집니다. 실제 송금은 AIDODO 법인 설립 후 인가받은 송금 파트너 제휴부터 열립니다(비수탁).</p>
+
+        <dl class="hub-live">
+          <div><dt data-i18n="hubKamfKindK">접수 종류</dt><dd id="hubKamfKinds">—</dd></div>
+          <div><dt data-i18n="hubKamfEntityK">대상</dt><dd id="hubKamfEntities">—</dd></div>
+          <div><dt data-i18n="hubKamfScaleK">규모 · 국적</dt><dd id="hubKamfScales">—</dd></div>
+          <div><dt data-i18n="hubKamfStoreK">저장소</dt><dd id="hubKamfStorage">—</dd></div>
+          <div><dt data-i18n="hubKamfStatusK">API 상태</dt><dd id="hubKamfStatus">—</dd></div>
+        </dl>
+
+        <ol class="hub-flow">
+          <li><b data-i18n="hubKamfS1h">KAMF MY 사전 신청</b><span data-i18n="hubKamfS1p">기업·소상공인·근로자가 kamf.aidodo.kr/my/에서 신청·관심 접수</span></li>
+          <li><b data-i18n="hubKamfS2h">CS 상담 · TRACE 원장</b><span data-i18n="hubKamfS2p">접수는 CS 상담 원장과 TRACE 원장에 기록</span></li>
+          <li><b data-i18n="hubKamfS3h">Pay 송금 레일 (#remittance)</b><span data-i18n="hubKamfS3p">센트비·한패스·GME Remit — 법인 설립 후 파트너 제휴 예정</span></li>
+        </ol>
+
+        <p class="hub-note" id="hubKamfNote">—</p>
+        <p class="hub-meta" id="hubKamfMeta">—</p>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener" data-i18n="hubKamfCta">KAMF MY에서 신청 →</a>
+          <a class="btn btn-outline btn-sm" href="#remittance" data-i18n="hubKamfCta2">송금 레일 보기</a>
+          <button class="hub-linkbtn" type="button" id="hubKamfRetry" data-i18n="hubRetry">다시 불러오기</button>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2112,6 +2255,7 @@ intent.entity;     // "KR"</code></pre>
         <a href="#how" data-i18n="navHow">구조</a>
         <a href="#fee" data-i18n="navFee">수수료 비교</a>
         <a href="#x402" data-i18n="navX402">초소액</a>
+        <a href="#payhub" data-i18n="navHub">입출금 허브</a>
         <a href="#guardrails" data-i18n="navGuard">가드레일</a>
         <a href="#remittance" data-i18n="navRemit">송금 레일</a>
         <a href="#routes" data-i18n="navRoutes">라우팅</a>
@@ -2177,9 +2321,10 @@ intent.entity;     // "KR"</code></pre>
 </script>
 </footer>
 
-<script src="assets/pay-en.js?v=20261220split"></script>
+<script src="assets/pay-en.js?v=20261220hub"></script>
 <script type="module" src="assets/pay.js?v=20261218lang"></script>
 <script type="module" src="assets/guardrails.js?v=20261220split"></script>
+<script type="module" src="assets/payhub.js?v=20261220hub"></script>
 <script src="assets/pay-rail.js?v=20261217drawer" defer></script>
 <script src="assets/pay-pickle.js?v=20261217drawer" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
