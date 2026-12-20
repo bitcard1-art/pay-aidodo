@@ -1,5 +1,24 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-20 — 🛡️ 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 (`#guardrails` · 커밋 `03a34fb`)
+
+대표 지시(“그럼 만들자. 더 안전하게.” + “지갑을 만드는 거지? 정말 안전하게 만들어야 하는데. 그리고 양자 컴퓨터 대응해 갖고 만들어야 돼”)에 따라 **메타마스크 없이 자체 통제하는 비수탁 AI 에이전트 x402 지갑·한도·긴급정지 가드레일**을 참조 구현(시뮬레이터)으로 구축하고 라이브 반영했다.
+
+- **정책 엔진(단일 기준)** — `engine/src/agentGuardrails.js` (fail-closed, 브라우저는 `assets/agent-policy.js` 재수출): `maxPerTxUsd`·`dailyLimitUsd`·`monthlyLimitUsd`·`allowlistedResources`·`payToPin`·원클릭 긴급 정지(`freeze`)·개인키 모양(0x+64hex)/시드구문 거부(`PRIVATE_KEY_SHAPED_VALUE`)·CDP TEE 위임 서명(`EIP-3009 TransferWithAuthorization` 전용·최대 300초·1회용 nonce). 판정 순서: 개인키 모양 → 긴급 정지 → 정책 형식 → PQC 2차 승인 → 금액·주소 → 허용 목록 → 주소 고정 → 자산·네트워크 → 건당 → 일일 → 월간.
+- **비수탁 원칙** — 개인키를 서버·DB에 보관하는 **수탁 지갑이 아니라** 정책 통제(가드레일) + 비수탁 서명 분리 구조. 수신은 공개 주소(`0x…`)만 등록·고정, 발신 서명은 CDP TEE 위임 서명으로만. 메타마스크·지갑 연결·개인키 입력 필드 없음.
+- **양자 컴퓨터 대응(PQC) 3중 방어** (`AGENT_PQC_DESIGN`):
+  1. **수신/지출 주소 완전 분리 · 공개키 미노출(Receive-Only Rotation)** — `X402_PAY_TO` 입금 전용(서명 미노출), 지출 주소와 분리, `rotationDays`(기본 30일·7~90일).
+  2. **PQC 2차 승인 레이어(NIST ML-DSA / FALCON) + ERC-4337 스마트 지갑** — `pqc.required` 기본 켜짐, 허용 알고리즘 `ML-DSA-65/87`·`FALCON-512/1024`, 시뮬레이터에서 빼면 `PQC_APPROVAL_REQUIRED` 차단.
+  3. **피해 상한 통제** — 건당·일일/월간 상한 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**.
+- **UI (`#guardrails`, `assets/guardrails.js`)** — 좌측 ☰ 서랍에 `에이전트 결제 가드레일` 추가, 보안 배지·PQC 3층 카드·정책 설정(긴급 정지 토글·프리셋 $0.50/$2.00·PQC 필수·로테이션 주기·정책 JSON 미리보기) · **라이브 x402 카탈로그**(`https://api.aidodo.kr/v1/x402/catalog` 실제 fetch — 상품·가격·`mock`/`facilitator`·payTo·`settle_before_serve`) · **정책 시뮬레이터**(단건·연속 5회·누적 초기화·통과 시 EIP-3009 위임 서명 요청 미리보기·실패 시 차단 코드/체크리스트) · KO/EN·390/1440.
+- **문서** — `README.md`·`docs/x402-micropayments.md`·`llms.txt`·`llms-full.txt`·`DEPLOY_STATUS.md`.
+- **테스트** — `npm test`: 사이트 13건(`test/guardrails.test.js` 7건 포함) + 엔진 128건(`engine/test/agentGuardrails.test.js` 21건 포함) **전부 통과**.
+- **로컬 QA** — Playwright 60/60: 1440·390 × KO/EN에서 통과·건당 상한·일일/월간 한도·허용목록·수신주소 고정·개인키 모양 거부·PQC 2차 승인 차단·긴급 정지·연속 5회·드로어 링크·언어 전환·오프라인 폴백, 가로 넘침 **0px**, 자체 코드 콘솔 오류 **0**(로컬 CORS 차단 2종 제외).
+- **배포·라이브 검증 (2026-12-20)** — 커밋 `03a34fb` → `origin/main` → GitHub Pages 반영 확인. 라이브 `https://pay.aidodo.kr/` 1440·390 × KO/EN **17/17 통과**, **콘솔·페이지 에러 0**, 가로 넘침 **0px**. 라이브 카탈로그 `LIVE · MOCK` 2상품(`audit $0.10`·`verify-entity $0.05`) 로드, 통과 시 위임 서명 요청에 `ML-DSA-65`·`ERC-4337`·`Safe 2-of-3`·`receiveOnly`·`X402_PAY_TO`·`TransferWithAuthorization` 포함, 긴급 정지 → `EMERGENCY_FREEZE`, PQC 2차 승인 해제 → `PQC_APPROVAL_REQUIRED` 확인. `/assets/guardrails.js`·`/assets/agent-policy.js`·`/engine/src/agentGuardrails.js` 모두 200 `application/javascript`.
+- **스크린샷** — `screenshots/guardrails-20261220/` (로컬 `1440-ko-*`·`390-ko-*`·`1440-en-*`·`390-en-*`·오프라인 폴백 + 라이브 `live-1440-ko-*`·`live-1440-en-*`·`live-390-ko-*`·`live-390-en-*`).
+- **도도 광장 TRACE** — `POST /v1/dodo/worklog` 201 · **`trace_log_id 382` (TRACE-382)** · 담당 `d10:오태훈` · kind `dev` · 협업 `d7`(결제·정산) · internal.
+- **남은 일(정직한 한계)** — 실제 자금·온체인 서명은 없음(카탈로그 `mock`, `pay_to_configured:false`). PQC 2차 승인은 정책 게이트·구조 시뮬레이션이며 실제 ML-DSA/FALCON 검증 연동과 ERC-4337 스마트 지갑 배포는 후속. `work/b2b-aidodo-api`는 수정하지 않음.
+
 ## 2026-12-19 (foot1) — 🦶 공용 푸터 정리(운영 법인 + Pay 한 줄 · ko/en)
 
 - 공용 푸터(aidodo-official)의 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + Pay 한 줄 안내(ko/en), 모바일 잘림 방지 스타일.

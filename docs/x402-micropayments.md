@@ -151,4 +151,5 @@ B2B 월말 인보이스(0.5%) 정산 옆에 **AI 에이전트 전용 초소액 �
 
 - 엔진 `engine/test/agentGuardrails.test.js` 21건 + 사이트 `test/guardrails.test.js` 7건 포함 `npm test` → 사이트 13건 · 엔진 128건 전부 통과.
 - 로컬 Playwright QA 60/60 통과: 라이브 카탈로그 모양 응답으로 1440·390 × KO/EN — 통과·건당 상한·일일/월간 한도·허용목록·수신주소 고정·개인키 모양 거부·PQC 2차 승인 차단·긴급 정지·연속 5회·드로어 링크·언어 전환, 가로 넘침 0, 오류 2종(로컬 CORS 차단분) 제외 콘솔 오류 0.
+- 라이브 `https://pay.aidodo.kr/` QA 17/17 통과 (1440·390 × KO/EN): 실제 카탈로그 `LIVE · MOCK` 2상품 로드·통과/긴급정지/PQC 차단·드로어 링크·가로 넘침 0·콘솔·페이지 에러 0. 커밋 `03a34fb` → GitHub Pages 반영. 도도 광장 TRACE-382.
 - 스크린샷: `screenshots/guardrails-20261220/`.
