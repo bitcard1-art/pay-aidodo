@@ -1,5 +1,21 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+## 2026-12-20 (2) — 🏦 수금 금고 × 12개 플랫폼 지출 버킷 분리 · 통합회원 스트립 · 글로벌 급여·송금 파트너 레일 (커밋 `6c26ca1`·`6e7fab4`)
+
+대표 지시(“12개 플랫폼 수금·지출 분리 및 통합회원 연결”, 급여·송금은 “권장 안으로” — SentBe `SENDA`·`Kala` 메인 + 한패스·GME Remit 보완)에 따라 `#guardrails`를 확장하고 `#remittance` 섹션을 추가했다.
+
+- **① AIDODO 통합회원(Google OAuth) 연결** — 상단 계정 위젯(`cloud.aidodo.kr/assets/account-widget.js` → `api.aidodo.kr/v1/account/session?probe=1` SSO 쿠키)과 `#guardrails`의 회원 스트립(`#grMember` · `#grMemberAv/Name/Sub/Roles/Login`)을 연결. `window.aidodoAccount`(getSession/refresh) · `aidodo:account` 이벤트 · 쿠키 세션 폴백을 읽어 비로그인 시 Google 로그인 안내, 로그인 시 회원 이름·이메일·권한(`roles`·`activeRole`·관리자)과 `내 인보이스 · 정산 계좌 (Pay MY)` 링크를 표시한다. 비로그인에서도 시뮬레이터는 그대로 동작하고, 메타마스크 연결·개인키 입력창은 없다(Google 로그인 + 카드·선불 크레딧 + AI 한도·긴급정지). 모바일 430px 이하에서 회원 위젯의 `Pay MY` 배지가 헤더 넘침을 만들던 문제도 함께 고쳤다.
+- **② 수금 금고(Treasury) × 12개 플랫폼 지출 버킷(Operating)** — `engine/src/agentGuardrails.js` + `engine/src/index.js`:
+  - `AIDODO_PLATFORMS` 12개(`aidodo`·`axc`·`cloud`·`bpo`·`b2b`·`pro`·`showcase`·`kamf`·`pay`·`geo`·`trade`·`cs`) · `DEFAULT_PLATFORM_BUDGETS`(일일 $0.50·월간 $5.00·`freeze:false`) · `emptyPlatformBudgets` · `normalizePlatformBudgets`(UTC 일·월 롤) · `evaluatePlatformSpend`(`PLATFORM_UNKNOWN`→`INVALID_AMOUNT`→`PLATFORM_FREEZE`→`PLATFORM_DAILY_LIMIT_EXCEEDED`→`PLATFORM_MONTHLY_LIMIT_EXCEEDED`→`ALLOWED`) · `evaluateAndRecordPlatform` · `freezePlatform` · `resetPlatformSpending` · `summarizePlatformBudgets`.
+  - `TREASURY_MODEL`/`normalizeTreasury`/`evaluateTreasuryAction` — Safe 2-of-3 **입금 전용**(`depositOnly:true`) · `agentWithdrawAllowed:false` · `agentWithdrawLimitUsd:0` · `custody:false` · `pqcRotation:true`(기본 30일, ML-DSA-65/FALCON-512). 입금은 `TREASURY_DEPOSIT_ACCEPTED`, 에이전트 출금은 0원도 `TREASURY_AGENT_WITHDRAWAL_BLOCKED`, 사람 출금은 `TREASURY_MULTISIG_REQUIRED`.
+  - UI `#guardrails`: ① 수금 금고 카드(`#grTreasury` — 입금 전용·AI 출금 0원 시뮬레이션 `#grTreasuryTry`) ② 12개 플랫폼 지출 버킷(`#grBuckets` — 플랫폼별 일일 한도 입력·개별 긴급정지 스위치·누적 지출 바·`#grBucketsSummary`) ③ 시뮬레이터 플랫폼 선택(`#grSimPlatform`) ④ `#grBudgetJson` JSON 미리보기. 한 플랫폼(pay)을 정지하면 그 버킷만 `PLATFORM_FREEZE`로 잠기고 나머지 11개와 수금 금고는 그대로다. localStorage(`aidodo-pay-guardrails-v1`)에만 저장.
+- **③ 글로벌 급여·송금 파트너 레일(`#remittance`)** — `REMITTANCE_PARTNER_RAIL`: `partnerRail:"licensed_remittance_partner"` · `custody:false` · `status:"법인 설립 후 파트너 제휴 대기"`. 메인 **SentBe**(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국·31개 통화), 베트남·현장 수령 보완 **Hanpass**(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · **GME Remit**(`SPS`·`VAS` B2B API). AIDODO는 자금을 보관·송금하지 않는 비수탁 오케스트레이션. 좌측 `☰` 서랍·푸터에 `글로벌 급여·송금 레일` 링크 추가, KO/EN.
+- **테스트** — `npm test`: 사이트 **16건** + 엔진 **137건** 전부 통과 (`engine/test/treasury.test.js` 9건 · `test/guardrails.test.js` 3건 추가).
+- **로컬 QA** — Playwright **53/53**: 1440·390 × KO/EN에서 비로그인/회원 세션, 수금 금고 에이전트 출금 차단, pay 버킷 정지→`PLATFORM_FREEZE`→다른 11개 정상 유지→axc 통과, kamf 일일 한도 0.05→`PLATFORM_DAILY_LIMIT_EXCEEDED`, 새로고침 후 정지 유지, 인페이지 KO↔EN 동적 텍스트, 송금 레일 문구·파라미터. 콘솔·페이지 에러 **0**, 가로 넘침 **0px**.
+- **배포·라이브 검증 (2026-12-20)** — 커밋 `6c26ca1` → `6e7fab4` → `origin/main` → GitHub Pages 반영 확인. 라이브 `https://pay.aidodo.kr/` **42/42 통과**, **콘솔·페이지 에러 0**, 가로 넘침 **0px** (1440/390 × KO/EN, 비로그인 + 회원 세션 모의). 라이브 `/assets/guardrails.js`·`/assets/pay-en.js`·`/assets/pay.css` 200.
+- **스크린샷** — `screenshots/split-20261220/` (로컬 `local-*`, 라이브 `live-*` — member·split·remittance 1440/390 KO/EN).
+- **도도 광장 TRACE** — `POST /v1/dodo/worklog` 201 · **`trace_log_id 386` (TRACE-386)** · 담당 `d10:오태훈` · kind `dev` · 협업 `d7`(결제·정산) · internal.
+
 ## 2026-12-20 — 🛡️ 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 (`#guardrails` · 커밋 `03a34fb`)
 
 대표 지시(“그럼 만들자. 더 안전하게.” + “지갑을 만드는 거지? 정말 안전하게 만들어야 하는데. 그리고 양자 컴퓨터 대응해 갖고 만들어야 돼”)에 따라 **메타마스크 없이 자체 통제하는 비수탁 AI 에이전트 x402 지갑·한도·긴급정지 가드레일**을 참조 구현(시뮬레이터)으로 구축하고 라이브 반영했다.
