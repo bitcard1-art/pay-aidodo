@@ -78,3 +78,68 @@ test("site-copy: EN 사전이 새 문구의 영문을 갖는다", () => {
   assert.match(en, /not the total cost/);
   assert.match(en, /no real-money payment or settlement takes place/);
 });
+
+/* ---------- 2026-12-20 검수 5건 회귀 ---------- */
+const ja = readFileSync(join(ROOT, "assets", "pay-ja.js"), "utf8");
+const zh = readFileSync(join(ROOT, "assets", "pay-zh.js"), "utf8");
+const vi = readFileSync(join(ROOT, "assets", "pay-vi.js"), "utf8");
+const guardrails = readFileSync(join(ROOT, "assets", "guardrails.js"), "utf8");
+const payCss = readFileSync(join(ROOT, "assets", "pay.css"), "utf8");
+
+test("review: 5개국어(ko/en/ja/zh/vi) 선택지와 hreflang이 있다", () => {
+  for (const l of ["ko", "en", "ja", "zh", "vi"]) {
+    assert.match(html, new RegExp(`<option value="${l}"`), `언어 선택지 ${l}`);
+  }
+  assert.match(html, /hreflang="ja"/);
+  assert.match(html, /hreflang="zh-Hant"/);
+  assert.match(html, /hreflang="vi"/);
+  assert.match(html, /assets\/pay-ja\.js/);
+  assert.match(html, /assets\/pay-zh\.js/);
+  assert.match(html, /assets\/pay-vi\.js/);
+});
+
+test("review: 4개 언어 사전이 모든 data-i18n 키를 덮는다", () => {
+  const keys = new Set([...html.matchAll(/data-i18n(?:-ph|-alt|-aria)?="([^"]+)"/g)].map((m) => m[1]));
+  assert.ok(keys.size > 800);
+  for (const [name, dict] of [["en", en], ["ja", ja], ["zh", zh], ["vi", vi]]) {
+    const missing = [...keys].filter((k) => !dict.includes(`"${k}":`));
+    assert.equal(missing.length, 0, `${name} 사전 누락: ${missing.slice(0, 8).join(", ")}`);
+  }
+});
+
+test("review: 안전 절대 표현을 설계·정책 문구로 순화했다", () => {
+  for (const bad of [/한 푼도 출금할 수 없/, /0원 불가/, /어떤 영향도 가지지 않/, /아무것도 출금할 수 없/, /100% 불가능/]) {
+    assert.doesNotMatch(html, bad);
+  }
+  assert.doesNotMatch(guardrails, /0원도 출금할 수 없습니다/);
+  assert.doesNotMatch(guardrails, /그대로 안전합니다/);
+  assert.match(html, /정책 엔진상 에이전트의 임의 출금 요청을 차단하도록 설계돼 있습니다/);
+});
+
+test("review: SentBe 등 송금 파트너는 예정·협의 대기형으로 적는다", () => {
+  const rm = section("remittance");
+  assert.match(rm, /예정 파트너 후보/);
+  assert.match(rm, /법인 설립 후 정식 제휴를 협의할 예정/);
+  assert.match(rm, /계약 완료 파트너는 현재 0곳/);
+  assert.doesNotMatch(rm, /1순위 · 메인 레일/);
+  assert.doesNotMatch(rm, /대량 급여 정산·x402 연계 최적/);
+  assert.match(rm, /SentBe/);
+});
+
+test("review: 한국·홍콩 법인 상태를 설립 전으로 통일한다", () => {
+  const ent = section("entities");
+  assert.match(ent, /설립 준비 중/);
+  assert.match(ent, /12월 30일 세무사 미팅 예정/);
+  assert.match(ent, /설립 후 적용 예정/);
+  assert.match(ent, /아직 설립 전/);
+  assert.match(html, /주식회사 AIDODO는 아직 설립 전/);
+  assert.match(html, /한국 AIDODO 법인은 설립 준비 중/);
+});
+
+test("review: 모바일에서는 플로팅 AI 버튼을 숨기고 본문 버튼으로 연다", () => {
+  assert.match(html, /data-site="pay" data-mobile-fab="hide"/);
+  assert.match(html, /data-cs-open/);
+  assert.match(html, /window\.AIDODOCS/);
+  assert.match(payCss, /@media \(max-width:768px\)\{[\s\S]*?\.cs-inline-btn\{display:inline-flex;\}/);
+  assert.match(payCss, /\.aidodo-official\{padding-bottom:104px !important;\}/);
+});

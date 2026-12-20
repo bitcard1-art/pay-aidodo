@@ -5,7 +5,22 @@
 import { quote, ORCHESTRATION_PCT } from "./sim.js";
 import { microQuote, MICRO } from "./micro.js";
 
-const EN = window.PAY_EN || {};
+const DICTS = {
+  en: window.PAY_EN || {},
+  ja: window.PAY_JA || {},
+  zh: window.PAY_ZH || {},
+  vi: window.PAY_VI || {},
+};
+const LANGS = ["ko", "en", "ja", "zh", "vi"];
+const HLANG_ATTR = { ko: "ko", en: "en", ja: "ja", zh: "zh-Hans", vi: "vi" };
+function normalizeLang(v) {
+  const l = String(v || "").toLowerCase();
+  if (l === "ja" || l === "jp") return "ja";
+  if (l === "zh" || l.indexOf("zh-") === 0) return "zh";
+  if (l === "vi" || l === "vn") return "vi";
+  if (l === "en") return "en";
+  return "ko";
+}
 
 /* ---------- capture Korean source ---------- */
 const nodes = Array.from(document.querySelectorAll("[data-i18n]"));
@@ -39,13 +54,17 @@ const koDesc = descEl ? descEl.getAttribute("content") : "";
 let current = "ko";
 
 function tr(key, ko) {
-  if (current === "en" && typeof EN[key] === "string") return EN[key];
+  if (current !== "ko") {
+    const d = DICTS[current];
+    if (d && typeof d[key] === "string") return d[key];
+  }
   return ko;
 }
 
 function applyLang(lang) {
-  current = lang === "en" ? "en" : "ko";
-  const dict = current === "en" ? EN : KO;
+  current = normalizeLang(lang);
+  const D = current === "ko" ? null : DICTS[current] || {};
+  const dict = current === "ko" ? KO : D;
   nodes.forEach((el) => {
     const k = el.getAttribute("data-i18n");
     const v = Object.prototype.hasOwnProperty.call(dict, k) ? dict[k] : KO[k];
@@ -53,28 +72,34 @@ function applyLang(lang) {
   });
   attrNodes.forEach((el) => {
     const k = el.getAttribute("data-i18n-ph");
-    const v = current === "en" && typeof EN[k] === "string" ? EN[k] : PH_KO[k];
+    const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : PH_KO[k];
     if (typeof v === "string") el.setAttribute("placeholder", v);
   });
   altNodes.forEach((el) => {
     const k = el.getAttribute("data-i18n-alt");
-    const v = current === "en" && typeof EN[k] === "string" ? EN[k] : ALT_KO[k];
+    const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : ALT_KO[k];
     if (typeof v === "string") el.setAttribute("alt", v);
   });
   ariaNodes.forEach((el) => {
     const k = el.getAttribute("data-i18n-aria");
-    const v = current === "en" && typeof EN[k] === "string" ? EN[k] : ARIA_KO[k];
+    const v = current !== "ko" && typeof dict[k] === "string" ? dict[k] : ARIA_KO[k];
     if (typeof v === "string") el.setAttribute("aria-label", v);
   });
-  document.documentElement.setAttribute("lang", current);
-  document.title = current === "en" && EN.metaTitle ? EN.metaTitle : koTitle;
-  if (descEl) descEl.setAttribute("content", current === "en" && EN.metaDesc ? EN.metaDesc : koDesc);
+  document.documentElement.setAttribute("lang", HLANG_ATTR[current] || current);
+  document.title = current !== "ko" && dict.metaTitle ? dict.metaTitle : koTitle;
+  if (descEl) descEl.setAttribute("content", current !== "ko" && dict.metaDesc ? dict.metaDesc : koDesc);
   const langSel = document.querySelector("[data-lang-select]");
   if (langSel) langSel.value = current;
   const langCode = document.querySelector("[data-lang-code]");
   if (langCode) langCode.textContent = current.toUpperCase();
   try {
     localStorage.setItem("aidodo-pay-lang", current);
+  } catch (e) {}
+  try {
+    const u = new URL(location.href);
+    if (current === "ko") u.searchParams.delete("lang");
+    else u.searchParams.set("lang", current);
+    history.replaceState(null, "", u.toString());
   } catch (e) {}
   renderSim();
   renderMicro();
@@ -181,7 +206,7 @@ function reasonHtml(r) {
     manual: tr("simReasonManual", "<b>직접 선택</b> — 결제수단 선호에 따라 고른 경로입니다."),
   }[r.reasonKey] || "";
   const parts = [
-    tpl(tr("simReasonCurTpl", "{c} 정산 · {e}"), { c: curLabel, e: current === "en" ? r.settlementEtaEn : r.settlementEta }),
+    tpl(tr("simReasonCurTpl", "{c} 정산 · {e}"), { c: curLabel, e: current === "ko" ? r.settlementEta : r.settlementEtaEn }),
     r.fixedUsd > 0
       ? tpl(tr("simReasonFixedTpl", "고정 {f}"), { f: usd(r.fixedUsd) })
       : tr("simReasonNoFixed", "고정 수수료 없음"),
@@ -244,9 +269,9 @@ function renderSim() {
     criterion: simCriterion ? simCriterion.value : "balanced",
   });
 
-  out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인") : tr("simEntityHk", "AIDODO 홍콩 법인");
-  out.rail.textContent = current === "en" ? r.labelEn : r.labelKo;
-  out.meta.textContent = `${tr("simPartner", "파트너")} ${partnerName(r.partner)} · ${current === "en" ? r.settlementEtaEn : r.settlementEta} · ${r.settlementCurrency}`;
+  out.entity.textContent = r.entity === "KR" ? tr("simEntityKr", "AIDODO 한국 법인 (설립 준비)") : tr("simEntityHk", "AIDODO 홍콩 법인 (설립 후)");
+  out.rail.textContent = current === "ko" ? r.labelKo : r.labelEn;
+  out.meta.textContent = `${tr("simPartner", "파트너")} ${partnerName(r.partner)} · ${current === "ko" ? r.settlementEta : r.settlementEtaEn} · ${r.settlementCurrency}`;
   out.partnerFee.textContent = `${usd(r.partnerFeeUsd)} · ${r.ratePct}%${r.fixedUsd > 0 ? ` + ${usd(r.fixedUsd)}` : ""}`;
   out.orchFee.textContent = `${usd(r.orchestrationFeeUsd)} · ${r.orchestrationPct}%`;
   out.fee.textContent = usd(r.totalFeeUsd);
@@ -274,7 +299,7 @@ function renderSim() {
   out.payoutMeta.textContent = tpl(tr("simPayoutMetaTpl2", "파트너가 정산·입금 · 원가 {f} 차감 후 · {c} {e}"), {
     f: usd(r.partnerFeeUsd),
     c: r.settlementCurrency,
-    e: current === "en" ? r.settlementEtaEn : r.settlementEta,
+    e: current === "ko" ? r.settlementEta : r.settlementEtaEn,
   });
   if (out.orchPayout) out.orchPayout.textContent = `−${usd(r.orchestrationFeeUsd)}`;
   if (out.netPayout) out.netPayout.textContent = usd(r.netAfterOrchestrationUsd);
@@ -301,7 +326,7 @@ function renderSim() {
     r.alternatives.forEach((a) => {
       const li = document.createElement("li");
       const allIn = Math.round((a.ratePct + ORCHESTRATION_PCT) * 100) / 100;
-      li.textContent = `${current === "en" ? a.labelEn : a.labelKo} · ${allIn}%`;
+      li.textContent = `${current === "ko" ? a.labelKo : a.labelEn} · ${allIn}%`;
       out.alts.appendChild(li);
     });
   }
@@ -432,9 +457,9 @@ function renderMicro() {
     payeeEntity: mx.entity ? mx.entity.value : "HK",
   });
 
-  mx.badge.textContent = r.entity === "HK" ? tr("mxEntityHkBadge", "AIDODO 홍콩 법인") : tr("mxEntityKrBadge", "AIDODO 한국 법인 · 선불 충전");
-  mx.railOut.textContent = current === "en" ? r.railLabelEn : r.railLabelKo;
-  mx.meta.textContent = current === "en" ? r.railMetaEn : r.railMetaKo;
+  mx.badge.textContent = r.entity === "HK" ? tr("mxEntityHkBadge", "AIDODO 홍콩 법인 (설립 후)") : tr("mxEntityKrBadge", "AIDODO 한국 법인 · 선불 충전");
+  mx.railOut.textContent = current === "ko" ? r.railLabelKo : r.railLabelEn;
+  mx.meta.textContent = current === "ko" ? r.railMetaKo : r.railMetaEn;
 
   if (r.blocked) {
     mx.block.hidden = false;
@@ -753,13 +778,14 @@ if (againBtn) {
 /* ---------- boot ---------- */
 let saved = "ko";
 try {
-  saved = localStorage.getItem("aidodo-pay-lang") || "ko";
-} catch (e) {}
-/* ?lang=en|ko — hreflang 대체 URL이 같은 페이지를 그 언어로 바로 엽니다(2026-12-18). */
-try {
   const q = new URLSearchParams(location.search).get("lang");
-  if (q === "en" || q === "ko") saved = q;
+  if (q) saved = normalizeLang(q);
+  else {
+    const ls = localStorage.getItem("aidodo-pay-lang");
+    if (ls) saved = normalizeLang(ls);
+  }
 } catch (e) {}
+/* ?lang=ko|en|ja|zh|vi — hreflang 대체 URL이 같은 페이지를 그 언어로 바로 엽니다. */
 applyLang(saved);
 renderSim();
 renderMicro();

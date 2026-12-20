@@ -45,7 +45,7 @@ const T = {
     kamfStoreOn: "CS 상담 원장 · TRACE 원장 연결됨",
     kamfStoreOff: "저장소 확인 필요",
     kamfStatus: "v{version} · 시간당 {rate}건 제한",
-    kamfNote: "비수탁 — AIDODO는 자금을 보관·송금하지 않으며, 파트너 제휴는 법인 설립 후 예정입니다.",
+    kamfNote: "비수탁 — AIDODO는 자금을 보관·송금하지 않으며, 파트너 제휴는 한국 AIDODO 법인 설립 후 정식 협의 예정입니다(계약 완료 0곳).",
   },
   en: {
     badgeLoading: "Loading…",
@@ -80,15 +80,122 @@ const T = {
     kamfStoreOn: "CS consultation log · TRACE log connected",
     kamfStoreOff: "Storage check needed",
     kamfStatus: "v{version} · {rate} requests/hour limit",
-    kamfNote: "Non-custodial — AIDODO does not hold or remit funds; partner agreements are scheduled after entity incorporation.",
+    kamfNote: "Non-custodial — AIDODO does not hold or remit funds; partner agreements will be formally discussed after the Korean AIDODO entity is incorporated (0 partners under contract).",
   },
+  ja: {
+    "badgeLoading": "読み込み中…",
+    "badgeLive": "LIVE",
+    "badgeOffline": "オフライン",
+    "rate": "{sec}ウォン/秒 · {min}ウォン/分 · {hour}ウォン/時",
+    "rail": "{rail} · テストポイント専用（実資金ではありません）",
+    "grant": "初回訪問 {grant} · 最大 {max}",
+    "proStatus": "v{version} · 保存 {mode} · ウォレット {wallets} · セッション {sessions}",
+    "walletLine": "テストウォレット {id} · 実際の決済ではありません",
+    "walletRail": "{rail} · テストポイント · 実際の請求・送金はありません",
+    "walletDemoId": "ウォレット ID なし — デモ状態",
+    "walletDemoBody": "このブラウザには Pro テストウォレット（walletId）がありません。Pro の #amMeter で会話を始めるとテストウォレット（w_…）が作成され、100.0P が加算されます。ウォレット ID を下に入力するか、URL に ?walletId=w_… を付けると、そのウォレットの残高・元帳をここで読み取ります。",
+    "walletNotFound": "ウォレット {id} が見つかりません（404 wallet_not_found）。Pro の #amMeter で会話を始めて作成したウォレット ID か確認してください。",
+    "walletErr": "ウォレットを読み取れませんでした（{err}）。しばらくしてから再度お試しください。",
+    "walletLoading": "ウォレットを読み込み中…",
+    "ledgerGrant": "テストポイント付与",
+    "ledgerUsage": "アマチュア会話 {s} 秒使用",
+    "ledgerUsagePlain": "アマチュア会話使用",
+    "ledgerEmpty": "まだ付与・差引の履歴はありません。",
+    "walletInvalid": "ウォレット ID の形式ではありません — 英数字・-・_ の 6〜64 文字（w_…）。",
+    "metaLive": "LIVE · api.aidodo.kr 応答 · 基準 {time} UTC",
+    "metaOffline": "接続できませんでした（{err}）。しばらくしてから再読み込みしてください。",
+    "kamfKinds": "オーナー事前申請 · 労働者関心受付",
+    "kamfKindOwner": "オーナー事前申請",
+    "kamfKindWorker": "労働者関心受付",
+    "kamfEntities": "小商工人 · 中小企業",
+    "kamfEntitySmb": "小商工人",
+    "kamfEntitySme": "中小企業",
+    "kamfScales": "規模 {scales}段階 · 国籍 {nats}種",
+    "kamfStoreOn": "CS 相談元帳 · TRACE 元帳 接続済み",
+    "kamfStoreOff": "保存先の確認が必要",
+    "kamfStatus": "v{version} · 毎時 {rate} 件制限",
+    "kamfNote": "非預託 — AIDODO は資金を保管・送金せず、パートナー提携は法人設立後に予定しています。"
+  },
+  zh: {
+    "badgeLoading": "載入中…",
+    "badgeLive": "LIVE",
+    "badgeOffline": "離線",
+    "rate": "{sec} 韓元/秒 · {min} 韓元/分 · {hour} 韓元/時",
+    "rail": "{rail} · 僅測試點數（非真實資金）",
+    "grant": "首次造訪 {grant} · 上限 {max}",
+    "proStatus": "v{version} · 儲存 {mode} · 錢包 {wallets} · 工作階段 {sessions}",
+    "walletLine": "測試錢包 {id} · 非真實付款",
+    "walletRail": "{rail} · 測試點數 · 無實際扣款或轉帳",
+    "walletDemoId": "無錢包 ID — 示範狀態",
+    "walletDemoBody": "此瀏覽器沒有 Pro 測試錢包（walletId）。在 Pro 的 #amMeter 開始對話後會建立測試錢包（w_…）並獲得 100.0P。在下方輸入錢包 ID，或在網址加上 ?walletId=w_… 即可在此讀取該錢包的餘額與帳本。",
+    "walletNotFound": "找不到錢包 {id}（404 wallet_not_found）。請確認是否為在 Pro 的 #amMeter 開始對話後建立的錢包 ID。",
+    "walletErr": "無法讀取錢包（{err}）。請稍後再試。",
+    "walletLoading": "正在載入錢包…",
+    "ledgerGrant": "測試點數發放",
+    "ledgerUsage": "業餘對話使用 {s} 秒",
+    "ledgerUsagePlain": "業餘對話使用",
+    "ledgerEmpty": "尚無發放或扣減紀錄。",
+    "walletInvalid": "不是錢包 ID 格式 — 英數字、-、_ 共 6〜64 字元（w_…）。",
+    "metaLive": "LIVE · api.aidodo.kr 回應 · 基準 {time} UTC",
+    "metaOffline": "無法連線（{err}）。請稍後重新載入。",
+    "kamfKinds": "老闆事前申請 · 勞工意願登記",
+    "kamfKindOwner": "老闆事前申請",
+    "kamfKindWorker": "勞工意願登記",
+    "kamfEntities": "小商家 · 中小企業",
+    "kamfEntitySmb": "小商家",
+    "kamfEntitySme": "中小企業",
+    "kamfScales": "規模 {scales} 級 · 國籍 {nats} 種",
+    "kamfStoreOn": "CS 諮詢帳本 · TRACE 帳本已連結",
+    "kamfStoreOff": "需確認儲存空間",
+    "kamfStatus": "v{version} · 每小時 {rate} 件限制",
+    "kamfNote": "非託管 — AIDODO 不保管・不匯款資金，合作夥伴加盟預計於法人設立後進行。"
+  },
+  vi: {
+    "badgeLoading": "Đang tải…",
+    "badgeLive": "LIVE",
+    "badgeOffline": "Ngoại tuyến",
+    "rate": "{sec} KRW/giây · {min} KRW/phút · {hour} KRW/giờ",
+    "rail": "{rail} · chỉ điểm thử nghiệm (không phải tiền thật)",
+    "grant": "Lần đầu {grant} · tối đa {max}",
+    "proStatus": "v{version} · lưu {mode} · ví {wallets} · phiên {sessions}",
+    "walletLine": "Ví thử nghiệm {id} · không phải thanh toán thật",
+    "walletRail": "{rail} · điểm thử nghiệm · không thu phí hay chuyển tiền thật",
+    "walletDemoId": "Không có ID ví — trạng thái demo",
+    "walletDemoBody": "Trình duyệt này chưa có ví thử nghiệm Pro (walletId). Bắt đầu cuộc trò chuyện trong #amMeter của Pro sẽ tạo ví thử nghiệm (w_…) kèm 100.0P. Nhập ID ví bên dưới hoặc thêm ?walletId=w_… vào địa chỉ để đọc số dư và sổ cái của ví đó tại đây.",
+    "walletNotFound": "Không tìm thấy ví {id} (404 wallet_not_found). Hãy kiểm tra ID có được tạo bằng cách bắt đầu trò chuyện trong #amMeter của Pro không.",
+    "walletErr": "Không đọc được ví ({err}). Vui lòng thử lại sau ít phút.",
+    "walletLoading": "Đang tải ví…",
+    "ledgerGrant": "Cộng điểm thử nghiệm",
+    "ledgerUsage": "Dùng trò chuyện nghiệp dư {s} giây",
+    "ledgerUsagePlain": "Dùng trò chuyện nghiệp dư",
+    "ledgerEmpty": "Chưa có lịch sử cộng hay trừ.",
+    "walletInvalid": "Không phải định dạng ID ví — 6–64 ký tự chữ, số, - hoặc _ (w_…).",
+    "metaLive": "LIVE · phản hồi api.aidodo.kr · tính đến {time} UTC",
+    "metaOffline": "Không kết nối được ({err}). Vui lòng tải lại sau ít phút.",
+    "kamfKinds": "Chủ đăng ký trước · Người lao động quan tâm",
+    "kamfKindOwner": "Chủ đăng ký trước",
+    "kamfKindWorker": "Người lao động quan tâm",
+    "kamfEntities": "Hộ kinh doanh · Doanh nghiệp vừa và nhỏ",
+    "kamfEntitySmb": "Hộ kinh doanh",
+    "kamfEntitySme": "Doanh nghiệp vừa và nhỏ",
+    "kamfScales": "{scales} mức quy mô · {nats} quốc tịch",
+    "kamfStoreOn": "Sổ tư vấn CS · Sổ TRACE đã kết nối",
+    "kamfStoreOff": "Cần kiểm tra nơi lưu trữ",
+    "kamfStatus": "v{version} · giới hạn {rate} yêu cầu/giờ",
+    "kamfNote": "Không lưu ký — AIDODO không giữ hay chuyển tiền; hợp tác đối tác dự kiến sau khi thành lập pháp nhân."
+  }
 };
 
 const $ = (id) => document.getElementById(id);
 const root = $("payhub");
 
 function currentLang() {
-  return (document.documentElement.getAttribute("lang") || "ko").toLowerCase().startsWith("en") ? "en" : "ko";
+  var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
+  if (l.indexOf("en") === 0) return "en";
+  if (l.indexOf("ja") === 0) return "ja";
+  if (l.indexOf("zh") === 0) return "zh";
+  if (l.indexOf("vi") === 0) return "vi";
+  return "ko";
 }
 
 function t(key, vars) {

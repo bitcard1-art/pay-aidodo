@@ -1485,3 +1485,32 @@ a.hub-mrow-name:hover{text-decoration:underline;}
   .hub-card-top{flex-wrap:wrap;}
   .hub-badge{flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
 }
+
+/* ---------- 2026-12-20 검수 반영: 플로팅 AI 버튼이 도입 문의·푸터 고지를 가리지 않게 ---------- */
+/* 모바일(≤768px)은 cs 위젯의 플로팅 버튼을 숨기고(data-mobile-fab="hide") 본문 「💬 AI 상담」 버튼으로 연다 */
+.cs-inline-btn{display:none;}
+.cs-inline-link{background:transparent;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0;white-space:nowrap;}
+@media (max-width:768px){
+  .cs-inline-btn{display:inline-flex;}
+}
+/* 데스크톱: 페이지 끝까지 내려도 마지막 고지 문구가 우측 하단 버튼 위로 올라오도록 하단 여백을 확보 */
+@media (min-width:769px){
+  .aidodo-official{padding-bottom:104px !important;}
+  .site-footer{padding-bottom:24px;}
+}
+@media (max-width:768px){
+  /* 모바일에서는 플로팅 버튼이 없으므로 마지막 고지가 화면 하단에 그대로 보이게 */
+  .aidodo-official{padding-bottom:28px !important;}
+}
+/* 5개국어 헤더 간격 — 영어 외 언어도 1500px 이하에서 메뉴 라벨이 넘치지 않게 */
+@media (max-width:1500px){
+  html[lang="ja"] .nav-inner, html[lang="vi"] .nav-inner, html[lang="zh-Hans"] .nav-inner{gap:10px;}
+  html[lang="ja"] .nav-links a, html[lang="vi"] .nav-links a, html[lang="zh-Hans"] .nav-links a{padding:8px 6px;font-size:12.5px;}
+  html[lang="ja"] .nav-cta, html[lang="vi"] .nav-cta, html[lang="zh-Hans"] .nav-cta{margin-left:2px;}
+}
+@media (max-width:1180px){
+  html[lang="ja"] .nav-links a, html[lang="vi"] .nav-links a, html[lang="zh-Hans"] .nav-links a{display:none;}
+}
+/* 일본어·중국어(번체)는 한글 keep-all 대신 표준 줄바꿈 — 긴 문장이 그리드/표 폭을 밀어내지 않게 */
+html[lang="ja"] body, html[lang="zh-Hans"] body{word-break:normal;overflow-wrap:anywhere;}
+html[lang="ja"] .sec-h, html[lang="zh-Hans"] .sec-h, html[lang="ja"] .hero-h, html[lang="zh-Hans"] .hero-h{word-break:auto-phrase;}

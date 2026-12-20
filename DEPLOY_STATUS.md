@@ -363,3 +363,16 @@ pay.aidodo.kr 푸터가 4개 사이트를 잇고 있던 것과 반대로, 기존
 - `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="pay" defer></script>` — 우측 하단 「AI 상담」 → Pay 상담 AI(10) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=pay`).
 - 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
 - 스크린샷: `work/cs-aidodo/.qa/embed8/pay-*.png`
+
+## 2026-12-20 — 검수 지적 5건 전량 수정
+
+| # | 지적 | 반영 |
+|---|---|---|
+| 1 | 5개국어(ko/en/ja/zh/vi) 확장 | `assets/pay-ja.js`·`pay-zh.js`(繁體中文, 台灣)·`pay-vi.js` 신설, 960개 키를 4개 언어(ko 원문 + en/ja/zh/vi)로 번역(= 전 화면 `data-i18n`·시뮬레이터·가드레일·payhub·피클 모달·하단 공식 정보 포함). 언어 선택 `日本語 (JA)`·`繁體中文 (ZH)`·`Tiếng Việt (VI)` 추가, `?lang=ja|zh|vi`·localStorage·hreflang(`ja`·`zh-Hant`·`vi`) 반영. `guardrails.js`·`payhub.js`·`pay-pickle.js` 동적 사전도 5개국어로 확장. |
+| 2 | 센트비(SentBe) 등 송금 파트너 현재형 | `#remittance` 카드 3개(SentBe·Hanpass·GME Remit) 제목·설명을 "예정 파트너 후보 · 1순위(협의 예정)"·"법인 설립 후 정식 제휴를 협의할 예정"·"계약 완료 파트너는 현재 0곳"으로 수정. `#payhub` 송금 카드(`hubAx2bp`·`hubKamfS3p`)도 같은 표현으로 통일. |
+| 3 | 플로팅 AI 버튼이 도입 문의·푸터 고지 가림 | cs 위젯에 `data-mobile-fab="hide"` 적용 — 모바일(≤768px)에서는 플로팅 버튼을 숨기고 본문 「💬 AI 상담」 버튼(`data-cs-open`, 도입 문의 하단·푸터)으로 열도록 변경. 데스크톱은 `.aidodo-official` 하단 여백 104px 확보로 페이지 끝에서도 고지 문구가 버튼 위로 올라오게 함. |
+| 4 | 절대 표현("한 푼도 출금할 수 없습니다" 등) | `grSplitLead`·`grTrTitle`·`grTrV2`·`grTrIdle`·`grBucketsNote`·`grScope8`·`hubAx3c` 및 `guardrails.js`의 `trIdle`·`trBlocked`·`PLATFORM_FREEZE`를 "정책 엔진상 에이전트의 임의 출금 요청을 차단하도록 설계돼 있습니다" 같은 설계·정책 설명으로 순화. |
+| 5 | 한국·홍콩 법인 상태 모호성 | "주식회사 AIDODO는 아직 설립 전"을 명시하고, 한국 AIDODO 법인은 "설립 준비 중 · 12월 30일 세무사 미팅 예정", 홍콩 법인은 "설립 검토 · 설립 후 적용 예정"으로 히어로·정산 엔티티·파트너표·컴플라이언스·문의 선택지·푸터·JSON-LD·llms에서 일괄 통일. |
+
+- 검증: 로컬 Playwright 1440×900·390×844 × 5개국어 — 콘솔 페이지 오류 0, 가로 넘침 0px, 비한국어 페이지 한글 잔존 0(공식 법인명 제외), 모바일 플로팅 버튼 숨김 + 본문 AI 상담 버튼으로 채팅 패널 열림 확인, 데스크톱 도입 문의~푸터 전 구간 스크롤 스윕에서 플로팅 버튼 겹침 0건.
+- 회귀 테스트: `test/site-copy.test.js`에 검수 5건 테스트 6개 추가.

@@ -11,7 +11,7 @@
 ## 핵심 사실
 
 - **운영 주체**: KRSYS Inc. (케이알시스) · 결제·정산 본부 (본부장 최유진, 26년 차) — 운영사 대표이사는 이영도
-- **정산 엔티티 두 곳**: 한국 법인(국내 원화·해외 바이어 원화 정산), 홍콩 법인(해외 기업 간 글로벌 허브)
+- **정산 엔티티 두 곳(설립 후 가동 예정)**: 한국 AIDODO 법인(국내 원화·해외 바이어 원화 정산, 설립 준비 중 · 12월 30일 세무사 미팅 예정), 홍콩 AIDODO 법인(해외 기업 간 글로벌 허브, 설립 검토 · 설립 후 적용 예정). 주식회사 AIDODO는 아직 설립 전입니다.
 - **연동 플랫폼**: aidodo.kr /pro/ (AX 경영진단 40만~150만 원), b2b.aidodo.kr(FOB 중개·에스크로),
   cloud.aidodo.kr(월 SaaS), bpo.aidodo.kr(월 위탁 정산)
 - **문의**: 판크 명함(PANC) https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600 (최유진 본부장) · godori@aidodo.kr · 02-1544-7668
@@ -58,7 +58,7 @@
 - **Circle Nanopayments (Gateway)**: 배치 정산으로 **가스비 0·건당 수수료 0**, 최소 결제 단위 **`$0.000001`**.
   2026-04 메인넷 가동, 11개 체인 지원. 비수탁 구조이며 구매자가 Gateway 잔액에 USDC를 예치한 뒤 지급 승인에 서명합니다.
 - **카드 비교**: `2.9% + $0.30`. 건당 `$0.30` 고정수수료 때문에 단가 약 `$0.31` 미만은 정산액이 0 이하로 성립하지 않습니다.
-- **국내 분기 가드 (`KR_DIRECT_CRYPTO_BLOCKED`)**: 초소액 USDC 직접 수취는 **홍콩 법인의 해외 정산 레일에서만** 활성됩니다.
+- **국내 분기 가드 (`KR_DIRECT_CRYPTO_BLOCKED`)**: 초소액 USDC 직접 수취는 **홍콩 법인(설립 후)의 해외 정산 레일에서만** 열릴 예정입니다.
   대한민국이 당사자인 거래·국내 사업자는 카드, 국내 정식 PG(2.2%), **선불 충전 크레딧**으로 분기하고
   정산은 월말 0.5% 인보이스로 처리합니다. AIDODO는 자금을 보관·수취하지 않습니다.
 - **AIDODO 정산 이용료(초소액)**: 월 정산 합계의 0.5%, **최소 월 $1** — 월말 인보이스로 별도 청구합니다.
@@ -93,18 +93,18 @@
      시뮬레이터에서 PQC 2차 승인을 빼면 `PQC_APPROVAL_REQUIRED`로 차단됩니다.
   3. **피해 상한 통제** — 건당·일일/월간 상한 + 원클릭 긴급 정지 + **Safe 2-of-3 멀티시그**.
 - **국내 차단 유지**: 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 차단(`KR_DIRECT_CRYPTO_BLOCKED`).
-  초소액 USDC 수취는 홍콩 법인의 해외 레일에서만 열립니다. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.
+  초소액 USDC 수취는 홍콩 법인(설립 후)의 해외 레일에서만 열릴 예정입니다. AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.
 
 ## 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 레일 (2026-12-20 추가)
 
 - **통합회원(Google OAuth)**: 상단 계정 위젯(`cloud.aidodo.kr/assets/account-widget.js`, `api.aidodo.kr/v1/account/session?probe=1` SSO 쿠키)과 `#guardrails` 회원 스트립(`#grMember`)이 연동됩니다. 비로그인 상태에서도 가드레일 시뮬레이터는 그대로 동작하고, 로그인하면 회원 이름·이메일·권한(`roles`·`activeRole`)이 표시됩니다. 메타마스크 연결 버튼·개인키 입력창은 없습니다(Google 로그인 + 카드·선불 크레딧 + AI 한도·긴급정지).
 - **수금 금고(Treasury)**: `TREASURY_MODEL` — **Safe 2-of-3 입금 전용**, `agentWithdrawAllowed:false`, `agentWithdrawLimitUsd:0`, `custody:false`, `pqcRotation:true`(기본 30일 · ML-DSA-65 / FALCON-512). `evaluateTreasuryAction`은 입금만 받고(`TREASURY_DEPOSIT_ACCEPTED`), 에이전트 출금은 0원도 차단(`TREASURY_AGENT_WITHDRAWAL_BLOCKED`)합니다.
 - **12개 플랫폼 지출 버킷(`platformBudgets`)**: `aidodo`·`axc`·`cloud`·`bpo`·`b2b`·`pro`·`showcase`·`kamf`·`pay`·`geo`·`trade`·`cs` 각각에 일일/월간 한도·개별 긴급정지(`freeze`)·누적 지출이 분리됩니다(기본 일일 $0.50·월간 $5.00). 한 플랫폼을 정지해도 그 버킷만 `PLATFORM_FREEZE`로 잠기고 나머지 11개와 수금 금고는 그대로입니다.
-- **글로벌 급여·송금 파트너 레일(`#remittance`)**: `partnerRail:"licensed_remittance_partner"`, `custody:false`, `status:"법인 설립 후 파트너 제휴 대기"` — 비수탁 오케스트레이션입니다. 메인 SentBe(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국·31개 통화), 베트남·현장 수령 보완 Hanpass(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · GME Remit(`SPS`·`VAS` B2B API). AIDODO는 자금을 보관·송금하지 않으며 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행합니다.
+- **글로벌 급여·송금 파트너 레일(`#remittance`)**: `partnerRail:"licensed_remittance_partner"`, `custody:false`, `status:"법인 설립 후 파트너 제휴 대기"` — 비수탁 오케스트레이션입니다. **예정 파트너 후보**(법인 설립 후 정식 제휴 협의 예정 · 계약 완료 파트너 **0곳**): 1순위 후보 SentBe(`SENDA B2B API`·`Kala` 스테이블코인 오프램프·최대 174개국·31개 통화), 베트남·현장 수령 보완 후보 Hanpass(베트남 BIDV 등 100+ 은행·평균 3분·캐시픽업) · GME Remit(`SPS`·`VAS` B2B API). 공개된 파트너 상품 안내 기준이며 제휴 확정이 아닙니다. AIDODO는 자금을 보관·송금하지 않으며 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행할 예정입니다.
 
 ## 중앙 입출금·플랫폼 연결 허브 (`#payhub`, 2026-12-20 추가)
 
-- **입출금 레일 3축 로드맵**: ① 입금 — 국내 PG 충전(법인 설립 후 제휴·연동 예정) + 해외 x402(시범·테스트 · 정산 레일 `x402_test_points` · 국내 직접 크립토 수취 `KR_DIRECT_CRYPTO_BLOCKED`), ② 출금·정산 — 국내 PG 지급대행(법인 후) + 외국인·해외 송금 센트비(SentBe)·한패스(Hanpass)·GME Remit(법인 후 제휴 예정), ③ 비수탁·개인키 0 원칙 유지(`custody:false` · Safe 2-of-3 입금 전용 수금 금고 · AI 출금 0원 · PQC 3중 방어). 계약 완료 파트너는 아직 0곳입니다.
+- **입출금 레일 3축 로드맵**: ① 입금 — 국내 PG 충전(한국 AIDODO 법인 설립 후 제휴·연동 예정) + 해외 x402(시범·테스트 · 정산 레일 `x402_test_points` · 국내 직접 크립토 수취 `KR_DIRECT_CRYPTO_BLOCKED`), ② 출금·정산 — 국내 PG 지급대행(한국 AIDODO 법인 설립 후) + 외국인·해외 송금 센트비(SentBe)·한패스(Hanpass)·GME Remit(예정 파트너 후보 · 법인 설립 후 제휴 협의 예정), ③ 비수탁·개인키 0 원칙 유지(`custody:false` · Safe 2-of-3 입금 전용 수금 금고 · 에이전트 출금 요청 차단(한도 0원) · PQC 3중 방어). 계약 완료 파트너는 아직 0곳입니다.
 - **Pro 초당 0.1원 테스트 포인트 연동 카드(`#hubPro`)**: `https://api.aidodo.kr/v1/pro/amateur-meter/config` · `/health` 를 실시간으로 읽어 초당 0.1원(분당 6원·시간당 360원) · 정산 레일 `x402_test_points` · 첫 방문 100.0P·최대 1,000.0P · API 상태(v1.0.0 · 저장 방식 · 지갑·세션 수)를 표시합니다. 브라우저에 테스트 지갑 `walletId`가 있으면(주소 `?walletId=w_…` 또는 localStorage) `GET /v1/pro/amateur-meter/wallet/:walletId` 로 잔액·원장을 읽고, 없으면 데모/안내 상태를 보여 줍니다. `https://pro.aidodo.kr/#amMeter` 바로가기. 실제 금액 청구·이체는 없습니다(테스트 포인트 · `realMoney:false`).
 - **KAMF 외국인 근로자 송금 복지 연동 카드(`#hubKamf`)**: `https://api.aidodo.kr/v1/kamf/pay-welfare/health` 를 실시간으로 읽어 접수 종류(`owner_apply` 사장님 사전 신청 · `worker_interest` 근로자 관심 접수) · 대상(`smb`·`sme`) · 규모 4단계 · 국적 9종 · CS 상담 원장·TRACE 원장 저장소 상태 · 시간당 20건 제한을 표시합니다. `https://kamf.aidodo.kr/my/` 사전 신청 → Pay 송금 레일(`#remittance`) 흐름과 바로가기를 제공합니다. 실제 송금은 법인 설립 후 파트너 제휴부터 열립니다(비수탁).
 - **플랫폼 연결 ② 정산 연결 카드 6개 · ③ 12개 플랫폼 매트릭스(2026-12-20 확장)**: 기존 Pro·KAMF 라이브 카드에 더해 Trade(성사 FOB 2~3% 비수탁) · B2B(FOB 5~7% 공급사 부담) · BPO(트랙 A 월정액 / 트랙 B 순마진 50:50) · Cloud(Starter 150만·Pro 300만 원/월 구독 + 세팅비) · AXC($149 Gumroad · 40/80/150만 원 신청) · GEO(무료 진단 0원 · 유료는 KAMF 구독 연계) 정적 카드를 추가하고, aidodo·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·cs·pay 12개 플랫폼의 수수료·정산 구조와 현재 단계(시범/설계 vs 법인 후 실결제)를 매트릭스로 정리했습니다. 6개 카드는 공개 안내 정리(정적)이며 라이브 API 읽기는 Pro·KAMF 카드만 합니다. 각 카드·매트릭스 행은 해당 플랫폼의 정산 안내 앵커(trade/#how·b2b/#fee·bpo/#tracks·cloud/#packages·axc/#pricing·geo/#plans)로 이동합니다.
@@ -119,7 +119,7 @@
 | 해외 기업 ↔ 해외 기업 | Stripe Hong Kong 카드, USDC/USDT → USD/HKD, Airwallex·Statrys USD | HK | 1.35 ~ 4.0% |
 | 국내 수취인 · 스테이블코인 직접 | **차단** (KR_DIRECT_CRYPTO_BLOCKED) | — | — |
 | 미확인 관할 · 해외 스테이블코인 | **보류** (STABLECOIN_JURISDICTION_REVIEW) | — | — |
-| AI 초소액(x402·Nanopayments) | AI 호출 전용 — 홍콩 법인 해외 레일에서만. 사람 결제는 카드·국내 PG·파트너 정산 | HK | 레일별 (카드 2.9% + $0.30 / x402 건당 $0.001 / Nanopayments $0) |
+| AI 초소액(x402·Nanopayments) | AI 호출 전용 — 홍콩 법인(설립 후) 해외 레일에서만. 사람 결제는 카드·국내 PG·파트너 정산 | HK | 레일별 (카드 2.9% + $0.30 / x402 건당 $0.001 / Nanopayments $0) |
 
 ## 법적 경계 (2026-12 기준)
 
@@ -145,7 +145,7 @@
 
 ## 사이트
 
-- https://pay.aidodo.kr/ — KO/EN, 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
+- https://pay.aidodo.kr/ — KO/EN/JA/ZH/VI (5개국어 ?lang=ko|en|ja|zh|vi), 라우팅 표, 컴플라이언스, 엔진 설명, 문의 폼
 - 수수료 시뮬레이터 두 모드: B2B 정산($1,000~$500,000) · AI 초소액(x402)($0.001~$1.00 × 월 1,000~1,000,000건)
 - AIDODO 생태계(같은 팀·같은 엔진, 열 개 사이트): https://aidodo.kr/ · https://pro.aidodo.kr/ · https://showcase.aidodo.kr/ · https://b2b.aidodo.kr/ · https://cloud.aidodo.kr/ · https://bpo.aidodo.kr/ · https://pay.aidodo.kr/ · https://kamf.aidodo.kr/
 - 신규 사이트 안내: https://pro.aidodo.kr/ — AIDODO PRO, 검증된 전문가 PANC 분신이 사람·AI 비서와 24시간 먼저 상담·사전 조율하는 전문가 분신 마켓(5개국어·PWA) · https://showcase.aidodo.kr/ — AIDODO Showcase, 메모 한 줄을 정리해 판단 사례·코호트 매칭으로 잇는 쇼케이스(5개국어·PWA)
@@ -177,9 +177,9 @@
 AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 정산 완료 건을 기준으로 월말 SaaS 오케스트레이션 이용료(0.5%) 인보이스를 별도 발행·청구합니다. 계산기의 총 비용은 파트너 원가와 AIDODO 이용료 0.5%를 합한 금액입니다.
 
 ### AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?
-지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열립니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED).
+지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인(설립 후)의 해외 정산 레일에서만 열릴 예정입니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED).
 
-- 최종 갱신: 2026-12-20d (중앙 입출금·플랫폼 연결 허브 `#payhub` · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연동 · 이전: 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 파트너 레일 · 이전: 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
+- 최종 갱신: 2026-12-20e (검수 5건 전량 반영: 5개국어 ko/en/ja/zh/vi 확장 · SentBe 등 송금 파트너 예정/협의 대기형 · 플로팅 AI 버튼 겹침 해소(모바일 플로팅 숨김+본문 「AI 상담」) · 절대 표현 순화 · 한국·홍콩 법인 설립 상태 통일 · 이전: 중앙 입출금·플랫폼 연결 허브 `#payhub` · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연동)
 
 ### AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?
 운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.
