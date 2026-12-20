@@ -1099,8 +1099,8 @@
   <div class="container">
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="hubKicker">PAY HUB · 중앙 입출금 · 플랫폼 연결</span>
-      <h2 class="sec-h" id="hubTitle" data-i18n="hubH">입출금 레일을 한곳에 모으고,<br>Pro·캄프와 Pay를 한 줄로 잇습니다</h2>
-      <p class="sec-lead" data-i18n="hubLead">해외 x402(시범)·국내 PG 충전(법인 후)으로 들어오고, 국내 PG 지급대행·외국인·해외 송금(법인 후)으로 나갑니다. <b>pay.aidodo.kr 한 곳에서 입출금 레일을 정리하고</b>, 아래 Pro·캄프 연동 카드는 <code>api.aidodo.kr</code>의 실제 설정·상태를 읽어 지금 어디까지 이어져 있는지 보여 줍니다. 모든 레일은 <b>비수탁·개인키 0</b> 원칙 위에 있습니다.</p>
+      <h2 class="sec-h" id="hubTitle" data-i18n="hubH">입출금 레일을 한곳에 모으고,<br>12개 플랫폼의 정산을 한 줄로 잇습니다</h2>
+      <p class="sec-lead" data-i18n="hubLead">해외 x402(시범)·국내 PG 충전(법인 후)으로 들어오고, 국내 PG 지급대행·외국인·해외 송금(법인 후)으로 나갑니다. <b>pay.aidodo.kr 한 곳에서 입출금 레일을 정리하고</b>, 아래에서 Pro·캄프 연동 카드(<code>api.aidodo.kr</code> 라이브 응답)와 Trade·B2B·BPO·Cloud·AXC·GEO 정산 연결 카드, 12개 플랫폼 매트릭스를 함께 보여 줍니다. 각 플랫폼의 현재 단계는 <b>시범/설계</b>와 <b>법인 후 실결제</b>로 나눠 정직하게 표기합니다. 모든 레일은 <b>비수탁·개인키 0</b> 원칙 위에 있습니다.</p>
     </div>
 
     <div class="hub-axis-head reveal">
@@ -1148,8 +1148,8 @@
     </div>
 
     <div class="hub-axis-head reveal hub-links-head">
-      <h3 data-i18n="hubLinksH">플랫폼 연결 — 지금 이어져 있는 곳</h3>
-      <p data-i18n="hubLinksP">카드의 상태 줄·배지·잔액은 <code>api.aidodo.kr</code>의 라이브 응답에서 읽습니다(읽기 전용, 이 브라우저에서만).</p>
+      <h3 data-i18n="hubLinksH">플랫폼 연결 ① Pro · KAMF — 지금 라이브로 이어져 있는 곳</h3>
+      <p data-i18n="hubLinksP">카드의 상태 줄·배지·잔액은 <code>api.aidodo.kr</code>의 라이브 응답에서 읽습니다(읽기 전용, 이 브라우저에서만). 나머지 6개 플랫폼의 정산 연결은 아래 ②, 12개 플랫폼 전체 그림은 ③에 있습니다.</p>
     </div>
 
     <div class="grid g2 reveal hub-links">
@@ -1231,6 +1231,209 @@
           <a class="btn btn-outline btn-sm" href="#remittance" data-i18n="hubKamfCta2">송금 레일 보기</a>
           <button class="hub-linkbtn" type="button" id="hubKamfRetry" data-i18n="hubRetry">다시 불러오기</button>
         </div>
+      </article>
+    </div>
+
+    <div class="hub-axis-head reveal hub-links-head">
+      <span class="kicker" data-i18n="hubSec2Kicker">PLATFORM LINK · SETTLEMENT</span>
+      <h3 data-i18n="hubSec2H">플랫폼 연결 ② Trade · B2B · BPO · Cloud · AXC · GEO</h3>
+      <p data-i18n="hubSec2P">결제·정산·수수료 구조를 가진 6개 플랫폼입니다. 각각 지금은 시범·설계인지, 법인 후 실결제인지 구분해 적었고 카드에서 해당 정산 안내로 바로 이동합니다.</p>
+      <p class="hub-sec2-note" data-i18n="hubSec2Note">이 6개 카드는 각 플랫폼에 공개된 요금·정산 안내를 정리한 정적 카드입니다(라이브 API 읽기 아님). Pro·KAMF 카드만 <code>api.aidodo.kr</code>의 실제 상태를 읽습니다.</p>
+    </div>
+    <div class="grid g2 reveal hub-links">
+      <article class="card hub-card" id="hubTrade">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">📦</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubTradeKicker">PLATFORM LINK · TRADE</span>
+            <h3 data-i18n="hubTradeH">Trade · 성사 FOB 2~3% 비수탁 정산</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubTradeStage">설계 · 오픈테스트 무료</span>
+        </div>
+        <p data-i18n="hubTradeLead">글로벌 AI 무역장터. 입점·매칭은 무료이고 <b>오픈테스트 기간에는 수수료 0% · 결제 없음</b>입니다. 정식 오픈 시 AI 비서끼리 직접 성사한 거래에만 <b>FOB 2~3%</b>(비수탁)를 적용할 예정입니다. AIDODO는 물품 대금을 수탁·보관하지 않으며 실제 결제는 거래 당사자가 직접 합니다.</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubTradeFee">성사 시 FOB 2~3% (정식 오픈 예정)</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubTradeWhen">성사 시 · 비수탁</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubTradeStage">설계 · 오픈테스트 무료</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://trade.aidodo.kr/#how" target="_blank" rel="noopener">trade.aidodo.kr/#how</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://trade.aidodo.kr/#how" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://trade.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+      <article class="card hub-card" id="hubB2b">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">🚢</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubB2bKicker">PLATFORM LINK · B2B</span>
+            <h3 data-i18n="hubB2bH">B2B · FOB 5~7% 중개 정산</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubB2bStage">설계 · 거래 성사 시</span>
+        </div>
+        <p data-i18n="hubB2bLead">7대 업종 크로스보더 B2B 소싱·중개 데스크. 공급사(제조사·수출사) 부담으로 <b>성사된 거래의 FOB 5~7%</b>(거래별 서면 합의)를 대금 입금·성사 시 정산하는 구조입니다. 바이어 무료 · 착수비·입점비 없음 · <b>비수탁</b>. 해외 인보이스 결제·정산 경로는 Pay와 연결되며 실자금 결제는 법인 후입니다.</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubB2bFee">FOB 5~7% (공급사 부담)</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubB2bWhen">입금·성사 시</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubB2bStage">설계 · 거래 성사 시</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://b2b.aidodo.kr/#fee" target="_blank" rel="noopener">b2b.aidodo.kr/#fee</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://b2b.aidodo.kr/#fee" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://b2b.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+      <article class="card hub-card" id="hubBpo">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">🧑‍💼</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubBpoKicker">PLATFORM LINK · BPO</span>
+            <h3 data-i18n="hubBpoH">BPO · 월정액 · 순마진 50:50 정산</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubBpoStage">설계 · 제안 요율</span>
+        </div>
+        <p data-i18n="hubBpoLead">AI 업무 위탁. <b>트랙 A는 표준 월정액</b>(세팅비 + 월 운영비 + 성사 FOB 5~7%), <b>트랙 B는 순마진 50:50</b> 공동사업형입니다. 국내 고객사는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스로 정산하며 결제·정산 경로는 Pay가 맡습니다. 금액은 범위 확정 전 제안치이고 실결제는 법인 후입니다.</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubBpoFee">트랙 A 월정액 / 트랙 B 순마진 50:50</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubBpoWhen">월 단위 / 성사·입금 시</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubBpoStage">설계 · 제안 요율</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://bpo.aidodo.kr/#tracks" target="_blank" rel="noopener">bpo.aidodo.kr/#tracks</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://bpo.aidodo.kr/#tracks" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+      <article class="card hub-card" id="hubCloud">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">☁️</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubCloudKicker">PLATFORM LINK · CLOUD</span>
+            <h3 data-i18n="hubCloudH">Cloud · 월 구독 정산</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubCloudStage">표준가 확정 · 법인 후 해외 인보이스</span>
+        </div>
+        <p data-i18n="hubCloudLead">AX Cloud 기업용 AI SaaS 업무 인프라. <b>Starter 월 150만 원 · Pro 월 300만 원</b>(각 VAT 별도, 표준가)과 초기 세팅비(300만·500만 원, 1회), 초과 처리 건당 800·600원 구조입니다. 4주 파일럿 500만 원은 정식 전환 시 차감됩니다. 국내는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스로 청구하며 결제·정산 경로는 Pay와 연결됩니다(법인 후).</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubCloudFee">Starter 150만 / Pro 300만 원·월</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubCloudWhen">월 구독 + 초기 세팅비</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubCloudStage">표준가 확정 · 법인 후 해외 인보이스</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://cloud.aidodo.kr/#packages" target="_blank" rel="noopener">cloud.aidodo.kr/#packages</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://cloud.aidodo.kr/#packages" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+      <article class="card hub-card" id="hubAxc">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">🧭</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubAxcKicker">PLATFORM LINK · AXC</span>
+            <h3 data-i18n="hubAxcH">AXC · 진단 상품 정산</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubAxcStage">진단 결제 Live · Pay 미경유</span>
+        </div>
+        <p data-i18n="hubAxcLead">작가 리노의 AX 경영진단. 1단계 4쪽 진단서는 <b>$149</b>를 Gumroad USD 카드 결제로 지금 받고, 2~3단계(40만·80만·150만 원)는 신청서 접수 뒤 세금계산서 발행·선금 50%/잔금 50%로 진행합니다. 해외 법인·바이어 결제·정산 경로는 Pay 안내를 따릅니다(법인 후).</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubAxcFee">$149 Gumroad · 40만/80만/150만 원</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubAxcWhen">진단 즉시 결제 · 신청 후 50/50</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubAxcStage">진단 결제 Live · Pay 미경유</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://axc.aidodo.kr/#pricing" target="_blank" rel="noopener">axc.aidodo.kr/#pricing</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://axc.aidodo.kr/#pricing" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://axc.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+      <article class="card hub-card" id="hubGeo">
+        <div class="hub-card-top">
+          <span class="hub-card-ic" aria-hidden="true">📈</span>
+          <div class="hub-card-tt">
+            <span class="hub-ax-k" data-i18n="hubGeoKicker">PLATFORM LINK · GEO</span>
+            <h3 data-i18n="hubGeoH">GEO · 무료 진단 · 캄프 구독 연계</h3>
+          </div>
+          <span class="hub-badge is-design" data-i18n="hubGeoStage">무료 Live · 유료 연계 설계</span>
+        </div>
+        <p data-i18n="hubGeoLead">AI 검색 기술 진단. 19항목 실측 진단과 AI 6종 인용 시험성적표는 <b>계속 무료(0원)</b>이고 별도 GEO 유료 구독은 판매하지 않습니다. 유료 실제 AI 응대·점수 개선은 <b>KAMF 구독</b>(첫 3개월 무료 파일럿 후 월 29,000원부터)으로 연계되며, 결제·정산은 KAMF·Pay 경로를 따릅니다.</p>
+        <dl class="hub-live">
+          <div><dt data-i18n="hubFeeK">요금 구조</dt><dd data-i18n="hubGeoFee">무료 진단 0원 · 유료는 KAMF 구독 연계</dd></div>
+          <div><dt data-i18n="hubWhenK">정산 시점</dt><dd data-i18n="hubGeoWhen">무료 · 유료는 KAMF 결제</dd></div>
+          <div><dt data-i18n="hubStageK">현재 단계</dt><dd data-i18n="hubGeoStage">무료 Live · 유료 연계 설계</dd></div>
+          <div><dt data-i18n="hubAnchorK">정산 안내</dt><dd><a href="https://geo.aidodo.kr/#plans" target="_blank" rel="noopener">geo.aidodo.kr/#plans</a></dd></div>
+        </dl>
+        <div class="hub-acts">
+          <a class="btn btn-primary btn-sm" href="https://geo.aidodo.kr/#plans" target="_blank" rel="noopener" data-i18n="hubCtaSettle">결제·정산 안내 보기 →</a>
+          <a class="btn btn-outline btn-sm" href="https://geo.aidodo.kr/" target="_blank" rel="noopener" data-i18n="hubCtaPlatform">플랫폼 열기 →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="hub-axis-head reveal hub-links-head">
+      <span class="kicker" data-i18n="hubMatrixKicker">12 PLATFORMS · PAY LINKS</span>
+      <h3 data-i18n="hubMatrixH">AIDODO 12개 플랫폼 — Pay 연결 한눈에</h3>
+      <p data-i18n="hubMatrixP">허브와 서브도메인 11곳, 그리고 Pay 자신까지 12곳의 수수료·정산 구조와 현재 단계입니다. <b>시범/설계</b>는 아직 실자금 결제가 아니고, <b>법인 후 실결제</b>는 법인 설립·파트너 계약 뒤에 열립니다.</p>
+    </div>
+    <div class="hub-matrix reveal" role="list" aria-label="AIDODO 12개 플랫폼 Pay 연결 현황">
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://aidodo.kr/" target="_blank" rel="noopener">aidodo.kr</a><span class="hub-badge is-live" data-i18n="hubM1Stage">허브 Live · 전체 연결</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM1Role">대표 허브 · 통합 계정 · 목적별 입구</p>
+        <p class="hub-mrow-fee" data-i18n="hubM1Fee">결제 없음 (허브)</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://axc.aidodo.kr/#pricing" target="_blank" rel="noopener">AXC</a><span class="hub-badge is-live" data-i18n="hubM2Stage">진단 결제 Live · Pay 미경유</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM2Role">AX 경영진단 · 작가 리노</p>
+        <p class="hub-mrow-fee" data-i18n="hubM2Fee">$149 Gumroad · 40/80/150만 원 신청</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://cloud.aidodo.kr/#packages" target="_blank" rel="noopener">Cloud</a><span class="hub-badge is-design" data-i18n="hubM3Stage">표준가 확정 · 법인 후 실결제</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM3Role">기업용 AI SaaS 업무 인프라</p>
+        <p class="hub-mrow-fee" data-i18n="hubM3Fee">월 150/300만 원 + 세팅비 · 해외 USD 인보이스</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://b2b.aidodo.kr/#fee" target="_blank" rel="noopener">B2B</a><span class="hub-badge is-design" data-i18n="hubM4Stage">설계 · 성사 시</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM4Role">크로스보더 B2B 소싱·중개 데스크</p>
+        <p class="hub-mrow-fee" data-i18n="hubM4Fee">FOB 5~7% (공급사 부담) · 비수탁</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://trade.aidodo.kr/#how" target="_blank" rel="noopener">Trade</a><span class="hub-badge is-design" data-i18n="hubM5Stage">설계 · 오픈테스트 무료</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM5Role">글로벌 AI 무역장터</p>
+        <p class="hub-mrow-fee" data-i18n="hubM5Fee">오픈테스트 0% · 정식 오픈 시 FOB 2~3% (비수탁)</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://bpo.aidodo.kr/#tracks" target="_blank" rel="noopener">BPO</a><span class="hub-badge is-design" data-i18n="hubM6Stage">설계 · 제안 요율</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM6Role">AI 업무 위탁 (9대 업무)</p>
+        <p class="hub-mrow-fee" data-i18n="hubM6Fee">트랙 A 월정액 · 트랙 B 순마진 50:50</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://pro.aidodo.kr/#amMeter" target="_blank" rel="noopener">PRO</a><span class="hub-badge is-pilot" data-i18n="hubM7Stage">시범 Live · 테스트 포인트</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM7Role">전문가 AI 분신 마켓</p>
+        <p class="hub-mrow-fee" data-i18n="hubM7Fee">초당 0.1원 테스트 포인트 · 정산 레일 x402_test_points</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF</a><span class="hub-badge is-pilot" data-i18n="hubM8Stage">접수 Live · 송금 법인 후</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM8Role">매장 디렉토리 · 사장님 AI 매니저</p>
+        <p class="hub-mrow-fee" data-i18n="hubM8Fee">첫 3개월 무료 후 월 29,000원부터 + 송금 복지 접수</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://showcase.aidodo.kr/" target="_blank" rel="noopener">Showcase</a><span class="hub-badge is-design" data-i18n="hubM9Stage">설계 · 로컬 데모</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM9Role">사진·음성 하루 일기 · 판단 기록</p>
+        <p class="hub-mrow-fee" data-i18n="hubM9Fee">포인트 적립·건별 정산 설계 (현재 로컬 데모)</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://geo.aidodo.kr/#plans" target="_blank" rel="noopener">GEO</a><span class="hub-badge is-live" data-i18n="hubM10Stage">무료 Live · 유료 설계</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM10Role">AI 검색 실측 진단</p>
+        <p class="hub-mrow-fee" data-i18n="hubM10Fee">진단 0원 · 유료는 캄프 구독 연계</p>
+      </article>
+      <article class="hub-mrow" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">CS</a><span class="hub-badge is-live" data-i18n="hubM11Stage">무료 Live</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM11Role">통합 AI 고객센터 (도리)</p>
+        <p class="hub-mrow-fee" data-i18n="hubM11Fee">상담·접수 무료 · 결제 없음</p>
+      </article>
+      <article class="hub-mrow is-current" role="listitem">
+        <div class="hub-mrow-top"><a class="hub-mrow-name" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">Pay</a><span class="hub-badge is-current" data-i18n="hubM12Stage">참조 구현·시범 · 실자금 법인 후</span></div>
+        <p class="hub-mrow-role" data-i18n="hubM12Role">비수탁 결제 오케스트레이션 (현재 사이트)</p>
+        <p class="hub-mrow-fee" data-i18n="hubM12Fee">정산 완료 건 0.5% 자사 수수료 (월말 인보이스 · 자금 차감 아님)</p> <span class="hub-mrow-tag" data-i18n="hubMatrixCurrent">현재 사이트</span>
       </article>
     </div>
   </div>

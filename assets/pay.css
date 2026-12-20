@@ -1459,3 +1459,29 @@ body.rail-open #aidodoAccount{display:none;}
   .hub-acts .btn{flex:1 1 auto;justify-content:center;text-align:center;white-space:normal;}
   .hub-links-head{margin-top:28px;}
 }
+
+/* ---------- #payhub 확장 — 플랫폼 연결 카드 ② + 12개 플랫폼 매트릭스 (2026-12-20) ---------- */
+.hub-sec2-note{margin-top:5px;font-size:11.5px;line-height:1.6;color:var(--muted-2);max-width:780px;word-break:keep-all;overflow-wrap:anywhere;}
+.hub-badge.is-live{background:#E7F4F1;color:#0B6157;}
+.hub-badge.is-design{background:#FBF4E6;color:#8A5A12;border:1px solid rgba(176,131,68,.4);}
+.hub-badge.is-pilot{background:#EEF2F7;color:#334155;border:1px solid var(--line);}
+.hub-badge.is-current{background:var(--navy);color:#fff;}
+.hub-card .hub-live a{color:var(--accent);font-weight:750;text-decoration:none;overflow-wrap:anywhere;}
+.hub-card .hub-live a:hover{text-decoration:underline;}
+.hub-matrix{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.hub-mrow{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0;}
+.hub-mrow.is-current{border-color:rgba(176,131,68,.45);background:linear-gradient(160deg,#FBF7F1,#FFFFFF 75%);}
+.hub-mrow-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;}
+.hub-mrow-name{font-size:13.5px;font-weight:800;color:var(--navy);text-decoration:none;}
+a.hub-mrow-name:hover{text-decoration:underline;}
+.hub-mrow-role{margin:5px 0 0;font-size:12px;font-weight:750;color:var(--slate);line-height:1.45;}
+.hub-mrow-fee{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.hub-mrow-tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.04em;}
+@media (max-width:1000px){
+  .hub-matrix{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .hub-mrow{padding:11px 12px;}
+  .hub-card-top{flex-wrap:wrap;}
+  .hub-badge{flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
+}

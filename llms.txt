@@ -107,6 +107,7 @@
 - **입출금 레일 3축 로드맵**: ① 입금 — 국내 PG 충전(법인 설립 후 제휴·연동 예정) + 해외 x402(시범·테스트 · 정산 레일 `x402_test_points` · 국내 직접 크립토 수취 `KR_DIRECT_CRYPTO_BLOCKED`), ② 출금·정산 — 국내 PG 지급대행(법인 후) + 외국인·해외 송금 센트비(SentBe)·한패스(Hanpass)·GME Remit(법인 후 제휴 예정), ③ 비수탁·개인키 0 원칙 유지(`custody:false` · Safe 2-of-3 입금 전용 수금 금고 · AI 출금 0원 · PQC 3중 방어). 계약 완료 파트너는 아직 0곳입니다.
 - **Pro 초당 0.1원 테스트 포인트 연동 카드(`#hubPro`)**: `https://api.aidodo.kr/v1/pro/amateur-meter/config` · `/health` 를 실시간으로 읽어 초당 0.1원(분당 6원·시간당 360원) · 정산 레일 `x402_test_points` · 첫 방문 100.0P·최대 1,000.0P · API 상태(v1.0.0 · 저장 방식 · 지갑·세션 수)를 표시합니다. 브라우저에 테스트 지갑 `walletId`가 있으면(주소 `?walletId=w_…` 또는 localStorage) `GET /v1/pro/amateur-meter/wallet/:walletId` 로 잔액·원장을 읽고, 없으면 데모/안내 상태를 보여 줍니다. `https://pro.aidodo.kr/#amMeter` 바로가기. 실제 금액 청구·이체는 없습니다(테스트 포인트 · `realMoney:false`).
 - **KAMF 외국인 근로자 송금 복지 연동 카드(`#hubKamf`)**: `https://api.aidodo.kr/v1/kamf/pay-welfare/health` 를 실시간으로 읽어 접수 종류(`owner_apply` 사장님 사전 신청 · `worker_interest` 근로자 관심 접수) · 대상(`smb`·`sme`) · 규모 4단계 · 국적 9종 · CS 상담 원장·TRACE 원장 저장소 상태 · 시간당 20건 제한을 표시합니다. `https://kamf.aidodo.kr/my/` 사전 신청 → Pay 송금 레일(`#remittance`) 흐름과 바로가기를 제공합니다. 실제 송금은 법인 설립 후 파트너 제휴부터 열립니다(비수탁).
+- **플랫폼 연결 ② 정산 연결 카드 6개 · ③ 12개 플랫폼 매트릭스(2026-12-20 확장)**: 기존 Pro·KAMF 라이브 카드에 더해 Trade(성사 FOB 2~3% 비수탁) · B2B(FOB 5~7% 공급사 부담) · BPO(트랙 A 월정액 / 트랙 B 순마진 50:50) · Cloud(Starter 150만·Pro 300만 원/월 구독 + 세팅비) · AXC($149 Gumroad · 40/80/150만 원 신청) · GEO(무료 진단 0원 · 유료는 KAMF 구독 연계) 정적 카드를 추가하고, aidodo·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·cs·pay 12개 플랫폼의 수수료·정산 구조와 현재 단계(시범/설계 vs 법인 후 실결제)를 매트릭스로 정리했습니다. 6개 카드는 공개 안내 정리(정적)이며 라이브 API 읽기는 Pro·KAMF 카드만 합니다. 각 카드·매트릭스 행은 해당 플랫폼의 정산 안내 앵커(trade/#how·b2b/#fee·bpo/#tracks·cloud/#packages·axc/#pricing·geo/#plans)로 이동합니다.
 - 두 카드 모두 읽기 전용(GET)이며 서버에 아무것도 쓰지 않고 개인키·토큰을 입력받지 않습니다.
 
 ## 라우팅 (엔진이 강제하는 규칙)
@@ -178,7 +179,7 @@ AIDODO Pay는 고객 자금에서 수수료를 직접 공제하지 않습니다.
 ### AI 에이전트의 1센트 미만 결제(x402)를 지원하나요?
 지원합니다. x402(HTTP 402 표준)는 사람이 매장에서 카드로 내는 결제가 아니라, AI 에이전트가 사람 없이 데이터 조회·검증·API 호출을 할 때 건당 결제하는 레일입니다. Base·Solana USDC로 월 1,000건까지 무료, 이후 건당 $0.001에 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 쓰며, 이 초소액 USDC 레일은 홍콩 법인의 해외 정산 레일에서만 열립니다. 대한민국이 당사자인 거래는 카드·국내 PG·선불 충전 크레딧과 월말 0.5% 정산으로 분기합니다(KR_DIRECT_CRYPTO_BLOCKED).
 
-- 최종 갱신: 2026-12-20c (중앙 입출금·플랫폼 연결 허브 `#payhub` · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연동 · 이전: 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 파트너 레일 · 이전: 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
+- 최종 갱신: 2026-12-20d (중앙 입출금·플랫폼 연결 허브 `#payhub` · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연동 · 이전: 수금 금고 × 12개 플랫폼 지출 버킷 · 통합회원 · 급여·송금 파트너 레일 · 이전: 에이전트 결제 가드레일 콘솔 · PQC 3중 방어 · 비수탁 한도/긴급정지 · 이전: 2026-12-18 FAQ 7문항 절 · hreflang · ?lang= 열기 · llms-full.txt 추가 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크)
 
 ### AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?
 운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.
