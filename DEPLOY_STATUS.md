@@ -1,5 +1,32 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
+
+## 2026-12-20 (4) — 🔗 전 플랫폼 Pay 연결 전수 점검·보강 — `#payhub` 정산 카드 6개 · 12개 플랫폼 매트릭스 (커밋 `b7eafac`)
+
+대표 지시(전 플랫폼 Pay·Trade 연결 전수 점검·보강)에 따라 12개 플랫폼(aidodo.kr·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·cs·pay)의 Pay 연결 상태를 전수 확인하고 양방향 연결을 보강했다. `work/b2b-aidodo-api`는 수정하지 않았다.
+
+- **전수 조사 결과** — 모든 플랫폼의 `href="https://pay.aidodo.kr/"`가 루트만 가리켜 `#payhub` 앵커와 미연결이었고, 프로/캄프 외 플랫폼에는 정산 연결 안내가 없거나 푸터 카드만 있었다. 결제·정산·수수료·가드레일 안내가 있는 6개 플랫폼(Trade·B2B·BPO·Cloud·AXC·GEO)과 나머지(Pro·KAMF·Showcase·CS·aidodo 허브)를 구분해 보강했다.
+- **각 플랫폼 → Pay (`#payhub`)** — HTML/JS의 모든 payable `href`를 `https://pay.aidodo.kr/#payhub`로 일괄 치환하고 결제·정산·수수료 안내 영역에 Pay Hub 링크/안내를 추가:
+  - `trade.aidodo.kr` — `#how` paybox `payLink` href → `#payhub` + `payHubLink` 문단(5개국어 I18N 591키), MY `myPayLink` → `#payhub`.
+  - `b2b.aidodo.kr` — `#fee` `feeBoundary`에 Pay Hub 링크(EN/KO) + 7개 업종 전용관 `feePayHub` 문단(KO/EN) + safety·푸터 → `#payhub`, `build_pages.py` 템플릿 반영.
+  - `bpo.aidodo.kr` — 위탁 정산 안내 `mkGlobal` 링크 → `#payhub` + `payHubNote` callout(EN `oss-en.js`).
+  - `cloud.aidodo.kr` — `#packages` `pkGlobal` 링크 → `#payhub` + `pkPayHub` callout(EN `ax-en.js`), 계정/관리 페이지 링크 → `#payhub`.
+  - `axc.aidodo.kr` — Pay 실행 카드 rc-foot 링크 → `#payhub` + `AIDODO Pay Hub` 링크(ko/en).
+  - `geo.aidodo.kr` — `#plans` 요금 안내에 Pay Hub 링크 + 연결/푸터 → `#payhub`.
+  - `pro.aidodo.kr` — 정산 비교표·약관·실행 링크 → `#payhub` + 약관 `AIDODO Pay Hub` 링크(5개국어 사전 4종).
+  - `kamf.aidodo.kr` — `#pricing` `payHubNote`(월 29,000원 구독 정산 안내, EN/VI/JA/ZH i18n), `#remittance`·`#guardrails` 앵커는 유지.
+  - `showcase.aidodo.kr` — 포인트 정산 `pp-acts` Pay Hub 링크, 푸터 → `#payhub`.
+  - `cs.aidodo.kr` — 요금 FAQ 답변에 Pay Hub 링크, 레일·샘플 → `#payhub`.
+  - `aidodo.kr` — `#fees` Pay 요금 항목 아래 `hsec.payHub` 링크(5개국어), 플랫폼·푸터 링크 → `#payhub`.
+- **Pay `#payhub` → 12개 플랫폼** — 기존 Pro·KAMF 라이브 카드 아래에 **② 정산 연결 카드 6개**(`#hubTrade`·`#hubB2b`·`#hubBpo`·`#hubCloud`·`#hubAxc`·`#hubGeo`)와 **③ 12개 플랫폼 매트릭스**(`.hub-mrow` 12행)를 추가. 각 카드는 요금 구조·정산 시점·현재 단계·해당 정산 앵커(trade/#how·b2b/#fee·bpo/#tracks·cloud/#packages·axc/#pricing·geo/#plans)로 연결되며, **시범/설계 vs 법인 후 실결제** 경계를 정직하게 표기했다. 6개 카드는 공개 안내 요약(정적 카드, 라이브 API 읽기 아님)이고 Pro·KAMF만 라이브 응답을 읽는다고 명시.
+- **i18n·UI** — `pay-en.js` EN 키 86개 추가, `pay.css` `.hub-banner`·`.hub-matrix`·`.hub-mrow`·모바일 배지 줄바꿈 스타일 추가(390 EN 넘침 65px → 0px 수정).
+- **테스트** — `test/payhub.test.js`에 카드 6개·매트릭스 12행·경계 표기 회귀 테스트 추가 → 사이트 **21건** + 엔진 **137건** 전부 통과.
+- **라이브 검증 (2026-12-20)** — 13개 플랫폼 페이지(14개 URL) × 1440×900·390×844 **26/26 OK**: 가로 넘침 0px · 콘솔 오류 0 · 페이지 오류 0 · HTTP 4xx/5xx 0 · Pay Hub 링크 존재(모두 `https://pay.aidodo.kr/#payhub`) · 도착지 `#payhub` 존재(top 80). `pay.aidodo.kr/#payhub` 1440·390 × KO/EN: hub-card 8개·hub-mrow 12개·링크 32개 · Pro `LIVE 0.1원/초`·KAMF `LIVE` · 넘침 0px · 오류 0 · HTTP 4xx/5xx 0.
+- **배포 커밋** — trade `b68111a` · b2b `b037439` · bpo `bbae2a0` · cloud `4043ad4` · axc `686fd6c` · geo `a1add80` · pro `0e881b7` · kamf `322ec4a` · showcase `64a5711` · cs `63a0dc3` · aidodo.kr `56d64de` · pay `b7eafac` → 각 `origin/main` push · GitHub Pages 반영 확인.
+- **스크린샷** — `screenshots/paylinks-20261220/` 40장(플랫폼별 1440/390 × 13 + `#payhub` 1440/390 × KO/EN cards·matrix·view + `live-qa-result.json`·`payhub-live-qa-result.json`).
+- **도도 광장 TRACE** — `POST /v1/dodo/worklog` 201 · **`trace_log_id 393` (TRACE-393)** · 담당 `d10:오태훈` · kind `dev` · 협업 `d7`(결제·정산) · internal.
+- **남은 일(정직한 한계)** — 각 플랫폼 실결제·PG 연동은 법인 후. kamf `payHubNote`는 `#view-about`(요금·도입 뷰) 안에 있어 기본 첫 화면에는 메뉴로 그 뷰를 열면 보인다.
+
 ## 2026-12-20 (3) — 💳 Pay 중앙 입출금 허브 · Pro 초당 0.1원 테스트 포인트 · KAMF 외국인 근로자 송금 복지 연결 (`#payhub` · 커밋 `a059197`)
 
 대표 지시(“페이에 입출금에 대한 그건 거기에 넣어 놓고, 페이가 왔다 갔다 하면서 연결하는 게 좋겠네.” → “그래.”)에 따라 `pay.aidodo.kr`에 **중앙 입출금·플랫폼 연결 허브**를 추가하고 라이브 배포·검증했다. `work/b2b-aidodo-api`는 수정하지 않고 이미 라이브 배포된 API만 읽는다.
