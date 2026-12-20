@@ -1326,13 +1326,13 @@ body.rail-open #aidodoAccount{display:none;}
 .gr-bucket-list{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
 .gr-bucket{padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--soft);min-width:0;transition:border-color .15s,background .15s;}
 .gr-bucket[data-state="frozen"]{border-color:#EBC3BD;background:#FDF2F0;}
-.gr-bk-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-.gr-bk-name{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 auto;}
-.gr-bk-name b{font-size:13.5px;font-weight:780;color:var(--navy);}
-.gr-bk-name code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10.5px;color:var(--muted-2);word-break:break-all;}
+.gr-bk-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;}
+.gr-bk-name{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;}
+.gr-bk-name b{font-size:13.5px;font-weight:780;color:var(--navy);white-space:nowrap;}
+.gr-bk-name code{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10.5px;color:var(--muted-2);}
 .gr-bk-state{font-size:10.8px;font-weight:750;border-radius:999px;padding:2px 8px;background:#E7EDF7;color:var(--navy);}
 .gr-bucket[data-state="frozen"] .gr-bk-state{background:#B42318;color:#fff;}
-.gr-bk-freeze{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:10.8px;font-weight:750;line-height:1.3;}
+.gr-bk-freeze{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:10.8px;font-weight:750;line-height:1.3;white-space:nowrap;}
 .gr-bk-freeze:hover{border-color:#B9C6D8;}
 .gr-bk-freeze[aria-checked="true"]{border-color:#E0A8A0;color:#B42318;background:#fff;}
 .gr-bk-track{position:relative;display:inline-block;width:30px;height:16px;border-radius:999px;background:#CBD5E1;flex:0 0 auto;transition:background .15s;}

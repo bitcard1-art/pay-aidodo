@@ -177,6 +177,7 @@ const T = {
     bkToday: "오늘 {spent} / {limit}",
     bkFreezeAria: "{name} 지출 버킷 긴급정지",
     trBlocked: "차단 — {code} · 에이전트는 수금 금고에서 0원도 출금할 수 없습니다 (출금 한도 $0).",
+    trTry: "에이전트 출금 시도 시뮬레이션",
     trTryAgain: "다시 시도 (에이전트 출금 시도)",
     trIdle: "출금 시도 0건 — 에이전트는 이 금고에서 아무것도 출금할 수 없습니다",
   },
@@ -294,6 +295,7 @@ const T = {
     bkToday: "Today {spent} / {limit}",
     bkFreezeAria: "{name} spend bucket emergency freeze",
     trBlocked: "Blocked — {code} · an agent cannot withdraw even 1 cent from the Treasury (withdrawal limit $0).",
+    trTry: "Simulate an agent withdrawal attempt",
     trTryAgain: "Try again (agent withdrawal attempt)",
     trIdle: "0 withdrawal attempts — an agent can withdraw nothing from this vault",
   },
@@ -715,8 +717,12 @@ function toggleBucketFreeze(key) {
 function renderTreasury() {
   const res = $("grTreasuryResult");
   const btn = $("grTreasuryTry");
-  if (btn) btn.textContent = t("trTryAgain");
+  if (btn) {
+    btn.removeAttribute("data-i18n");
+    btn.textContent = t(state.treasuryLast ? "trTryAgain" : "trTry");
+  }
   if (!res) return;
+  res.removeAttribute("data-i18n");
   if (!state.treasuryLast) {
     res.dataset.state = "idle";
     res.textContent = t("trIdle");
