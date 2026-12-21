@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO Pay — 비수탁 결제·정산 오케스트레이션 (공용 서버 도도 · Dodo)",
-  "description": "AIDODO Pay (pay.aidodo.kr) is non-custodial B2B invoice and payment-orchestration SaaS that routes invoices and payment links through licensed payment and settlement partners (currently a reference implementation / mock stage — no live fund settlement). It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request and aidodo_check_status. 44 tools in total. There is no payment, transfer or settlement execution tool — AIDODO never holds or moves funds, and money and contracts are confirmed by a human. Not a general-purpose AI chatbot.",
-  "description_ko": "pay.aidodo.kr은 인허가 결제·정산 파트너에 인보이스를 연결하는 비수탁 결제 오케스트레이션 SaaS입니다(현재 참조 구현·시범 단계). 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 44개 도구. 결제·이체 실행 도구는 없습니다.",
-  "version": "1.9.1",
+  "description": "AIDODO Pay (pay.aidodo.kr) is non-custodial B2B invoice and payment-orchestration SaaS that routes invoices and payment links through licensed payment and settlement partners (currently a reference implementation / mock stage — no live fund settlement). It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services, aidodo_get_requirements, aidodo_submit_request and aidodo_check_status. 46 tools in total. There is no payment, transfer or settlement execution tool — AIDODO never holds or moves funds, and money and contracts are confirmed by a human. Not a general-purpose AI chatbot.",
+  "description_ko": "pay.aidodo.kr은 인허가 결제·정산 파트너에 인보이스를 연결하는 비수탁 결제 오케스트레이션 SaaS입니다(현재 참조 구현·시범 단계). 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status를 제공합니다. 전체 46개 도구. 결제·이체 실행 도구는 없습니다.",
+  "version": "1.9.3",
   "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
     "2026-07-28",
@@ -66,8 +66,8 @@
     "role_en": "Non-custodial payment and settlement orchestration — routes B2B invoices and payment links to licensed partners; never holds or moves funds."
   },
   "tools": {
-    "count": 44,
-    "countVerifiedAt": "2026-12-21",
+    "count": 46,
+    "countVerifiedAt": "2026-12-22",
     "site_relevant": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -122,10 +122,12 @@
       "axc_get_packages",
       "cloud_get_plans",
       "bpo_list_services",
-      "cs_list_agents"
+      "cs_list_agents",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
-    "readOnly": 29,
-    "write": 15,
+    "readOnly": 30,
+    "write": 16,
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -143,7 +145,8 @@
       "pay": 3,
       "axc": 1,
       "cloud": 1,
-      "cs": 1
+      "cs": 1,
+      "dodo_office": 2
     }
   },
   "authentication": {
@@ -202,7 +205,9 @@
       "kamf_store_upsert",
       "sales_pipeline_summary",
       "sales_draft_opportunity",
-      "company_sales_talk"
+      "company_sales_talk",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "admin_token_tools": [
       "admin_overview"
@@ -253,13 +258,13 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.3 with 46 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 12 delegation-token incl. dodo_worklog_write and dodo_worklog_read, 1 admin).",
     "status": "active",
     "latestPublishedVersion": "1.9.1",
     "latestPublishedAt": "2026-12-21",
-    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
+    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 46 tools - GEO, trade, KAMF, PANC, Job, Pay."
   },
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://pay.aidodo.kr/.well-known/ard.json"
 }
