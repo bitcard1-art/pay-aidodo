@@ -985,5 +985,12 @@ window.PAY_VI = {
   ptR6c1: "SentBe",
   ptR7c1: "Hanpass",
   ptR8c1: "GME Remit",
-  partnerGlobalReview: "Đối tác toàn cầu (đang xem xét)"
+  partnerGlobalReview: "Đối tác toàn cầu (đang xem xét)",
+  salesH: "Kinh doanh chuyên biệt · Bộ phận Thanh toán &amp; Quyết toán",
+  salesLead: "Kinh doanh chuyên biệt tiền tuyến bổ sung 2026-12-21. Tìm kiếm khách hàng chuyển tiền quốc tế, thanh toán phi lưu ký và x402, đưa ra đề xuất đầu tiên và kết nối cuộc họp. Phí, kỳ quyết toán và hợp đồng do trưởng bộ phận → Tổng giám đốc Dohee Go → tuyến phê duyệt PPR của Chủ tịch quyết định.",
+  salesK: "PANC · kinh doanh chuyên biệt · 24 giờ",
+  salesN1: "Kang Ye-rin",
+  salesR1: "Trưởng kinh doanh chuyển tiền quốc tế · thanh toán phi lưu ký (Pay) · x402",
+  salesGo: "Mở danh thiếp PANC ↗",
+  salesDir: "AIDODO danh thiếp AI PANC — 100 thẻ (gồm Chủ tịch · 99 nhân viên AI · 39 kinh doanh chuyên biệt) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">thư mục đầy đủ panc.krsys.net ↗</a>"
 };

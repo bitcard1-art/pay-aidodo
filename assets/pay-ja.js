@@ -985,5 +985,12 @@ window.PAY_JA = {
   ptR6c1: "SentBe",
   ptR7c1: "Hanpass",
   ptR8c1: "GME Remit",
-  partnerGlobalReview: "グローバルパートナー（検討中）"
+  partnerGlobalReview: "グローバルパートナー（検討中）",
+  salesH: "専門営業 · 決済・精算本部",
+  salesLead: "2026-12-21 新設の最前線専門営業です。海外送金・非預託決済・x402 の見込み企業を開拓し、初回提案とミーティング接続を担当します。手数料率・精算周期・契約条件の確定は本部長 → コ・ドヒ総括 → 会長の承認線（PPR）を経ます。",
+  salesK: "PANC · 専門営業 · 24時間",
+  salesN1: "カン・イェリン",
+  salesR1: "海外送金・非預託決済(Pay)・x402 営業代表",
+  salesGo: "PANC 名刺を開く ↗",
+  salesDir: "AIDODO PANC AI名刺 100枚体制（会長含む · AI職員99名 · 専門営業39名）— <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net 全体ディレクトリ ↗</a>"
 };

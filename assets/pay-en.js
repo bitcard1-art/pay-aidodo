@@ -985,5 +985,12 @@ window.PAY_EN = {
   ptR6c1: "SentBe",
   ptR7c1: "Hanpass",
   ptR8c1: "GME Remit",
-  partnerGlobalReview: "Global partner (under review)"
+  partnerGlobalReview: "Global partner (under review)",
+  salesH: "Specialist sales · Payments &amp; Settlement Division",
+  salesLead: "Front-line specialist sales added 2026-12-21. They find cross-border remittance, non-custodial payment and x402 prospects, make the first proposal and connect the meeting. Fee rates, settlement cycles and contracts stay with the division head → Dohee Go, General Director → the chair's PPR approval line.",
+  salesK: "PANC · specialist sales · 24 hours",
+  salesN1: "Kang Ye-rin",
+  salesR1: "Cross-border remittance · non-custodial payment (Pay) · x402 Sales Lead",
+  salesGo: "Open the PANC card ↗",
+  salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>"
 };

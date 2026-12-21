@@ -985,5 +985,12 @@ window.PAY_ZH = {
   ptR6c1: "SentBe",
   ptR7c1: "Hanpass",
   ptR8c1: "GME Remit",
-  partnerGlobalReview: "全球合作夥伴（審核中）"
+  partnerGlobalReview: "全球合作夥伴（審核中）",
+  salesH: "专业销售 · 支付·结算本部",
+  salesLead: "2026-12-21 新增的前线专业销售。负责开拓海外汇款、非托管支付和 x402 客户，进行首次提案并连接会议。费率、结算周期和合同条件的确定须经本部长 → 高多熙总括 → 会长审批线（PPR）。",
+  salesK: "PANC · 专业销售 · 24小时",
+  salesN1: "姜艺琳",
+  salesR1: "海外汇款 · 非托管支付(Pay) · x402 销售代表",
+  salesGo: "打开 PANC 名片 ↗",
+  salesDir: "AIDODO PANC AI 名片 100 张体制（含会长 · 99 名 AI 员工 · 39 名专业销售）— <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net 完整目录 ↗</a>"
 };
