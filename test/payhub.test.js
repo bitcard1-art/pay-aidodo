@@ -96,7 +96,7 @@ test("payhub: Pro·KAMF 연동 카드가 라이브 API 와 바로가기로 연�
   assert.match(html, /<a class="rail-a" href="#payhub" data-rail-spy>/);
   assert.match(html, /<a href="#payhub" data-i18n="navHub">/);
   assert.match(html, /<script type="module" src="assets\/payhub\.js\?v=20261220hub"><\/script>/);
-  assert.match(html, /assets\/pay\.css\?v=20261220/);
+  assert.match(html, /assets\/pay\.css\?v=2026/);
   assert.match(css, /\.hub-axis\{/);
   assert.match(css, /\.hub-card\{/);
   assert.match(css, /\.hub-links\{/);

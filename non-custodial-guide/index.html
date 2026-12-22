@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비수탁 B2B 정산 가이드 — 외국인 근로자 급여 사전 신청 · 다통화 체크리스트 | AIDODO Pay</title>
+<meta name="description" content="비수탁 B2B 정산 가이드. AIDODO Pay는 인보이스·지급지시·증빙·정산 상태 기록만 맡고 자금은 인가 사업자·은행 계좌 간 직접 이동합니다. 직접 송금·환전·판매·대금 보관 없음. 현재 시범·설계 단계, 계약 완료 파트너 0곳(Airwallex 계약 대기, 센트비·한패스·GME Remit 협의 예정 후보). 외국인 근로자 급여·정산 사전 신청(KAMF MY), USD·JPY·VND·EUR 체크리스트, 에스크로 없이 대금 흐름 관리, 전자금융업·외국환 법률 검토 선행.">
+<meta name="author" content="Youngdo Lee · KRSYS Inc.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pay.aidodo.kr/non-custodial-guide/">
+<link rel="alternate" hreflang="ko" href="https://pay.aidodo.kr/non-custodial-guide/">
+<link rel="alternate" hreflang="x-default" href="https://pay.aidodo.kr/non-custodial-guide/">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIDODO Pay">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="비수탁 B2B 정산 가이드 — 외국인 근로자 급여 사전 신청 · 다통화 체크리스트">
+<meta property="og:description" content="플랫폼은 인보이스·지급지시·증빙·정산 상태 기록만, 자금은 인가 사업자·은행 계좌 간 직접 이동. 계약 완료 파트너 0곳 · 시범·설계 단계 · 실자금 결제 불가. 직접 송금·환전·대금 보관 없음.">
+<meta property="og:url" content="https://pay.aidodo.kr/non-custodial-guide/">
+<meta property="og:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://pay.aidodo.kr/non-custodial-guide/#webpage",
+"url": "https://pay.aidodo.kr/non-custodial-guide/",
+"name": "비수탁 B2B 정산 가이드 — 외국인 근로자 급여 사전 신청 · 다통화 체크리스트",
+"inLanguage": "ko-KR",
+"datePublished": "2026-12-22",
+"dateModified": "2026-12-22",
+"isPartOf": {"@type": "WebSite", "name": "AIDODO Pay", "url": "https://pay.aidodo.kr/"},
+"publisher": {"@type": "Organization", "name": "주식회사 케이알시스", "alternateName": ["KRSYS Inc."], "url": "https://www.krsys.net"}
+},
+{
+"@type": "FAQPage",
+"@id": "https://pay.aidodo.kr/non-custodial-guide/#faq",
+"mainEntity": [
+{"@type": "Question", "name": "비수탁 B2B 정산이란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "플랫폼은 인보이스·지급지시·증빙·정산 상태 기록만 맡고, 자금은 인가 사업자·은행 계좌 간에 직접 이동하는 구조입니다. AIDODO는 자금을 보관·송금·환전하지 않습니다."}},
+{"@type": "Question", "name": "지금 실제로 송금·정산이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 시범·설계 단계로 계약 완료 파트너 0곳입니다. Airwallex 계약 대기, 센트비·한패스·GME Remit 협의 예정 후보. 이번 달 실제 송금은 거래 외국환은행 또는 인가 송금사 이용입니다."}},
+{"@type": "Question", "name": "0.5% 이용료는 어떻게 청구되나요?", "acceptedAnswer": {"@type": "Answer", "text": "정산 완료 건 기준으로 월말에 별도 인보이스로 청구하도록 설계된 SaaS 이용료입니다. 고객 자금에서 차감하지 않으며, 파트너 비용·환전 비용은 별도입니다."}},
+{"@type": "Question", "name": "외국인 근로자 급여·정산 사전 신청은 어디서 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "KAMF MY(kamf.aidodo.kr/my)에서 기업·소상공인 사전 신청과 근로자 관심 접수를 받습니다. 급여는 근로기준법에 따라 회사가 근로자 본인 국내 계좌로 전액 직접 지급하고 임금명세서를 교부하며, 본국 송금은 근로자 본인이 분리합니다."}},
+{"@type": "Question", "name": "수취 계좌에 1억 VND가 입금되려면 한국에서 총 몇 원을 내야 하는가? 같은 견적은 어떻게 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 시각·같은 실수령액 기준으로 묻습니다. 청구 통화와 도착 통화를 구분하고, OUR/SHA/BEN 수수료 부담 주체와 환율 스프레드·중개은행 수수료 포함 여부를 확인합니다."}},
+{"@type": "Question", "name": "에스크로 없이 대금 흐름을 관리하려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "L/C·D/P·D/A·T/T 분할·한국무역보험공사 수출보험을 비교합니다. D/P는 지급 보증이 아닙니다. 인보이스 번호를 키로 요청→처리 중→입금 확인을 기록하고, 멱등 처리·실패·반환·부분입금 분리, 환불·계좌 변경은 사람 승인으로 처리합니다."}},
+{"@type": "Question", "name": "Airwallex 한국 법인 연동은 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "자사 수취와 멀티고객 플랫폼 계약을 구분해야 하며, 임베디드 금융 글로벌 자금 관리 페이지상 한국 법인 제한 여부를 사전 확인해야 합니다. 현재 계약 대기입니다."}},
+{"@type": "Question", "name": "지급지시 중계만 해도 등록 대상이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지급지시 중계만으로도 전자금융업·외국환 등록 대상이 될 수 있어 법률 검토 선행이 필요합니다. 외환·세무 판단은 거래 외국환은행·세무사 확인이 필요합니다."}}
+]
+}
+]
+}
+</script>
+<style>
+:root{--n:#0F172A;--n2:#16223B;--n3:#1E2C47;--ink:#0B1220;--sl:#334155;--mu:#5C6A7E;--ln:#E3E8EF;--ln2:#EEF2F7;--sf:#F5F8FB;--ac:#1D4ED8;--gd:#B08344;--gd2:#C99A55;--max:1040px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--ac)}
+h1,h2,h3,h4{margin:0;line-height:1.26;font-weight:750}
+p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.wrap-table{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:#fff}
+.ref-band{background:#FFF4DC;border-bottom:1px solid #EFD9A8;color:#5A400B}
+.ref-band .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:10px 22px;max-width:var(--max);margin:0 auto;font-size:13px;line-height:1.6}
+.ref-band b{color:#442E06;font-weight:800}
+.badge-ref{display:inline-block;background:#5A400B;color:#FFF4DC;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.site-header{position:sticky;top:0;z-index:50;background:#fffffff2;border-bottom:1px solid var(--ln)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:0 0 auto;white-space:nowrap}
+.brand img{height:24px;width:auto}
+.brand span{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:14px;color:var(--n);font-weight:800}
+.brand i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mu);text-transform:uppercase}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:600;color:var(--sl);padding:7px 10px;border-radius:8px;white-space:nowrap}
+.nav-links a.cta{background:var(--n);color:#fff}
+.hero{background:var(--n);color:#E6EBF2;padding:44px 0 36px}
+.eyebrow{display:block;font-size:12px;font-weight:700;color:var(--gd2);margin-bottom:12px}
+.hero h1{font-size:clamp(27px,4.4vw,44px);line-height:1.22;color:#fff;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gd2)}
+.hero .lead{margin-top:16px;max-width:780px;font-size:15.5px;line-height:1.78;color:#C9D4E3}
+.hero .lead strong{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;background:#ffffff14;border:1px solid #ffffff33;color:#E6EBF2;font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:999px}
+.chip.warn{background:#c99a5529;border-color:#c99a5580;color:#F3D9AE}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{text-decoration:none;font-size:13px;font-weight:650;color:#fff;background:#ffffff1a;border:1px solid #ffffff2e;padding:7px 12px;border-radius:10px}
+.sec{padding:44px 0;border-bottom:1px solid var(--ln2)}
+.sec.soft{background:var(--sf)}
+.kicker{display:block;font-size:12px;font-weight:800;color:var(--gd);margin-bottom:8px}
+.sec h2{font-size:clamp(22px,2.8vw,30px);color:var(--n)}
+.sec h2 .num{color:var(--gd);margin-right:8px}
+.sec .sub{margin-top:12px;font-size:15px;color:var(--mu);max-width:820px}
+.sec h3{font-size:17.5px;color:var(--n);margin-bottom:6px}
+.sec h4{font-size:15px;color:var(--n);margin-bottom:4px}
+.mt{margin-top:22px}.mt-s{margin-top:12px}.note{font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px}
+.card p,.card li{font-size:14.5px;color:var(--sl)}
+.card .k{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:4px}
+.callout{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--gd);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--sl)}
+.callout b{color:var(--n)}
+.callout.warn{background:#FBF4E6;border-color:#EFD9A8;border-left-color:#B08344;color:#5A400B}
+.callout.warn b{color:#442E06}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ln2);color:var(--sl);white-space:nowrap}
+.badge.wait{background:#FFF4DC;color:#7A4F06}
+.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
+.tbl th,.tbl td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln2);line-height:1.62}
+.tbl th{background:var(--sf);font-size:12.5px;font-weight:800;color:var(--sl)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child,.tbl th:first-child{white-space:nowrap;font-weight:700;color:var(--n)}
+.tbl td{color:var(--sl)}
+.tbl-small{min-width:0}
+.tbl-small td:first-child,.tbl-small th:first-child{white-space:normal}
+.check{display:grid;gap:10px;counter-reset:ck}
+.check li{position:relative;padding:12px 14px 12px 46px;background:#fff;border:1px solid var(--ln);border-radius:11px;font-size:14.5px;color:var(--sl);line-height:1.66}
+.check li::before{counter-increment:ck;content:counter(ck);position:absolute;left:13px;top:12px;width:23px;height:23px;border-radius:50%;background:var(--n);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.check li b{color:var(--n)}
+.dots li{position:relative;padding-left:16px;font-size:14.5px;color:var(--sl);line-height:1.7;margin-top:6px}
+.dots li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gd)}
+.dots li b{color:var(--n)}
+.quote{margin:18px 0;padding:16px 18px;background:var(--n);color:#fff;border-radius:12px}
+.quote p{font-size:17px;font-weight:750;line-height:1.5}
+.quote span{display:block;margin-top:6px;font-size:12.5px;color:#C9D4E3;font-weight:500}
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--ln);border-radius:11px;padding:0 16px}
+.faq summary{cursor:pointer;padding:13px 0;font-size:15px;font-weight:750;color:var(--n);list-style:none;display:flex;gap:9px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:0 0 auto;color:var(--gd);font-weight:800}
+.faq details[open] summary{border-bottom:1px solid var(--ln2)}
+.faq .a{padding:11px 0 14px;font-size:14.5px;color:var(--sl);line-height:1.72}
+.foot{background:var(--n);color:#C9D4E3;padding:28px 0 32px;font-size:12.5px;line-height:1.78}
+.foot b{color:#fff}
+.foot a{color:#E6EBF2}
+.foot .flinks{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.foot .disc{margin-top:12px;padding-top:12px;border-top:1px solid var(--n3);color:#9FB0C6}
+@media (max-width:620px){.container,.nav,.ref-band .in{padding-left:16px;padding-right:16px}.nav-links a:not(.cta){display:none}.g2,.g4{grid-template-columns:1fr}.sec{padding:34px 0}.hero{padding:34px 0 30px}.hero .lead{font-size:14.5px}.tbl{min-width:560px}.card{padding:15px}}
+</style>
+</head>
+<body>
+
+<div class="ref-band" role="note" aria-label="현재 가동 상태">
+<div class="in">
+<span class="badge-ref">참조 구현 · 시범/설계 단계</span>
+<b>계약 완료 파트너 0곳 · 현재 실자금 결제·정산 불가</b>
+<span>AIDODO는 자금을 보관·송금·환전하지 않습니다. 이번 달 실제 송금은 거래 외국환은행 또는 인가 송금사 이용.</span>
+</div>
+</div>
+
+<header class="site-header">
+<div class="nav">
+<a class="brand" href="https://pay.aidodo.kr/" aria-label="AIDODO Pay 홈">
+<img src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269">
+<span><b>AIDODO PAY</b><i>Non-custodial guide</i></span>
+</a>
+<nav class="nav-links" aria-label="보조 메뉴">
+<a href="#non-custodial">비수탁</a>
+<a href="#workers">근로자</a>
+<a href="#currencies">다통화</a>
+<a href="#escrow">에스크로</a>
+<a href="#legal">안전선</a>
+<a class="cta" href="https://pay.aidodo.kr/#inquiry">도입 문의</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="heroTitle">
+<div class="container">
+<span class="eyebrow">AIDODO Pay · 비수탁 B2B 정산 가이드 · 2026-12-22</span>
+<h1 id="heroTitle">비수탁 B2B 정산 —<br>돈은 보관하지 않고,<br><em>인보이스·지급지시·증빙·상태</em>만 기록합니다</h1>
+<p class="lead">AIDODO Pay는 <strong>인보이스·지급지시·증빙·정산 상태 기록만</strong> 맡고, <strong>자금은 인가 사업자·은행 계좌 간에 직접 이동</strong>하는 비수탁 B2B 정산 SaaS입니다. 직접 송금·환전·판매·대금 보관은 하지 않습니다. <strong>이번 달 실제 송금은 거래 외국환은행 또는 인가 송금사 이용</strong>입니다.</p>
+<div class="chips" aria-label="핵심 상태">
+<span class="chip warn">계약 완료 파트너 0곳</span>
+<span class="chip">0.5% = 정산 완료 건 월말 별도 청구</span>
+<span class="chip">파트너 비용·환전 비용 별도</span>
+<span class="chip">시범·설계 단계 · 실자금 결제 불가</span>
+<span class="chip">한국 법인 단일(설립 추진)</span>
+</div>
+<nav class="toc" aria-label="이 페이지 목차">
+<a href="#non-custodial">1. 비수탁</a>
+<a href="#workers">2. 외국인 근로자</a>
+<a href="#currencies">3. 다통화</a>
+<a href="#escrow">4. 에스크로·Airwallex</a>
+<a href="#legal">5. 안전선</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</section>
+
+<section class="sec" id="non-custodial" aria-labelledby="s1Title">
+<div class="container">
+<span class="kicker">01 · 비수탁 B2B 정산</span>
+<h2 id="s1Title"><span class="num">1.</span>다중통화 계좌 보관형과 무엇이 다른가</h2>
+<p class="sub">비수탁 B2B 정산은 돈을 플랫폼 계좌에 넣어 두지 않습니다. 플랫폼은 <b>인보이스·지급지시·증빙·정산 상태 기록</b>만 맡고, 자금은 <b>인가 사업자·은행 계좌 간 직접 이동</b>합니다. AIDODO 명의 고객 자금 계좌는 없습니다.</p>
+
+<div class="wrap-table mt" role="region" aria-label="비수탁 B2B 정산 비교" tabindex="0">
+<table class="tbl">
+<thead>
+<tr><th>항목</th><th>다중통화 계좌 보관형 (Airwallex·WorldFirst·Payoneer·XTransfer 등)</th><th>AIDODO Pay 비수탁 B2B 정산</th></tr>
+</thead>
+<tbody>
+<tr><td>돈이 어디에 있나</td><td>플랫폼이 개설한 다중통화 계좌·지갑에 자금을 보관</td><td><b>인가 사업자·은행 계좌 간 직접 이동.</b> AIDODO 명의의 고객 자금 계좌 없음</td></tr>
+<tr><td>플랫폼이 맡는 일</td><td>계좌 개설, 보관, 환전, 송금</td><td><b>인보이스, 지급지시, 증빙, 정산 상태 기록</b></td></tr>
+<tr><td>수수료 구조</td><td>계좌·환전·송금 이용료</td><td><b>0.5%</b> — 정산 완료 건 기준 <b>월말 별도 청구</b> 설계된 SaaS 이용료. 파트너 비용·환전 비용 별도</td></tr>
+<tr><td>현재 단계</td><td>—</td><td><span class="badge wait">시범·설계 단계</span> <span class="badge">계약 완료 파트너 0곳</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout mt">
+<b>하지 않는 일</b>: 직접 송금·환전·판매·대금 보관 절대 없음. 흐름은 인보이스 → 지급지시 → 인가 사업자·은행 계좌에서 직접 이체 → 증빙 → 입금 확인입니다.
+</div>
+
+<div class="callout mt-s">
+<b>0.5% 이용료의 범위</b> — 정산 완료 건에만 붙고 고객 자금에서 차감하지 않으며, 월말 <b>별도 인보이스</b>로 청구하도록 설계된 AIDODO의 SaaS 이용료입니다. <b>파트너 비용</b>·<b>환전 비용</b>은 별도이며 0.5%는 총비용이 아닙니다(부가세 별도).
+</div>
+
+<h3 class="mt" id="partners">파트너 상태 — 계약 완료 파트너 0곳</h3>
+<p class="sub mt-s">2026-12-22 기준 · 계약을 마친 파트너가 없는 경로는 실자금 결제·정산이 가동되지 않습니다(시범·설계 단계).</p>
+<div class="wrap-table mt-s" role="region" aria-label="파트너 상태 표" tabindex="0">
+<table class="tbl tbl-small">
+<thead><tr><th>구분</th><th>대상</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>해외 수취 · 글로벌 정산</td><td>Airwallex (한국 법인 또는 글로벌 수취 레일)</td><td><span class="badge wait">계약 대기</span></td></tr>
+<tr><td>글로벌 급여 · 해외 송금</td><td>센트비(SentBe) · 한패스(Hanpass) · GME Remit</td><td><span class="badge wait">제휴 협의 예정 후보</span></td></tr>
+<tr><td>국내 · 해외 레일</td><td>국내 은행 계좌이체·세금계산서 · 국내 카드 PG(선택) · 외국환은행 T/T</td><td><span class="badge wait">예정 · 연동 대기</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="sec soft" id="workers" aria-labelledby="s2Title">
+<div class="container">
+<span class="kicker">02 · 외국인 근로자 급여·정산</span>
+<h2 id="s2Title"><span class="num">2.</span>외국인 근로자 급여·정산 사전 신청 (KAMF MY + AIDODO Pay)</h2>
+<p class="sub">한국에서 일하는 외국인 근로자의 급여·본국 송금을 위해 <b>기업·소상공인 사전 신청</b>과 <b>근로자 관심 접수</b>를 받습니다. 지금은 사전 신청 단계이며 실제 송금·정산은 파트너 계약 후 가동됩니다. AIDODO는 급여 지급 대행·대금 보관·직접 송금을 하지 않습니다.</p>
+
+<div class="grid g2 mt">
+<article class="card">
+<span class="k">기업 · 소상공인</span>
+<h3>사전 신청</h3>
+<p>사장님(기업·매장 관리자) 로그인 후 외국인 근로자 급여·본국 송금 복지 <b>사전 신청</b>을 남깁니다.</p>
+<p class="mt-s"><a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener"><b>KAMF MY에서 사전 신청 →</b></a></p>
+</article>
+<article class="card">
+<span class="k">근로자</span>
+<h3>관심 접수</h3>
+<p>직원·근로자가 복지 안내를 보고 <b>관심</b>을 남기거나 본국 가족 초대 링크를 복사합니다. 역할에 맞춰 열립니다.</p>
+<p class="mt-s"><a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener"><b>KAMF MY에서 관심 접수 →</b></a> · <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">KAMF 안내</a></p>
+</article>
+</div>
+
+<div class="callout warn mt">
+<b>근로기준법 본인 직접 전액 지급 원칙</b> — 급여는 회사가 <b>근로자 본인 국내 계좌로 전액 직접 지급</b>하고 <b>임금명세서</b>를 교부합니다. <b>본국 송금은 급여와 분리</b>해 근로자 본인이 결정·이용합니다. 가족에게 회사가 직접 송금하거나, 송금 수수료를 급여에서 일괄 공제하지 않습니다.
+</div>
+
+<h3 class="mt">증빙 정합 체크리스트 — 근로계약서 → 급여대장 → 명세서 → 이체확인증 → 원천징수</h3>
+<ol class="check mt-s">
+<li><b>근로계약서</b> — 임금·지급일·소정근로시간 명시, 근로자 이해 확인.</li>
+<li><b>급여대장</b> — 직원별 지급일·총액·공제 내역 기록.</li>
+<li><b>임금명세서</b> — 지급일·임금 구성·공제 내역을 근로자에게 교부.</li>
+<li><b>이체확인증</b> — 회사 → 근로자 본인 국내 계좌, 예금주·계좌 일치 확인.</li>
+<li><b>원천징수</b> — 원천세 신고·납부·지급명세서와 급여대장·이체확인증 금액 대조.</li>
+</ol>
+<p class="sub mt-s note">운영 주체는 주식회사 케이알시스(KRSYS Inc.) · 외환·세무 판단은 거래은행·세무사 확인 필요.</p>
+</div>
+</section>
+
+<section class="sec" id="currencies" aria-labelledby="s3Title">
+<div class="container">
+<span class="kicker">03 · 다통화 정산</span>
+<h2 id="s3Title"><span class="num">3.</span>USD · JPY · VND · EUR 다통화 정산 전 체크리스트</h2>
+<p class="sub">통화마다 확인할 것이 다릅니다. 견적은 <b>같은 시각·같은 실수령액</b>을 기준으로 비교해야 합니다.</p>
+
+<div class="quote" role="figure" aria-label="견적 질문 예시">
+<p>“수취 계좌에 1억 VND가 입금되려면 한국에서 총 몇 원을 내야 하는가?”</p>
+<span>같은 시각·같은 실수령액 견적 질문 예시 — 환율 시점, OUR/SHA/BEN, 중개은행·수취은행 수수료 포함 여부에 따라 답이 달라집니다.</span>
+</div>
+
+<ol class="check">
+<li><b>누가 / 누구에게 / 왜</b> — 지급인·수취인·계약(인보이스 번호)을 먼저 적습니다.</li>
+<li><b>청구 통화 vs 도착 통화</b> — 청구 통화(예: USD)와 도착 통화(예: VND·KRW)를 구분합니다. 환전은 경로에 따라 별도 비용.</li>
+<li><b>같은 시각 · 같은 실수령액 견적</b> — 위 예시처럼 <b>1억 VND</b> 실수령액 기준으로 같은 시각에 묻고, 환율 스프레드·중개은행·수취은행 수수료 포함 여부를 확인합니다.</li>
+<li><b>OUR / SHA / BEN</b> — 송금수수료 부담 주체를 명시합니다. OUR(송금인)·SHA(공동)·BEN(수취인 부담), 방식은 은행·송금사 약관 확인.</li>
+<li><b>제3자 지급 주의</b> — 계약 당사자와 실제 지급인·수취인이 다르면 명의 불일치·대리 지급을 서면 확인.</li>
+<li><b>수취 계좌 변경 시 유선 재확인</b> — 이메일·메신저만으로 바꾸지 말고 <b>기존에 알고 있던 전화번호</b>로 재확인.</li>
+<li><b>인보이스 번호 기준 월말 대조</b> — 인보이스 번호를 키로 요청→처리 중→입금 확인을 대조, 부분입금·환불·반환은 별도 행으로 분리.</li>
+</ol>
+
+<div class="grid g4 mt">
+<article class="card"><span class="k">USD</span><h4>미국 달러</h4><p>송금 통화와 도착 통화, 중개은행 수수료, OUR/SHA/BEN 부담 주체를 확인합니다.</p></article>
+<article class="card"><span class="k">JPY</span><h4>일본 엔</h4><p>엔화 송금·수취 시 BEN(수취인 부담) 여부와 수취은행 수수료를 확인합니다.</p></article>
+<article class="card"><span class="k">VND</span><h4>베트남 동</h4><p><b>1억 VND</b> 실수령액 역산 견적, 베트남 현지 은행·현장 수령 가능 여부를 확인합니다.</p></article>
+<article class="card"><span class="k">EUR</span><h4>유로</h4><p>SEPA와 SWIFT 구분, IBAN 예금주 명의가 수취인과 일치하는지 확인합니다.</p></article>
+</div>
+<p class="sub mt-s note">통화 예시는 점검 항목이며 환율·수수료를 약속하지 않습니다. 외환·세무 판단은 거래은행·세무사 확인 필요.</p>
+</div>
+</section>
+
+<section class="sec soft" id="escrow" aria-labelledby="s4Title">
+<div class="container">
+<span class="kicker">04 · 에스크로 없이 & Airwallex</span>
+<h2 id="s4Title"><span class="num">4.</span>에스크로 없이 대금 흐름 관리 &amp; Airwallex 한국 법인 연동 기준</h2>
+<p class="sub">AIDODO는 에스크로·대금 보관을 하지 않습니다. 대신 결제 조건을 비교하고, <b>인보이스 번호 기준 상태 기록</b>으로 대금 흐름을 남깁니다.</p>
+
+<div class="wrap-table mt" role="region" aria-label="에스크로 없는 결제 조건 비교" tabindex="0">
+<table class="tbl">
+<thead><tr><th>수단</th><th>구조</th><th>보증 여부 · 주의점</th></tr></thead>
+<tbody>
+<tr><td>L/C (신용장)</td><td>은행이 조건 충족 시 지급을 약속</td><td>은행 신용 보증 — 비용·서류 부담이 큼</td></tr>
+<tr><td>D/P</td><td>수입자가 대금 지급 시 서류 인도</td><td><b>D/P는 지급 보증이 아닙니다</b> — 미지급 시 서류만 인도되지 않으며 은행이 대금을 보증하지 않음</td></tr>
+<tr><td>D/A</td><td>수입자가 어음 인수 시 서류 인도</td><td>인수만으로 대금 회수가 보장되지 않음 — 연불·신용 위험</td></tr>
+<tr><td>T/T 분할</td><td>계약금·중도금·잔금 분리 송금</td><td>잔금은 입금 확인 후 선적·인도 조건을 문서로 합의</td></tr>
+<tr><td>수출보험 (한국무역보험공사)</td><td>수출 대금 미회수 위험을 보험·보증으로 관리</td><td>사전 가입·한도·면책 확인(약관)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="grid g2 mt">
+<article class="card">
+<h3>Airwallex 한국 법인 연동 기준</h3>
+<ul class="dots">
+<li><b>계약 구분</b>: 자사 수취(자사 명의 계좌로 들어오는 대금)와 멀티고객 플랫폼(고객사를 대신해 받는 계약)은 다른 계약입니다.</li>
+<li><b>사전 확인</b>: <b>임베디드 금융 글로벌 자금 관리 페이지상 한국 법인 제한 여부 사전 확인 필요</b>.</li>
+<li><b>현재 상태</b>: Airwallex 계약 대기 — 한국 법인 설립 추진 중(12월 30일 세무사 미팅 예정).</li>
+</ul>
+</article>
+<article class="card">
+<h3>인보이스 번호 기반 상태 기록</h3>
+<ul class="dots">
+<li><b>상태</b>: 요청 → 처리 중 → 입금 확인</li>
+<li><b>멱등성</b>: 같은 웹훅·이벤트가 여러 번 와도 한 번만 처리</li>
+<li><b>실패 · 반환 · 부분입금</b>: 각각 별도 상태로 분리</li>
+<li><b>환불 · 계좌 변경</b>: 자동 실행하지 않고 <b>사람 승인</b> · TRACE 해시 체인 기록</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="legal" aria-labelledby="s5Title">
+<div class="container">
+<span class="kicker">05 · 법률 · 세무 안전선</span>
+<h2 id="s5Title"><span class="num">5.</span>등록·세무 판단보다 법률 검토가 먼저입니다</h2>
+<div class="callout warn mt">
+<b>“지급지시 중계만으로도 전자금융업·외국환 등록 대상이 될 수 있어 법률 검토 선행.”</b>
+</div>
+<ul class="dots mt">
+<li>AIDODO는 가상자산사업자(VASP)·<b>전자금융업</b>자(PG)·외국환업자가 아닙니다.</li>
+<li>직접 송금·환전·판매·대금 보관 절대 없음 — 자금은 인가 사업자·은행 계좌 간 직접 이동합니다.</li>
+<li>외환·세무 판단은 <b>거래 외국환은행·세무사 확인</b>이 필요합니다. 이 페이지는 법률·세무 자문이 아닙니다.</li>
+<li>운영 주체: <b>주식회사 케이알시스(KRSYS Inc.)</b> · 대표이사·의장 이영도 · 사업자등록번호 214-87-82859 · 경기도 용인특례시 기흥구 한보라2로 47-70 · 02-1544-7668 · cs@krsys.net · 주식회사 AIDODO는 아직 설립 전(한국 법인 설립 추진 중 · 12월 30일 세무사 미팅 예정).</li>
+</ul>
+</div>
+</section>
+
+<section class="sec soft" id="faq" aria-labelledby="s6Title">
+<div class="container">
+<span class="kicker">FAQ</span>
+<h2 id="s6Title"><span class="num">6.</span>자주 묻는 질문</h2>
+<div class="faq mt">
+<details open>
+<summary>비수탁 B2B 정산이란 무엇인가요?</summary>
+<p class="a">플랫폼은 인보이스·지급지시·증빙·정산 상태 기록만 맡고, 자금은 인가 사업자·은행 계좌 간에 직접 이동하는 구조입니다. AIDODO는 자금을 보관·송금·환전하지 않습니다.</p>
+</details>
+<details>
+<summary>지금 실제로 송금·정산이 되나요?</summary>
+<p class="a">아니요. 시범·설계 단계로 <b>계약 완료 파트너 0곳</b>입니다. Airwallex 계약 대기, 센트비·한패스·GME Remit 협의 예정 후보. 이번 달 실제 송금은 거래 외국환은행 또는 인가 송금사 이용입니다.</p>
+</details>
+<details>
+<summary>0.5% 이용료는 어떻게 청구되나요?</summary>
+<p class="a">정산 완료 건 기준으로 월말에 별도 인보이스로 청구하도록 설계된 SaaS 이용료입니다. 고객 자금에서 차감하지 않으며, 파트너 비용·환전 비용은 별도입니다.</p>
+</details>
+<details>
+<summary>외국인 근로자 급여·정산 사전 신청은 어디서 하나요?</summary>
+<p class="a">KAMF MY(<a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">kamf.aidodo.kr/my</a>)에서 기업·소상공인 사전 신청과 근로자 관심 접수를 받습니다. 급여는 근로기준법에 따라 회사가 <b>근로자 본인 국내 계좌로 전액 직접 지급</b>하고 임금명세서를 교부하며, 본국 송금은 근로자 본인이 분리합니다.</p>
+</details>
+<details>
+<summary>“수취 계좌에 1억 VND가 입금되려면 한국에서 총 몇 원을 내야 하는가?” 같은 견적은 어떻게 비교하나요?</summary>
+<p class="a">같은 시각·같은 실수령액 기준으로 묻습니다. 청구 통화와 도착 통화를 구분하고, OUR/SHA/BEN 수수료 부담 주체와 환율 스프레드·중개은행 수수료 포함 여부를 확인합니다.</p>
+</details>
+<details>
+<summary>에스크로 없이 대금 흐름을 관리하려면 어떻게 하나요?</summary>
+<p class="a">L/C·D/P·D/A·T/T 분할·한국무역보험공사 수출보험을 비교합니다. <b>D/P는 지급 보증이 아닙니다.</b> 인보이스 번호를 키로 요청→처리 중→입금 확인을 기록하고, 멱등 처리·실패·반환·부분입금 분리, 환불·계좌 변경은 사람 승인으로 처리합니다.</p>
+</details>
+<details>
+<summary>Airwallex 한국 법인 연동은 가능한가요?</summary>
+<p class="a">자사 수취와 멀티고객 플랫폼 계약을 구분해야 하며, 임베디드 금융 글로벌 자금 관리 페이지상 한국 법인 제한 여부를 사전 확인해야 합니다. 현재 계약 대기입니다.</p>
+</details>
+<details>
+<summary>지급지시 중계만 해도 등록 대상이 되나요?</summary>
+<p class="a">지급지시 중계만으로도 전자금융업·외국환 등록 대상이 될 수 있어 법률 검토 선행이 필요합니다. 외환·세무 판단은 거래 외국환은행·세무사 확인이 필요합니다.</p>
+</details>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer class="foot">
+<div class="container">
+<p><b>운영 주체</b> 주식회사 케이알시스 (KRSYS Inc., <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+<p>경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 02-1544-7668 · 문의 cs@krsys.net · <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener">판크 명함(결제·정산 본부)</a></p>
+<div class="flinks">
+<a href="https://pay.aidodo.kr/">AIDODO Pay</a>
+<a href="https://pay.aidodo.kr/terms.html">이용약관</a>
+<a href="https://pay.aidodo.kr/privacy.html">개인정보처리방침</a>
+<a href="https://kamf.aidodo.kr/my/">KAMF MY</a>
+<a href="https://www.krsys.net">krsys.net ↗</a>
+</div>
+<p style="margin-top:10px">최종 갱신: 2026-12-22 · © 2026 KRSYS Inc.</p>
+<p class="disc">AIDODO Pay는 케이알시스(KRSYS Inc.)의 비수탁 B2B 정산 SaaS입니다. VASP·전자금융업자(PG)·외국환업자가 아니며 고객 자금을 수취·보관·환전·송금하지 않습니다. 현재는 참조 구현(시범·설계) 단계로 계약 완료 파트너 0곳이며 실자금 결제·정산이 가동되지 않습니다. 요율은 제안·추정치이며 최종 수수료는 인가 파트너 계약으로 확정됩니다. 법률·세무 자문이 아닙니다.</p>
+</div>
+</footer>
+</body>
+</html>
