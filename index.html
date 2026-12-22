@@ -4,8 +4,8 @@
 <link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AIDODO Pay — 참조 구현(비수탁 B2B 결제 오케스트레이션) · pay.aidodo.kr</title>
-<meta name="description" content="AIDODO Pay는 참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 파트너 계약 완료 후 실자금 결제가 가동되며 현재는 실자금 결제가 불가합니다(시범·Mock). 0.5%는 AIDODO 자사 오케스트레이션 수수료이며 PG·카드사·해외송금 등 파트너 실비는 별도입니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 인보이스 하나로 국내 원화(국내 은행 법인계좌 직접 계좌이체·가상계좌/펌뱅킹·전자세금계산서, 카드 자동결제가 필요한 경로만 국내 PG 선택)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T·인허가 파트너 법정화폐 정산)을 설계합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 시범(x402_test_points)으로만 표시하며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다. AIDODO는 VASP·PG·외국환업자가 아닙니다.">
+<title>해외 송금 지원 · 외국인 근로자 급여 — AIDODO Pay (참조 구현 · 비수탁 B2B 결제) · pay.aidodo.kr</title>
+<meta name="description" content="해외 송금 지원 · 외국인 근로자 급여 — 사전 신청만 받습니다. AIDODO Pay는 참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 SaaS입니다. 파트너 계약 완료 후 실자금 결제가 가동되며 현재는 실자금 결제가 불가합니다(시범·Mock). 0.5%는 AIDODO 자사 오케스트레이션 수수료이며 PG·카드사·해외송금 등 파트너 실비는 별도입니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 인보이스 하나로 국내 원화(국내 은행 법인계좌 직접 계좌이체·가상계좌/펌뱅킹·전자세금계산서, 카드 자동결제가 필요한 경로만 국내 PG 선택)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T·인허가 파트너 법정화폐 정산)을 설계합니다. AI 에이전트 초소액 결제(x402·Circle Nanopayments)는 시범(x402_test_points)으로만 표시하며, 대한민국이 당사자인 거래의 스테이블코인 직접 수취는 제공하지 않습니다. AIDODO는 VASP·PG·외국환업자가 아닙니다.">
 <meta name="author" content="Youngdo Lee · KRSYS Inc.">
 <meta name="robots" content="index,follow">
 <meta name="naver-site-verification" content="7618b8295ae3a8ad110deaa44a405bb46076ee88" />
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="AIDODO Pay">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="AIDODO Pay — 비수탁 B2B 결제 오케스트레이션">
-<meta property="og:description" content="참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 — 인보이스 하나로 국내 원화(전자세금계산서·국내 은행 법인계좌 직접 계좌이체)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T) 경로를 설계합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제이며, 한국 AIDODO 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. 파트너 계약 완료 후 실자금 결제 가동(현재 실자금 결제 불가). AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
+<meta property="og:title" content="해외 송금 지원 · 외국인 근로자 급여 — AIDODO Pay (참조 구현 · 비수탁 B2B 결제)">
+<meta property="og:description" content="해외 송금 지원 · 외국인 근로자 급여 — 사전 신청만 받습니다. 참조 구현 단계의 비수탁 B2B 결제 오케스트레이션 — 인보이스 하나로 국내 원화(전자세금계산서·국내 은행 법인계좌 직접 계좌이체)와 해외 수취·글로벌 정산(Airwallex·외국환은행 T/T) 경로를 설계합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제이며, 한국 AIDODO 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. 파트너 계약 완료 후 실자금 결제 가동(현재 실자금 결제 불가). AIDODO는 VASP·PG·외국환업자가 아니며 자금을 보관하지 않습니다.">
 <meta property="og:url" content="https://pay.aidodo.kr/">
 <meta property="og:image" content="https://pay.aidodo.kr/assets/og-pay.jpg">
 <meta property="og:image:width" content="1200">
@@ -2523,6 +2523,7 @@ intent.entity;     // "KR"</code></pre>
 <section class="aidodo-official" lang="ko" aria-label="AIDODO 공식 정보 · 운영 법인" style="max-width:1120px;width:100%;margin:18px auto 0;padding:14px 16px;border-top:1px solid rgba(120,130,150,.28);font-size:11.5px;line-height:1.75;color:#5C6A7E;word-break:keep-all;overflow-wrap:anywhere;text-align:left;box-sizing:border-box">
   <p style="margin:0 0 7px" data-off="org"><b>운영 법인</b> 주식회사 케이알시스 (KRSYS Inc., <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 (Youngdo Lee, 작가 리노) · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668 (02-1544-7668) · 문의 cs@<a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a></p>
   <p style="margin:0" data-off="note">AIDODO Pay — 정산 완료 건 기준 이용료 0.5% + 파트너 원가 별도 · 현재는 참조 구현(시범) · 비수탁: AIDODO는 고객의 자금을 수취·보관하지 않습니다.</p>
+  <p style="margin:7px 0 0" data-org-link="1"><a href="https://aidodo.kr/org/" target="_blank" rel="noopener">AIDODO 전체 276명 조직도 (50개국 · 필터형) →</a></p>
 </section>
 <script>
 /* AIDODO 공통 푸터 — 운영 법인 + 이 사이트 한 줄 안내 (다국어). 페이지 언어(<html lang>)에 맞춰 바뀝니다. */
