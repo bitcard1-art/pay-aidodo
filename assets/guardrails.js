@@ -116,12 +116,12 @@ const T = {
       PQC_APPROVAL_REQUIRED:
         "PQC 2차 승인(ML-DSA / FALCON)이 없어 차단했습니다. 양자내성 서명 검증을 붙여야 서명 요청을 만듭니다.",
       PLATFORM_FREEZE:
-        "{platform} 지출 버킷이 긴급 정지 상태라 차단했습니다. 이 플랫폼만 잠겼고 나머지 12개 도메인과 수금 금고는 별도 버킷으로 분리되어 있습니다.",
+        "{platform} 지출 한도이 긴급 정지 상태라 차단했습니다. 이 플랫폼만 잠겼고 나머지 12개 도메인과 수금 금고는 별도 지출 한도으로 분리되어 있습니다.",
       PLATFORM_DAILY_LIMIT_EXCEEDED:
-        "{platform} 지출 버킷 오늘 누적 {pSpentToday} + 이번 결제 {amount} > 플랫폼 일일 한도 {pDailyLimit}. 이 플랫폼 버킷만 차단됩니다.",
+        "{platform} 지출 한도 오늘 누적 {pSpentToday} + 이번 결제 {amount} > 플랫폼 일일 한도 {pDailyLimit}. 이 플랫폼 지출 한도만 차단됩니다.",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED:
-        "{platform} 지출 버킷 이번 달 누적 {pSpentMonth} + 이번 결제 {amount} > 플랫폼 월간 한도 {pMonthlyLimit}. 이 플랫폼 버킷만 차단됩니다.",
-      PLATFORM_UNKNOWN: "알 수 없는 플랫폼 지출 버킷입니다({platform}).",
+        "{platform} 지출 한도 이번 달 누적 {pSpentMonth} + 이번 결제 {amount} > 플랫폼 월간 한도 {pMonthlyLimit}. 이 플랫폼 지출 한도만 차단됩니다.",
+      PLATFORM_UNKNOWN: "알 수 없는 플랫폼 지출 한도입니다({platform}).",
     },
     checkNames: {
       PRIVATE_KEY_SHAPED_VALUE: "개인키 모양 거부",
@@ -137,7 +137,7 @@ const T = {
       DAILY_LIMIT_EXCEEDED: "일일 한도",
       MONTHLY_LIMIT_EXCEEDED: "월간 한도",
       PQC_APPROVAL_REQUIRED: "PQC 2차 승인",
-      PLATFORM_UNKNOWN: "플랫폼 버킷",
+      PLATFORM_UNKNOWN: "플랫폼 지출 한도",
       PLATFORM_FREEZE: "플랫폼 긴급정지",
       PLATFORM_DAILY_LIMIT_EXCEEDED: "플랫폼 일일 한도",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED: "플랫폼 월간 한도",
@@ -160,7 +160,7 @@ const T = {
     memberLoadingSub: "Google OAuth 세션을 확인하고 있습니다.",
     memberGuestTitle: "AIDODO 통합회원 — Google 로그인",
     memberGuestSub:
-      "비로그인 상태에서도 아래 가드레일 시뮬레이터는 그대로 동작합니다. Google 로그인(AIDODO 통합회원)하면 회원 프로필·권한이 여기에 표시됩니다.",
+      "비로그인 상태에서도 아래 안전장치 시뮬레이터는 그대로 동작합니다. Google 로그인(AIDODO 통합회원)하면 회원 프로필·권한이 여기에 표시됩니다.",
     memberName: "{name} 님",
     memberGoogle: "Google OAuth 세션 확인됨 · AIDODO 통합회원",
     memberLogin: "Google로 로그인",
@@ -181,7 +181,7 @@ const T = {
     bkFreezeWord: "긴급정지",
     bkDailyL: "일일 한도",
     bkToday: "오늘 {spent} / {limit}",
-    bkFreezeAria: "{name} 지출 버킷 긴급정지",
+    bkFreezeAria: "{name} 지출 한도 긴급정지",
     trBlocked: "차단 — {code} · 정책 엔진이 수금 금고의 에이전트 출금 요청을 차단했습니다 (출금 한도 $0).",
     trTry: "에이전트 출금 시도 시뮬레이션",
     trTryAgain: "다시 시도 (에이전트 출금 시도)",
@@ -234,12 +234,12 @@ const T = {
       PQC_APPROVAL_REQUIRED:
         "Blocked: the PQC secondary approval (ML-DSA / FALCON) is missing. A post-quantum signature verification is required before a signing request is made.",
       PLATFORM_FREEZE:
-        "Blocked: the {platform} spend bucket is emergency-frozen. Only this platform is locked — the other 12 domains and the Treasury are separated into their own buckets.",
+        "Blocked: the {platform} spending limit is emergency-frozen. Only this platform is locked — the other 12 domains and the Treasury are separated into their own spending limits.",
       PLATFORM_DAILY_LIMIT_EXCEEDED:
-        "{platform} bucket today {pSpentToday} + this payment {amount} > platform daily limit {pDailyLimit}. Only this platform bucket is blocked.",
+        "{platform} spending limit today {pSpentToday} + this payment {amount} > platform daily limit {pDailyLimit}. Only this platform spending limit is blocked.",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED:
-        "{platform} bucket this month {pSpentMonth} + this payment {amount} > platform monthly limit {pMonthlyLimit}. Only this platform bucket is blocked.",
-      PLATFORM_UNKNOWN: "Unknown platform spend bucket ({platform}).",
+        "{platform} spending limit this month {pSpentMonth} + this payment {amount} > platform monthly limit {pMonthlyLimit}. Only this platform spending limit is blocked.",
+      PLATFORM_UNKNOWN: "Unknown platform spending limit ({platform}).",
     },
     checkNames: {
       PRIVATE_KEY_SHAPED_VALUE: "Private-key shape",
@@ -255,7 +255,7 @@ const T = {
       DAILY_LIMIT_EXCEEDED: "Daily limit",
       MONTHLY_LIMIT_EXCEEDED: "Monthly limit",
       PQC_APPROVAL_REQUIRED: "PQC second approval",
-      PLATFORM_UNKNOWN: "Platform bucket",
+      PLATFORM_UNKNOWN: "Platform spending limit",
       PLATFORM_FREEZE: "Platform emergency freeze",
       PLATFORM_DAILY_LIMIT_EXCEEDED: "Platform daily limit",
       PLATFORM_MONTHLY_LIMIT_EXCEEDED: "Platform monthly limit",
@@ -278,7 +278,7 @@ const T = {
     memberLoadingSub: "Checking the Google OAuth session.",
     memberGuestTitle: "AIDODO account — sign in with Google",
     memberGuestSub:
-      "The guardrail simulator below works without signing in. Sign in with Google (AIDODO account) to see your profile and roles here.",
+      "The safeguard simulator below works without signing in. Sign in with Google (AIDODO account) to see your profile and roles here.",
     memberName: "{name}",
     memberGoogle: "Google OAuth session verified · AIDODO account",
     memberLogin: "Sign in with Google",
@@ -299,7 +299,7 @@ const T = {
     bkFreezeWord: "Freeze",
     bkDailyL: "Daily limit",
     bkToday: "Today {spent} / {limit}",
-    bkFreezeAria: "{name} spend bucket emergency freeze",
+    bkFreezeAria: "{name} spending limit emergency freeze",
     trBlocked: "Blocked — {code} · the policy engine blocked the agent's Treasury withdrawal request (withdrawal limit $0).",
     trTry: "Simulate an agent withdrawal attempt",
     trTryAgain: "Try again (agent withdrawal attempt)",
@@ -344,10 +344,10 @@ const T = {
       "INVALID_NONCE": "委任署名 nonce の形式が正しくありません。",
       "PRIVATE_KEY_SHAPED_VALUE": "秘密鍵の形（0x + 64桁）の値は受け付けません。",
       "PQC_APPROVAL_REQUIRED": "PQC 2次承認（ML-DSA / FALCON）がないためブロックしました。耐量子署名の検証を付けて初めて署名リクエストを作成します。",
-      "PLATFORM_FREEZE": "{platform} の支出バケットが緊急停止中のためブロックしました。このプラットフォームのみロックされ、残り 11 プラットフォームと回収金庫は別バケットに分離されています。",
-      "PLATFORM_DAILY_LIMIT_EXCEEDED": "{platform} 支出バケットの本日累計 {pSpentToday} + 今回の決済 {amount} > プラットフォーム日次上限 {pDailyLimit}。このプラットフォームバケットのみブロックされます。",
-      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "{platform} 支出バケットの今月累計 {pSpentMonth} + 今回の決済 {amount} > プラットフォーム月次上限 {pMonthlyLimit}。このプラットフォームバケットのみブロックされます。",
-      "PLATFORM_UNKNOWN": "不明なプラットフォーム支出バケットです（{platform}）。"
+      "PLATFORM_FREEZE": "{platform} の支出上限が緊急停止中のためブロックしました。このプラットフォームのみロックされ、残り 11 プラットフォームと回収金庫は別上限に分離されています。",
+      "PLATFORM_DAILY_LIMIT_EXCEEDED": "{platform} 支出上限の本日累計 {pSpentToday} + 今回の決済 {amount} > プラットフォーム日次上限 {pDailyLimit}。このプラットフォーム上限のみブロックされます。",
+      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "{platform} 支出上限の今月累計 {pSpentMonth} + 今回の決済 {amount} > プラットフォーム月次上限 {pMonthlyLimit}。このプラットフォーム上限のみブロックされます。",
+      "PLATFORM_UNKNOWN": "不明なプラットフォーム支出上限です（{platform}）。"
     },
     "checkNames": {
       "PRIVATE_KEY_SHAPED_VALUE": "秘密鍵の形を拒否",
@@ -363,7 +363,7 @@ const T = {
       "DAILY_LIMIT_EXCEEDED": "日次上限",
       "MONTHLY_LIMIT_EXCEEDED": "月次上限",
       "PQC_APPROVAL_REQUIRED": "PQC 2次承認",
-      "PLATFORM_UNKNOWN": "プラットフォームバケット",
+      "PLATFORM_UNKNOWN": "プラットフォーム上限",
       "PLATFORM_FREEZE": "プラットフォーム緊急停止",
       "PLATFORM_DAILY_LIMIT_EXCEEDED": "プラットフォーム日次上限",
       "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "プラットフォーム月次上限",
@@ -406,7 +406,7 @@ const T = {
     "bkFreezeWord": "緊急停止",
     "bkDailyL": "日次上限",
     "bkToday": "本日 {spent} / {limit}",
-    "bkFreezeAria": "{name} 支出バケット緊急停止",
+    "bkFreezeAria": "{name} 支出上限緊急停止",
     "trBlocked": "ブロック — {code} · ポリシーエンジンが回収金庫のエージェント出金リクエストを遮断しました（出金上限 $0）。",
     "trTry": "エージェント出金試行をシミュレーション",
     "trTryAgain": "再試行（エージェント出金試行）",
@@ -451,10 +451,10 @@ const T = {
       "INVALID_NONCE": "委託簽署 nonce 格式不正確。",
       "PRIVATE_KEY_SHAPED_VALUE": "不接受私鑰形狀（0x + 64 碼）的值。",
       "PQC_APPROVAL_REQUIRED": "因缺少 PQC 二次核准（ML-DSA / FALCON）而被阻擋。須附加抗量子簽章驗證才會建立簽署請求。",
-      "PLATFORM_FREEZE": "{platform} 支出桶處於緊急停止狀態而被阻擋。僅此平台被鎖定，其餘 12 個網域與收款金庫則分離為各自獨立的桶。",
-      "PLATFORM_DAILY_LIMIT_EXCEEDED": "{platform} 支出桶今日累計 {pSpentToday} + 本次付款 {amount} > 平台每日上限 {pDailyLimit}。僅阻擋此平台桶。",
-      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "{platform} 支出桶本月累計 {pSpentMonth} + 本次付款 {amount} > 平台每月上限 {pMonthlyLimit}。僅阻擋此平台桶。",
-      "PLATFORM_UNKNOWN": "未知的平台支出桶（{platform}）。"
+      "PLATFORM_FREEZE": "{platform} 支出上限處於緊急停止狀態而被阻擋。僅此平台被鎖定，其餘 12 個網域與收款金庫則分離為各自獨立的上限。",
+      "PLATFORM_DAILY_LIMIT_EXCEEDED": "{platform} 支出上限今日累計 {pSpentToday} + 本次付款 {amount} > 平台每日上限 {pDailyLimit}。僅阻擋此平台支出上限。",
+      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "{platform} 支出上限本月累計 {pSpentMonth} + 本次付款 {amount} > 平台每月上限 {pMonthlyLimit}。僅阻擋此平台支出上限。",
+      "PLATFORM_UNKNOWN": "未知的平台支出上限（{platform}）。"
     },
     "checkNames": {
       "PRIVATE_KEY_SHAPED_VALUE": "拒絕私鑰形狀",
@@ -470,7 +470,7 @@ const T = {
       "DAILY_LIMIT_EXCEEDED": "每日上限",
       "MONTHLY_LIMIT_EXCEEDED": "每月上限",
       "PQC_APPROVAL_REQUIRED": "PQC 二次核准",
-      "PLATFORM_UNKNOWN": "平台桶",
+      "PLATFORM_UNKNOWN": "平台支出上限",
       "PLATFORM_FREEZE": "平台緊急停止",
       "PLATFORM_DAILY_LIMIT_EXCEEDED": "平台每日上限",
       "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "平台每月上限",
@@ -513,7 +513,7 @@ const T = {
     "bkFreezeWord": "緊急停止",
     "bkDailyL": "每日上限",
     "bkToday": "今日 {spent} / {limit}",
-    "bkFreezeAria": "{name} 支出桶緊急停止",
+    "bkFreezeAria": "{name} 支出上限緊急停止",
     "trBlocked": "阻擋 — {code} · 政策引擎已遮斷代理向收款金庫的出金請求（出金上限 $0）。",
     "trTry": "模擬代理出金嘗試",
     "trTryAgain": "再試一次（代理出金嘗試）",
@@ -558,9 +558,9 @@ const T = {
       "INVALID_NONCE": "Nonce chữ ký ủy quyền không hợp lệ.",
       "PRIVATE_KEY_SHAPED_VALUE": "Không chấp nhận giá trị có dạng khóa riêng tư (0x + 64 ký tự).",
       "PQC_APPROVAL_REQUIRED": "Bị chặn vì thiếu phê duyệt cấp 2 PQC (ML-DSA / FALCON). Cần xác minh chữ ký hậu lượng tử mới tạo yêu cầu ký.",
-      "PLATFORM_FREEZE": "Bị chặn vì ngân sách chi tiêu của {platform} đang đóng băng khẩn cấp. Chỉ nền tảng này bị khóa; 12 tên miền còn lại và két thu tiền được tách thành ngân sách riêng.",
-      "PLATFORM_DAILY_LIMIT_EXCEEDED": "Ngân sách {platform} hôm nay {pSpentToday} + khoản này {amount} > hạn mức ngày của nền tảng {pDailyLimit}. Chỉ ngân sách nền tảng này bị chặn.",
-      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "Ngân sách {platform} tháng này {pSpentMonth} + khoản này {amount} > hạn mức tháng của nền tảng {pMonthlyLimit}. Chỉ ngân sách nền tảng này bị chặn.",
+      "PLATFORM_FREEZE": "Bị chặn vì hạn mức chi tiêu của {platform} đang đóng băng khẩn cấp. Chỉ nền tảng này bị khóa; 12 tên miền còn lại và két thu tiền được tách thành hạn mức riêng.",
+      "PLATFORM_DAILY_LIMIT_EXCEEDED": "Ngân sách {platform} hôm nay {pSpentToday} + khoản này {amount} > hạn mức ngày của nền tảng {pDailyLimit}. Chỉ hạn mức nền tảng này bị chặn.",
+      "PLATFORM_MONTHLY_LIMIT_EXCEEDED": "Ngân sách {platform} tháng này {pSpentMonth} + khoản này {amount} > hạn mức tháng của nền tảng {pMonthlyLimit}. Chỉ hạn mức nền tảng này bị chặn.",
       "PLATFORM_UNKNOWN": "Ngân sách chi tiêu nền tảng không xác định ({platform})."
     },
     "checkNames": {
@@ -599,7 +599,7 @@ const T = {
     "memberLoadingTitle": "Đang kiểm tra tài khoản AIDODO…",
     "memberLoadingSub": "Đang kiểm tra phiên Google OAuth.",
     "memberGuestTitle": "Tài khoản AIDODO — đăng nhập Google",
-    "memberGuestSub": "Trình mô phỏng guardrail bên dưới vẫn hoạt động khi chưa đăng nhập. Đăng nhập Google (tài khoản AIDODO) để xem hồ sơ và quyền tại đây.",
+    "memberGuestSub": "Trình mô phỏng cơ chế an toàn bên dưới vẫn hoạt động khi chưa đăng nhập. Đăng nhập Google (tài khoản AIDODO) để xem hồ sơ và quyền tại đây.",
     "memberName": "{name}",
     "memberGoogle": "Đã xác minh phiên Google OAuth · tài khoản AIDODO",
     "memberLogin": "Đăng nhập bằng Google",
@@ -620,7 +620,7 @@ const T = {
     "bkFreezeWord": "Đóng băng",
     "bkDailyL": "Hạn mức ngày",
     "bkToday": "Hôm nay {spent} / {limit}",
-    "bkFreezeAria": "Đóng băng khẩn cấp ngân sách {name}",
+    "bkFreezeAria": "Đóng băng khẩn cấp hạn mức {name}",
     "trBlocked": "Bị chặn — {code} · chính sách đã chặn yêu cầu rút tiền của agent từ két thu tiền (hạn mức rút $0).",
     "trTry": "Mô phỏng agent thử rút tiền",
     "trTryAgain": "Thử lại (agent thử rút tiền)",

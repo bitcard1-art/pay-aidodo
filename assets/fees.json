@@ -6,8 +6,8 @@
     "bps": 50,
     "ratePct": 0.5,
     "billing": "monthly_invoice",
-    "labelKo": "AIDODO 오케스트레이션 SaaS 이용료",
-    "labelEn": "AIDODO orchestration SaaS fee",
+    "labelKo": "AIDODO 결제 경로 자동 연결 SaaS 이용료",
+    "labelEn": "AIDODO payment routing SaaS fee",
     "basisKo": "정산 완료 건 기준 · 월말 인보이스 별도 청구",
     "basisEn": "Per settled transaction · invoiced monthly, separately from partner fees"
   },
