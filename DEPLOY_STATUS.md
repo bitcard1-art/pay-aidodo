@@ -1,6 +1,21 @@
 # AIDODO Pay — pay.aidodo.kr 구축·배포 기록 (2026-12-11)
 
 
+## 2026-12-22 (1) — 📘 `/non-custodial-guide/` 비수탁 B2B 정산 가이드 신설·배포 (커밋 `e77a126`)
+
+`work/agents/shared/pay-improvements-20261222.md` 정본을 바탕으로 경량 정적 페이지 **`https://pay.aidodo.kr/non-custodial-guide/`**(실행 JS 0개 · `<script>`는 `application/ld+json` WebPage+FAQPage만 · **33,821 bytes**)를 신설하고 홈 히어로·☰ 서랍·#plain·푸터, `sitemap.xml`, `llms.txt`, `llms-full.txt`에 연결해 라이브 배포·검증했다.
+
+- **① 비수탁 B2B 정산**: 플랫폼은 인보이스·지급지시·증빙·정산 상태 기록만, 자금은 인가 사업자·은행 계좌 간 직접 이동(다중통화 계좌 보관형과 비교표). 0.5% = 정산 완료 건 기준 월말 별도 청구 설계된 SaaS 이용료(파트너 비용·환전 비용 별도). **시범·설계 단계 · 계약 완료 파트너 0곳**(Airwallex 계약 대기, 센트비·한패스·GME Remit 제휴 협의 예정 후보). **직접 송금·환전·판매·대금 보관 절대 없음** — "이번 달 실제 송금은 거래 외국환은행 또는 인가 송금사 이용".
+- **② 외국인 근로자 급여·정산 사전 신청(KAMF MY + AIDODO Pay)**: 기업·소상공인 사전 신청·근로자 관심 접수 → https://kamf.aidodo.kr/my/. **근로기준법 본인 직접 전액 지급 원칙**(급여=회사→본인 국내 계좌 + 임금명세서, 본국 송금=근로자 본인 분리, 가족 직접 송금·수수료 일괄 공제 금지) + 증빙 정합 체크리스트(근로계약서→급여대장→명세서→이체확인증→원천징수).
+- **③ USD·JPY·VND·EUR 다통화 정산 전 체크리스트**: 누가/누구에게/왜, 청구 통화 vs 도착 통화, 같은 시각·같은 실수령액 견적 질문 예시 "수취 계좌에 1억 VND가 입금되려면 한국에서 총 몇 원을 내야 하는가?", OUR/SHA/BEN, 제3자 지급 주의, 수취 계좌 변경 시 기존 전화번호 재확인, 인보이스 번호 기준 월말 대조.
+- **④ 에스크로 없이 대금 흐름 관리 & Airwallex 한국 법인 연동 기준**: L/C·D/P·D/A·T/T 분할·한국무역보험공사 수출보험 비교(**D/P는 지급 보증 아님**). 자사 수취 vs 멀티고객 플랫폼 계약 구분, **임베디드 금융 글로벌 자금 관리 페이지상 한국 법인 제한 여부 사전 확인 필요**. 인보이스 번호 기반 상태 기록(요청→처리 중→입금 확인·멱등성·실패/반환/부분입금 분리·환불/계좌 변경 사람 승인·TRACE).
+- **⑤ 법률·세무 안전선**: "지급지시 중계만으로도 전자금융업·외국환 등록 대상이 될 수 있어 법률 검토 선행." 외환·세무 판단은 거래 외국환은행·세무사 확인 필요. 운영 주체: 주식회사 케이알시스(KRSYS Inc.).
+- **i18n·연결**: 홈 `btnGuide`(히어로)·`railGuide/railGuideS`(☰ 서랍)·`guideCta`(#plain)·`navGuide`(푸터) 4개 키를 ko/en/ja/zh/vi 5개국어에 추가, 사전 스크립트 버전 `?v=20261222guide` 갱신. `sitemap.xml`에 URL(lastmod 2026-12-22, priority 0.8) 추가.
+- **테스트**: `test/non-custodial-guide.test.js` 신설(6건) + 기존 `test/payhub.test.js`의 pay.css 버전 정규식 stale 수정 → 사이트 **34/34** · 엔진 **137/137** 통과.
+- **라이브 검증**: `https://pay.aidodo.kr/non-custodial-guide/` HTTP 200 · 33,821 bytes · 실행 JS 0개 · canonical · `dateModified: 2026-12-22` · 필수 키워드 8종 검출. AI 4봇(`GPTBot`·`ClaudeBot`·`PerplexityBot`·`OAI-SearchBot`) 모두 HTTP 200 + 키워드 8종 검출. Playwright 라이브 390×844·1280×800: 콘솔·페이지 오류 0, 가로 넘침 0px, 8개 FAQ·이미지 로드 확인. 홈 히어로 가이드 버튼·서랍·푸터 링크 노출(ko/en/ja/zh/vi, 넘침 0).
+- **스크린샷**: `downloads/pay-non-custodial-guide-390.png`(필수) · `downloads/pay-non-custodial-guide-1280.png` · `qa/guide-live-result.json` · `qa/guide-live-390-full.png`.
+- **남은 일(정직한 한계)**: 파트너 실계약·Airwallex 한국 법인 연동은 기존 일정(한국 법인 설립·12월 30일 세무사 미팅) 후. 가이드 페이지는 한국어 단일 정적 페이지이며, 본문 3개 표는 모바일에서 표 내부 가로 스크롤(페이지 가로 넘침 0px).
+
 ## 2026-12-20 (5) — 🇰🇷 Pay 한국 법인 단일 + Airwallex·국내 은행 직접 계좌이체 중심 개편 (커밋 `94a4292`)
 
 대표님 지시(홍콩 법인 미설립 — 국내에서 지금 할 수 있는 한국 법인 단일 + Airwallex 사용)에 따라 `pay.aidodo.kr`(`work/pay-aidodo`)의 법인·파트너 안내를 **한국 법인 단일 체제**로 개편해 라이브 배포·검증했다. 다른 repo는 수정하지 않았다.
