@@ -871,3 +871,59 @@ function renderTracePayStatus() {
 
 if (langSelect) langSelect.addEventListener("change", () => renderTracePayStatus());
 loadTracePayStatus();
+
+/* ---------- 접힘(details) 안 앵커로 이동하면 먼저 펼치고 스크롤 (2026-12-24) ----------
+   #plain·#x402·#payhub·#guardrails·#legal·#engine·#settle·#platforms 는
+   하단 「AI·개발자용 안내 보기」 안으로 옮겨졌다. 레일·푸터·딥링크로 들어와도 열리게 한다. */
+function openDetailsFor(el) {
+  if (!el) return false;
+  let opened = false;
+  let p = el.parentElement;
+  while (p) {
+    if (p.tagName === "DETAILS" && !p.open) {
+      p.open = true;
+      opened = true;
+    }
+    p = p.parentElement;
+  }
+  return opened;
+}
+function openHashTarget(hash, scroll) {
+  const id = String(hash || location.hash || "").replace(/^#/, "");
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const opened = openDetailsFor(el);
+  if (scroll && opened) {
+    const go = () => {
+      try {
+        el.scrollIntoView();
+      } catch (e) {}
+    };
+    setTimeout(go, 30);
+    setTimeout(go, 650);
+  }
+}
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  const a = t && t.closest ? t.closest('a[href^="#"]') : null;
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  if (href.length < 2) return;
+  const el = document.getElementById(href.slice(1));
+  if (!el) return;
+  if (openDetailsFor(el)) {
+    setTimeout(() => {
+      try {
+        el.scrollIntoView();
+      } catch (err) {}
+    }, 30);
+    setTimeout(() => {
+      try {
+        el.scrollIntoView();
+      } catch (err) {}
+    }, 650);
+  }
+});
+window.addEventListener("hashchange", () => openHashTarget(location.hash, true));
+if (location.hash) setTimeout(() => openHashTarget(location.hash, true), 80);

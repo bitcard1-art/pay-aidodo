@@ -49,20 +49,33 @@
     var id = (a.getAttribute("href") || "").replace(/^#/, "");
     var el = id ? document.getElementById(id) : null;
     return el ? { a: a, el: el } : null;
-  }).filter(Boolean).sort(function (x, y) {
-    return x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top;
-  });
+  }).filter(Boolean);
   if (!items.length) return;
+
+  /* 2026-12-24 — 일부 섹션이 하단 접힘(details) 안으로 이동했다. 닫힌 details 안의 항목은
+     높이가 0이라 스크롤 활성 계산에서 빼고, 열리면 그때 다시 계산한다. */
+  function visibleItems() {
+    return items.filter(function (it) {
+      return it.el.getClientRects().length > 0;
+    }).sort(function (x, y) {
+      return x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top;
+    });
+  }
 
   var ticking = false;
   var lastActive = null;
   function paint() {
     ticking = false;
+    var list = visibleItems();
+    if (!list.length) {
+      items.forEach(function (it) { it.a.removeAttribute("aria-current"); });
+      return;
+    }
     var y = window.scrollY + 120, cur = null;
-    items.forEach(function (it) {
+    list.forEach(function (it) {
       if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = it;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items[items.length - 1];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = list[list.length - 1];
     items.forEach(function (it) {
       if (it === cur) it.a.setAttribute("aria-current", "true");
       else it.a.removeAttribute("aria-current");
@@ -75,6 +88,9 @@
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  document.querySelectorAll("details").forEach(function (d) {
+    d.addEventListener("toggle", onScroll);
+  });
   paint();
   window.addEventListener("load", paint);
   /* 언어를 바꾸면 글자 길이가 달라져 섹션 위치가 조금 움직인다 */

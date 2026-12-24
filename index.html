@@ -406,7 +406,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/pay.css?v=20261221sales">
+<link rel="stylesheet" href="assets/pay.css?v=20261224clean1">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
@@ -547,7 +547,7 @@
     <div class="hero-grid">
       <div>
         <h1 class="hero-h" data-i18n="heroH">돈은 우리가 보관하지 않습니다.<br>맞는 결제 경로를<br><em>설계합니다</em></h1>
-        <p class="hero-lead" data-i18n="heroLead">AIDODO Pay는 B2B 인보이스와 결제 링크를 <strong>인허가를 가진 결제·정산 파트너</strong>에 연결하도록 설계한 소프트웨어입니다. 국내 원화 거래는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영하며, 주식회사 AIDODO는 아직 설립 전으로 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. <strong>지금 공개된 것은 시범 서비스이며, 파트너 계약을 마친 곳이 없어 현재는 실제 결제·정산이 일어나지 않습니다.</strong> 표시된 0.5%는 AIDODO 자사 결제 경로 자동 연결 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비는 별도입니다.</p>
+        <p class="hero-lead" data-i18n="heroLeadShort">AIDODO Pay는 B2B 인보이스와 결제 링크를 <strong>인허가를 가진 결제·정산 파트너</strong>에 연결하는 <strong>비수탁(대금 미보관)</strong> 결제 경로 자동 연결 SaaS입니다. <strong>한국 법인 단일 체제</strong>로 국내는 은행 계좌이체·전자세금계산서, 해외 수취는 Airwallex로 설계하며, 지금은 시범 서비스라 실자금 결제는 이뤄지지 않습니다.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#fee" data-i18n="btnFee">수수료 비교해 보기</a>
           <a class="btn btn-ghost-light" href="#inquiry" data-i18n="btnInquiry">도입 문의</a>
@@ -582,14 +582,22 @@
   </div>
 </section>
 
-<!-- ============ 실제 가동 조건 (첫 화면 바로 아래) ============ -->
-<section class="live-notice" aria-label="실제 가동 조건" data-i18n-aria="ariaLiveNotice">
-  <div class="container ln-in">
-    <b data-i18n="liveB">지금 상태 — 시범 서비스 · 파트너 계약 완료 후 실자금 결제 가동 (현재 실자금 결제 불가)</b>
-    <span data-i18n="liveTx">이 사이트의 결제 엔진과 수수료 계산기는 공개된 시범 서비스입니다. 인허가 파트너와의 계약과 자격증명을 연결해야 실자금 결제가 가동되며, 계약을 마친 파트너가 없어 그전까지 실제 자금은 오가지 않습니다.</span>
-    <a href="#partners" data-i18n="liveCta">파트너 상태 자세히 →</a>
-  </div>
-</section>
+  <!-- 2026-12-24 · 핵심 동선 바로가기 (모바일은 가로 스크롤 1줄) -->
+  <nav class="journey" aria-label="핵심 동선" data-i18n-aria="journeyAria">
+    <div class="container journey-in">
+      <span class="journey-label" data-i18n="journeyLabel">핵심 동선</span>
+      <a class="jchip" href="#fee"><span aria-hidden="true">💳</span><span data-i18n="jFee">수수료 비교</span></a>
+      <a class="jchip" href="#how"><span aria-hidden="true">🧭</span><span data-i18n="jHow">인보이스 → 경로</span></a>
+      <a class="jchip" href="#entities"><span aria-hidden="true">🏦</span><span data-i18n="jEntities">한국 법인 단일 · Airwallex</span></a>
+      <a class="jchip" href="#routes"><span aria-hidden="true">🔀</span><span data-i18n="jRoutes">라우팅 3 + 2</span></a>
+      <a class="jchip" href="#partners"><span aria-hidden="true">🤝</span><span data-i18n="jPartners">파트너 상태</span></a>
+      <a class="jchip" href="#remittance"><span aria-hidden="true">🌏</span><span data-i18n="jRemit">글로벌 급여·송금</span></a>
+      <a class="jchip" href="#panc-pickle"><span aria-hidden="true">🥒</span><span data-i18n="jPanc">판크 × 피클</span></a>
+      <a class="jchip" href="#faq"><span aria-hidden="true">❓</span><span data-i18n="jFaq">자주 묻는 질문</span></a>
+      <a class="jchip" href="/non-custodial-guide/" data-i18n="jGuide">비수탁 정산 가이드</a>
+      <a class="jchip" href="#inquiry" data-i18n="jInquiry">도입 문의</a>
+    </div>
+  </nav>
 
 <!-- ============ LEGAL BAND ============ -->
 <section class="legal-band" aria-labelledby="legalBandTitle">
@@ -600,61 +608,6 @@
       <p class="legal-p" data-i18n="legalBandP">B2B 인보이스와 결제 링크를 연결하는 순수 SaaS이며, 고객의 가상자산·자금을 직접 수취·보관·환전·송금하지 않습니다. 국내 법인·국내 수취인의 스테이블코인 직접 수취는 라우팅하지 않으며, 해외 법인 간 거래를 포함해 스테이블코인 직접 수취는 허용 관할과 인허가 파트너 계약 확인 전에는 열지 않습니다.</p>
     </div>
     <a class="btn btn-outline btn-sm legal-cta" href="#legal" data-i18n="legalCta">컴플라이언스 자세히</a>
-  </div>
-</section>
-
-<!-- ============ PLAIN LANGUAGE (T11) ============ -->
-<section class="sec" id="plain" aria-labelledby="plainTitle">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="plainKicker">먼저 이 네 단어만</span>
-      <h2 class="sec-h" id="plainTitle" data-i18n="plainH">비수탁 · x402 · 0.5%,<br>쉬운 말로 바꿔 봤습니다</h2>
-      <p class="sec-lead" data-i18n="plainLead">결제·정산 용어를 모르면 아래 표와 계산기가 잘 읽히지 않습니다. 처음 오셨다면 네 줄만 먼저 보고 넘어가세요.</p>
-    </div>
-    <div class="grid g4 reveal">
-      <div class="card">
-        <span class="num">01</span>
-        <h3 data-i18n="pl1h">비수탁<span class="pl-en">&nbsp;Non-custodial</span></h3>
-        <p data-i18n="pl1p"><b>돈을 AIDODO가 보관하지 않는다</b>는 뜻입니다. 결제·정산은 인허가를 가진 파트너가 자기 이름·자기 계좌로 처리하고, AIDODO는 인보이스와 경로만 정합니다.</p>
-      </div>
-      <div class="card">
-        <span class="num">02</span>
-        <h3 data-i18n="pl2h">레일 · 결제 경로 자동 연결<span class="pl-en">&nbsp;Rail · auto-connect</span></h3>
-        <p data-i18n="pl2p"><b>레일은 돈이 실제로 오가는 길</b>(계좌이체·카드·USDC 등)이고, <b>결제 경로 자동 연결은 그 길들을 인보이스 하나로 연결해 처리하는 일</b>입니다.</p>
-      </div>
-      <div class="card">
-        <span class="num">03</span>
-        <h3 data-i18n="pl3h">x402<span class="pl-en">&nbsp;AI 자동 결제 규격</span></h3>
-        <p data-i18n="pl3p"><b>AI가 사람 없이 API를 호출할 때 건당 결제하는 규격</b>입니다. 매장에서 사람이 카드로 내는 결제가 아니라, 조회·검증 호출에 붙는 초소액 결제입니다.</p>
-      </div>
-      <div class="card">
-        <span class="num">04</span>
-        <h3 data-i18n="pl4h">0.5% 이용료<span class="pl-en">&nbsp;Orchestration fee</span></h3>
-        <p data-i18n="pl4p"><b>AIDODO가 직접 받는 수수료</b>입니다. 정산이 끝난 건에만 붙고, 고객 돈에서 빼지 않고 월말에 별도 인보이스로 청구합니다. 다만 <b>총비용은 아닙니다</b> — 카드사·PG·해외송금 등 파트너 실비가 따로 붙고, 그 정산 내역을 정리한 문서가 <b>정산 명세서</b>입니다.</p>
-      </div>
-    </div>
-    <div class="grid g2 reveal" style="margin-top:18px">
-      <div class="card plain-fee">
-        <h3 data-i18n="plKrH">국내 원화 건 — 파트너 수수료 + AIDODO 0.5%</h3>
-        <ul class="plain-list">
-          <li data-i18n="plKr1">세금계산서 발행: 파트너 0% → <b>총 0.5%</b></li>
-          <li data-i18n="plKr2">원화 계좌이체: 파트너 0.3% → <b>총 0.8%</b></li>
-          <li data-i18n="plKr3">국내 정식 PG 카드: 파트너 2.2% → <b>총 2.7%</b></li>
-        </ul>
-        <p class="plain-cap" data-i18n="plKrP">국내 원화 건은 원화로 정산이 끝나므로 환전이 없습니다. 0.5%는 정산 완료 건에만 월말 인보이스로 붙습니다.</p>
-      </div>
-      <div class="card plain-fee">
-        <h3 data-i18n="plGlH">글로벌 건 — 파트너 원가 + AIDODO 0.5%</h3>
-        <ul class="plain-list">
-          <li data-i18n="plGl1">인허가 파트너 법정화폐 정산: 1.5% → <b>총 2.0%</b></li>
-          <li data-i18n="plGl2">Airwallex 달러 수취: 1.0% → <b>총 1.5%</b></li>
-          <li data-i18n="plGl3">외국환은행 T/T: 0.9% + $30 → <b>총 1.4% + $30</b></li>
-          <li data-i18n="plGl4">국내 카드 PG(선택): 2.2% → <b>총 2.7%</b> (카드 자동결제가 필요한 경로만)</li>
-        </ul>
-        <p class="plain-cap" data-i18n="plGlP">글로벌 건은 파트너가 환전·정산하면서 받는 원가가 붙습니다. 위 값은 제안·추정치이며 계약 조건으로 확정됩니다.</p>
-      </div>
-    </div>
-    <p class="sim-note" style="margin-top:16px" data-i18n="guideCta"><b>처음 오셨다면</b> — <a href="/non-custodial-guide/">비수탁 B2B 정산 가이드</a>에서 외국인 근로자 급여·정산 사전 신청, USD·JPY·VND·EUR 다통화 체크리스트, 에스크로 없이 대금 흐름 관리, 법률·세무 안전선을 한 페이지로 봅니다.</p>
   </div>
 </section>
 
@@ -985,6 +938,562 @@
   </div>
 </section>
 
+<!-- ============ REMITTANCE · 글로벌 급여·송금 파트너 레일 ============ -->
+<section class="sec" id="remittance" aria-labelledby="rmTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="rmKicker">글로벌 급여 · 송금 파트너 레일 · 비수탁 결제 경로 자동 연결</span>
+      <h2 class="sec-h" id="rmTitle" data-i18n="rmH">AIDODO는 돈을 들고 넘기지 않습니다 —<br>인가받은 송금 라이선스 파트너를 연결합니다</h2>
+      <p class="sec-lead" data-i18n="rmLead">한국에서 일하는 외국인 근로자 등 글로벌 노동자의 급여와 본국 용돈 송금을 AI 비서와 <code>pay.aidodo.kr</code>이 중개하도록 설계했습니다. AIDODO는 <b>자금을 보관하지 않고 직접 송금하지 않습니다(비수탁)</b>. AI 비서가 주문을 만들면 <b>인가받은 소액해외송금 라이선스 파트너사 API</b>가 자기 이름과 라이선스로 실제 송금을 수행하는 구조이며, 파트너 제휴는 법인 설립 후 정식 협의 예정으로 현재 계약 완료 파트너는 0곳입니다.</p>
+    </div>
+    <ul class="rm-meta reveal" aria-label="파트너 레일 파라미터" data-i18n-aria="ariaRmMeta">
+      <li><span>partnerRail</span><code id="rmPartnerRail">licensed_remittance_partner</code></li>
+      <li><span>custody</span><code id="rmCustody">false</code></li>
+      <li><span>status</span><code id="rmStatus" data-i18n="rmStatus">법인 설립 후 파트너 제휴 대기</code></li>
+    </ul>
+    <div class="grid g3 reveal rm-cards" style="margin-top:20px">
+      <article class="card rm-card rm-main">
+        <span class="rm-tag" data-i18n="rmMainTag">예정 파트너 후보 · 1순위(협의 예정)</span>
+        <h3>SentBe <small data-i18n="rmSentSmall">센트비</small></h3>
+        <p class="rm-products"><code>SENDA</code> B2B API · <code>Kala</code></p>
+        <p data-i18n="rmMainP">법인 설립 후 정식 제휴를 협의할 예정인 1순위 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 SENDA B2B API는 대량 급여를 최대 174개국·31개 통화로 정산하고, 스테이블코인 오프램프 Kala는 x402 연계 정산까지 연결하는 구성을 제안합니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
+      </article>
+      <article class="card rm-card">
+        <span class="rm-tag" data-i18n="rmSupTag">예정 파트너 후보 · 보완 레일 (베트남 · 현장 수령)</span>
+        <h3>Hanpass <small data-i18n="rmHanSmall">한패스</small></h3>
+        <p class="rm-products" data-i18n="rmHanProducts">해외송금 API</p>
+        <p data-i18n="rmHanP">법인 설립 후 제휴를 협의할 예정인 보완 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 베트남 BIDV 등 100+ 은행 · 평균 3분 송금 · 캐시픽업 기능을 제공하며, 현장에서 바로 받는 근로자에게 빠르게 닿는 보완 레일을 목표로 합니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
+      </article>
+      <article class="card rm-card">
+        <span class="rm-tag" data-i18n="rmSupTag2">예정 파트너 후보 · 보완 레일 (베트남 현지 은행)</span>
+        <h3>GME Remit</h3>
+        <p class="rm-products"><code>SPS</code> · <code>VAS</code> B2B API</p>
+        <p data-i18n="rmGmeP">법인 설립 후 제휴를 협의할 예정인 보완 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 SPS(24/7 대량 크로스보더 지급)와 VAS(가상계좌 수금) B2B API로 베트남 현지 은행·현장 수령을 보완할 예정입니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
+      </article>
+    </div>
+    <div class="callout reveal" style="margin-top:20px" data-i18n="rmPrinciple"><b>원칙 — 비수탁 결제 경로 자동 연결.</b> AIDODO는 자금을 미보관(custody: false)하고, 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행할 예정입니다. AIDODO 법인 설립 후 정식 API 제휴 연동을 협의할 예정이며, 계약 완료 파트너는 현재 0곳입니다(법인 설립 후 파트너 제휴 대기).</div>
+  </div>
+</section>
+
+<!-- ============ ROUTES ============ -->
+<section class="sec" id="routes">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="routesKicker">라우팅</span>
+      <h2 class="sec-h" data-i18n="routesH">세 개의 정상 경로와,<br>두 개의 열지 않는 문</h2>
+      <p class="sec-lead" data-i18n="routesLead">아래 표는 엔진(<code>engine/src/routing.js</code>)이 실제로 쓰는 규칙입니다. 법적으로 열 수 없는 경로는 목록에 올리지 않고, 요청이 들어오면 차단 사유와 함께 법정화폐 경로로 대체합니다.</p>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th data-i18n="rtTh1">상황</th>
+            <th data-i18n="rtTh2">라우팅</th>
+            <th data-i18n="rtTh3">정산 주체</th>
+            <th data-i18n="rtTh4">정산</th>
+            <th data-i18n="rtTh5">추정 요율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="rt1c1">국내 기업 ↔ 국내 기업</td>
+            <td data-i18n="rt1c2">전자세금계산서 + 국내 은행 법인계좌 직접 계좌이체(가상계좌·펌뱅킹) · 카드 자동결제는 국내 카드 PG(선택)</td>
+            <td>KR</td>
+            <td data-i18n="rt1c4">원화 · D+0~D+3</td>
+            <td class="price" data-i18n="rt1c5">0.5 ~ 2.7%</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="rt2c1">해외 바이어 → 국내 기업</td>
+            <td data-i18n="rt2c2">Airwallex 해외 수취 계좌(달러) 또는 인허가 파트너(Triple-A, 검토) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) · 외국환은행 T/T</td>
+            <td>KR</td>
+            <td data-i18n="rt2c4">원화 · D+1 (T/T 1~3 영업일)</td>
+            <td class="price" data-i18n="rt2c5">1.5% / 2.0% / 1.4% + $30</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="rt3c1">해외 기업 ↔ 해외 기업</td>
+            <td data-i18n="rt3c2">Airwallex 글로벌 수취 계좌(연동 예정·계약 대기) · 외국환은행 T/T</td>
+            <td>KR</td>
+            <td data-i18n="rt3c4">USD · D+1~D+3 (T/T 1~3 영업일)</td>
+            <td class="price" data-i18n="rt3c5">1.4% + $30 ~ 2.0%</td>
+          </tr>
+          <tr class="is-blocked">
+            <td class="rowh" data-i18n="rt4c1">국내 수취인 · 스테이블코인 직접 수취</td>
+            <td data-i18n="rt4c2"><b>차단</b> — 원화 계좌이체·세금계산서·국내 PG 또는 파트너 법정화폐 정산으로 대체</td>
+            <td>—</td>
+            <td data-i18n="rt4c4">법정화폐만</td>
+            <td class="price" data-i18n="rt4c5">제공하지 않음</td>
+          </tr>
+          <tr class="is-blocked">
+            <td class="rowh" data-i18n="rt5c1">허용 확인 안 된 관할의 해외 스테이블코인</td>
+            <td data-i18n="rt5c2"><b>보류</b> — 인허가 파트너 컴플라이언스 검토 후 개방</td>
+            <td>—</td>
+            <td data-i18n="rt5c4">USD 법정화폐</td>
+            <td class="price" data-i18n="rt5c5">관할 검토 필요</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sim-note" style="margin-top:14px" data-i18n="routesNote">표시 요율은 파트너 원가 + AIDODO 결제 경로 자동 연결 이용료(0.5%) 합계입니다. 요율은 제안·추정치이며 패널티·환율 스프레드·정산 주기는 파트너 계약에서 확정됩니다. 0.5%는 AIDODO 자사 수수료일 뿐 총비용이 아니며, 표의 경로는 설계 기준으로 현재는 시범 서비스 단계라 실자금 결제가 가동되지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ============ PARTNER STATUS ============ -->
+<section class="sec soft" id="partners">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="ptKicker">파트너 상태</span>
+      <h2 class="sec-h" data-i18n="ptH">계약 완료 파트너 0곳,<br>나머지는 모두 예정·연동 대기입니다</h2>
+      <p class="sec-lead" data-i18n="ptLead">결제·정산은 인허가 파트너가 자기 이름과 자기 계좌로 수행합니다. 아래는 2026-12-20 기준 계약 상태이며, <b>계약 완료</b>와 <b>예정·연동 대기</b>를 구분해 적었습니다. 계약을 마친 파트너가 없는 경로는 <b>실자금 결제가 가동되지 않습니다</b> — 지금은 시범 서비스 단계입니다.</p>
+    </div>
+    <div class="pt-cards reveal">
+      <div class="pt-card is-done">
+        <span class="pt-k" data-i18n="ptDoneK">계약 완료</span>
+        <b class="pt-v">0</b>
+        <span class="pt-d" data-i18n="ptDoneD">실자금 결제·정산이 가동되는 파트너는 아직 없습니다.</span>
+      </div>
+      <div class="pt-card is-wait">
+        <span class="pt-k" data-i18n="ptWaitK">예정 · 연동 대기</span>
+        <b class="pt-v">8</b>
+        <span class="pt-d" data-i18n="ptWaitD">계약·자격증명 연결 전 — 요율·정산 주기는 계약에서 확정됩니다.</span>
+      </div>
+    </div>
+    <div class="tbl-wrap reveal" style="margin-top:22px">
+      <table class="tbl tbl-partners">
+        <thead>
+          <tr>
+            <th data-i18n="ptTh1">파트너</th>
+            <th data-i18n="ptTh2">맡는 일</th>
+            <th data-i18n="ptTh3">계약 상태</th>
+            <th data-i18n="ptTh4">실자금 결제</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="ptR1c1">국내 은행 계좌이체 · 세금계산서</td>
+            <td data-i18n="ptR1c2">국내 은행 법인계좌 직접 계좌이체 · 가상계좌 · 펌뱅킹 + 전자세금계산서</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR2c1">국내 카드 PG (선택)</td>
+            <td data-i18n="ptR2c2">카드 자동결제가 필요한 경로에만 국내 카드 결제·매입</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR3c1">Airwallex</td>
+            <td data-i18n="ptR3c2">해외 수취·글로벌 정산 (한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기)</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR4c1">Triple-A (검토)</td>
+            <td data-i18n="ptR4c2">해외 바이어 결제의 원화 정산(D+1) 검토</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR5c1">외국환은행 T/T</td>
+            <td data-i18n="ptR5c2">해외 송금·원화 환전</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR6c1">센트비(SentBe)</td>
+            <td data-i18n="ptR6c2">글로벌 급여·해외 송금 파트너 예정 (법인 설립 후 제휴 협의)</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR7c1">한패스(Hanpass)</td>
+            <td data-i18n="ptR7c2">베트남·현장 수령 보완 송금 파트너 예정</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="ptR8c1">GME Remit</td>
+            <td data-i18n="ptR8c2">B2B 해외 송금 파트너 예정 (SPS·VAS API)</td>
+            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
+            <td data-i18n="ptNoTag">불가 (계약 전)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sim-note" style="margin-top:12px" data-i18n="ptNote">표의 상태는 2026-12-20 기준입니다. 파트너와의 계약이 완료되면 이 표의 상태가 <b>계약 완료</b>로 바뀌고 그 경로부터 실자금 결제가 가동됩니다. 그전까지 이 사이트는 시범 서비스 단계로, 결제가 실제로 일어나지 않고 원장에 결제·정산 대기 상태만 쌓입니다.</p>
+  </div>
+</section>
+
+<!-- ============ ENTITIES ============ -->
+<section class="sec dark" id="entities">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="entKicker">한국 법인 단일 정산 체계</span>
+      <h2 class="sec-h" data-i18n="entH">한국 법인 단일 체제,<br>국내는 은행 계좌이체·전자세금계산서로, 해외 수취는 Airwallex로</h2>
+      <p class="sec-lead" data-i18n="entLead">홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 국내 원화 거래·세금계산서는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로 처리하고, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 주식회사 AIDODO는 아직 설립 전으로, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이며 AIDODO는 자금을 보관하지 않습니다.</p>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="ent-card">
+        <div class="ent-top"><span class="ent-flag">KR</span><span class="ent-name" data-i18n="ent1n">AIDODO 한국 법인 — 국내 원화 거래·세금계산서 (설립 추진 중)</span></div>
+        <p class="ent-role" data-i18n="ent1r">국내 원화 거래·세금계산서 — <span class="st st-wait">설립 추진 중 · 12월 30일 세무사 미팅 예정</span></p>
+        <ul class="ent-list">
+          <li data-i18n="ent1l1">국내 은행 법인계좌 — 직접 계좌이체 · 가상계좌 · 펌뱅킹</li>
+          <li data-i18n="ent1l2">전자세금계산서 — 홈택스 또는 연동 API로 발행</li>
+          <li data-i18n="ent1l3">국내 카드 PG — 카드 자동결제가 필요한 경로에만 선택 적용</li>
+          <li class="is-no" data-i18n="ent1l4">국내 수취인 스테이블코인 직접 수취 — 제공하지 않음</li>
+        </ul>
+      </div>
+      <div class="ent-card">
+        <div class="ent-top"><span class="ent-flag">GL</span><span class="ent-name" data-i18n="ent2n">해외 수취·글로벌 정산 — Airwallex · 외국환은행 T/T</span></div>
+        <p class="ent-role" data-i18n="ent2r">해외 바이어 결제·달러 수취 — <span class="st st-wait">연동 예정 · 계약 대기</span></p>
+        <ul class="ent-list">
+          <li data-i18n="ent2l1">Airwallex — 한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기</li>
+          <li data-i18n="ent2l2">외국환은행 T/T — 해외 송금·원화 환전 (파트너 0.9% + $30)</li>
+          <li data-i18n="ent2l3">인허가 파트너(Triple-A) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) — 검토</li>
+          <li class="is-no" data-i18n="ent2l4">홍콩 법인 설립 안 함 — 한국 법인 단일 운영</li>
+        </ul>
+        <p class="ent-fee" data-i18n="ent2fee">모든 해외 정산 건에 AIDODO 결제 경로 자동 연결 이용료 0.5%가 월말 인보이스로 별도 청구됩니다(자금에서 차감하지 않음). 0.5%는 AIDODO 자사 수수료이며, 파트너 실비가 별도로 붙습니다.</p>
+      </div>
+    </div>
+    <div class="callout callout-dark reveal" data-i18n="entCallout"><b>정산 주체는 한국 법인 단일로 기록됩니다.</b> 엔진은 국내 수취인 요청을 수단과 무관하게 한국 법인(KR)으로 고정하고, 해외 수취도 같은 한국 법인의 Airwallex·외국환은행 T/T 레일로 연결합니다. 사후 감사에서 어느 거래를 한국 법인이 정산했는지 추적할 수 있습니다.</div>
+  </div>
+</section>
+
+<!-- ============ PLATFORMS ============ -->
+<!-- ============ 판크 × 피클 — 3줄 가이드 · 진입점 ============ -->
+<section class="sec" id="panc-pickle" aria-labelledby="ppTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="ppKicker">판크 × 피클 · PANC × Pickle</span>
+      <h2 class="sec-h" id="ppTitle" data-i18n="ppH">정산·수수료는 담당 판크에게 먼저 묻고,<br>반복되는 조회는 내 피클이 합니다</h2>
+      <p class="sec-lead" data-i18n="ppLead">결제·정산 조건은 결제·정산 본부의 <b>판크 AI 명함</b>이 24시간 1차 응대하고, 내 정산 명세서·수익 배분·결제 진행 같은 반복 조회는 <b>내 AI 비서(피클)</b>가 위임 토큰과 도도 MCP로 대신합니다. 실제 돈이 나가는 지급·환불·계약만 사람 승인으로 남깁니다.</p>
+    </div>
+    <ol class="pp-steps reveal">
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">1</span>
+        <h3 data-i18n="pp1h">담당 판크 AI 명함에게 먼저 묻습니다</h3>
+        <p data-i18n="pp1p">정산 주기·수수료·계약 조건이 궁금하면 <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a>의 결제·정산 본부 명함에 먼저 물어보세요. <b>AI가 24시간 1차 응대</b>하고, 계약·견적처럼 사람이 정할 것만 사람에게 넘깁니다.</p>
+      </li>
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">2</span>
+        <h3 data-i18n="pp2h">내 피클에 위임 토큰 · 도도 MCP를 연결합니다</h3>
+        <p data-i18n="pp2p">헤더의 <b>🥒 피클 연동</b>에서 연결 한 줄을 복사해 피클 채팅창에 붙여넣으면, 피클이 내 계정의 정산 명세서·수익 배분·인보이스 진행을 읽고 정리합니다. 조회는 <b>내 계정(통합회원) 권한</b>으로 이뤄지고, MCP 주소는 <span class="pp-code">https://api.aidodo.kr/mcp</span> 하나입니다.</p>
+      </li>
+      <li class="pp-step">
+        <span class="pp-n" aria-hidden="true">3</span>
+        <h3 data-i18n="pp3h">중요한 최종 결정만 내 승인으로 확정합니다</h3>
+        <p data-i18n="pp3p">지급 확정·환불·계약 서명은 위임 키로 열리지 않습니다. 서버가 finance·contract 권한을 발급 단계에서 거부하고, <b>내 승인(PPR 승인선)</b>이 있어야 돈이 나갑니다.</p>
+      </li>
+    </ol>
+    <div class="pp-grid">
+      <a class="pp-panc" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer" aria-label="최유진 — 결제·정산 본부장 판크 AI 명함" data-i18n-aria="ariaPancChoi">
+        <span class="pp-photo"><img src="assets/choeyujin-panc.webp" width="400" height="400" loading="lazy" decoding="async" alt="최유진 — 결제·정산 본부장" data-i18n-alt="ppAlt"></span>
+        <span class="pp-body">
+          <span class="pp-k" data-i18n="ppPk">판크(PANC) · 결제·정산 본부 · 24시간</span>
+          <span class="pp-name"><span data-i18n="ppName">최유진</span><span data-i18n="ppHead">본부장</span></span>
+          <span class="pp-role" data-i18n="ppRole">결제·정산 본부장 · 26년 차</span>
+          <span class="pp-d" data-i18n="ppD">비수탁 결제 경로 자동 연결·x402 안전장치·한국 법인 단일 정산과 세금계산서를 맡습니다. 수수료율·정산 주기·계약 조건을 명함에서 바로 물어보세요.</span>
+          <span class="pp-a" data-i18n="ppA">panc.krsys.net 에서 바로 묻기 ↗</span>
+        </span>
+      </a>
+      <div class="pp-pickle">
+        <span class="pp-pk-k" data-i18n="ppPickleK">내 AI 비서 · 피클</span>
+        <span class="pp-pk-h" data-i18n="ppPickleH">정산 명세서·수수료 내역, 피클이 대신 읽고 정리합니다</span>
+        <span class="pp-pk-p" data-i18n="ppPickleP">로그인 한 번이면 <b>만료 없는 위임 토큰</b>이 발급되고, 연결 한 줄을 피클에 붙여넣는 것으로 끝납니다. 다른 AI 비서(ChatGPT·Claude·Gemini)도 같은 한 줄을 그대로 씁니다.</span>
+        <button class="pp-pk-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal">
+          <span aria-hidden="true">🥒</span><span data-i18n="ppPickleBtn">피클 연결 · 정산 내역 조회</span>
+        </button>
+        <span class="pp-pk-mcp">MCP · https://api.aidodo.kr/mcp</span>
+        <span class="pp-pk-note" data-i18n="ppPickleNote">위임 키로 할 수 있는 일 — 정산 명세서·수익 배분·수수료 내역 조회, 인보이스·결제 진행 확인. 할 수 없는 일 — 지급 확정·환불·계약 서명.</span>
+      </div>
+    </div>
+    <div class="sales-block" id="sales-specialists">
+      <div class="sales-card-row">
+        <a class="sales-card" href="https://panc.krsys.net/c/cmxx4vqdh00p8kewd4ary16yt" target="_blank" rel="noopener noreferrer" aria-label="강예린 — 해외송금·비수탁 결제(Pay)·x402 영업 대표 판크 AI 명함">
+          <span class="sales-k" data-i18n="salesK">판크(PANC) · 전문 영업 · 24시간</span>
+          <b data-i18n="salesN1">강예린</b>
+          <small data-i18n="salesR1">해외송금·비수탁 결제(Pay)·x402 영업 대표</small>
+          <span class="sales-go" data-i18n="salesGo">PANC 명함 열기 ↗</span>
+        </a>
+        <div class="sales-body">
+          <h3 data-i18n="salesH">전문 영업 · 결제·정산 본부</h3>
+          <p data-i18n="salesLead">전문 영업 담당이 해외송금·비수탁 결제·x402를 도입할 기업 고객을 찾아 첫 제안과 미팅 연결을 맡습니다. 수수료율·정산 주기·계약 조건 확정은 담당 본부장 검토 후 대표 승인으로 확정됩니다.</p>
+          <p class="sales-dir" data-i18n="salesDir">AIDODO 판크 AI 명함 100명 체제(의장 포함 · AI 직원 99명 · 전문 영업 39명) — <a href="https://panc.krsys.net" target="_blank" rel="noopener">panc.krsys.net 전체 디렉터리 ↗</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="pp-note" data-i18n="ppNote"><b>지금은 시범 서비스 단계입니다.</b> 정산 내역 조회는 실제 계정 데이터로 동작하지만, 실자금 결제·지급은 계약을 마친 결제·정산 파트너가 연결된 뒤에 가동됩니다.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec soft" id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="faqKicker">자주 묻는 질문</span>
+      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 열한 가지</h2>
+    </div>
+    <div class="qa reveal">
+      <details open>
+        <summary data-i18n="q0">지금 실제로 결제할 수 있나요?</summary>
+        <p data-i18n="a0">아니요. 지금은 <b>시범 서비스 단계</b>로, 계약을 마친 결제·정산 파트너가 없어 <b>실자금 결제·정산이 되지 않습니다</b>. 결제 엔진·수수료 계산기·원장은 공개된 시범 서비스이며, 파트너 계약과 연동이 끝나는 경로부터 실자금 결제가 가동됩니다. 표시된 0.5%는 AIDODO 자사 결제 경로 자동 연결 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비가 별도입니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q1">국내 법인이 스테이블코인으로 무역대금을 받을 수 있나요?</summary>
+        <p data-i18n="a1">제공하지 않습니다. 2026-12-03 시행 개정 외국환거래법 아래에서도 무역대금의 스테이블코인 직접 수령·환전은 허용되지 않습니다. 국내 수취인에게는 원화 계좌이체·세금계산서·국내 정식 PG, 또는 해외 바이어 결제의 인허가 파트너 원화 정산(D+1)·외국환은행 T/T만 라우팅합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">AIDODO가 고객의 돈을 보관하나요?</summary>
+        <p data-i18n="a2">아닙니다. AIDODO는 VASP·PG·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 은행, 국내 카드 PG(선택), Airwallex, 외국환은행, Triple-A(검토))가 수행합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">해외 바이어가 USDC로 결제하면 어떻게 정산되나요?</summary>
+        <p data-i18n="a3">AIDODO는 스테이블코인 직접 수취를 제공하지 않습니다. 해외 바이어 결제는 Airwallex 해외 수취 계좌(연동 예정·계약 대기) 또는 인허가 파트너(Triple-A, 검토)의 법정화폐 정산으로 외국환은행 계좌에 원화를 입금(D+1)하거나 외국환은행 T/T로 받습니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">표시된 수수료가 확정 금액인가요?</summary>
+        <p data-i18n="a4">아닙니다. 사이트와 엔진의 요율은 제안·추정치이며, 실제 수수료는 인허가 파트너와의 계약 조건으로 확정됩니다. 견적 단계에서 파트너 조건과 통화·정산 주기를 함께 확인합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?</summary>
+        <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 결제 경로 자동 연결 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 0.5%는 <b>AIDODO 자사 수수료일 뿐 총비용이 아니며</b>, 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Airwallex 1.0%, 국내 카드 PG 2.2%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">AI 에이전트가 1센트 미만을 결제하려면 어떻게 하나요?</summary>
+        <p data-i18n="a6">x402(HTTP 402 표준)와 Circle Nanopayments를 쓰면 됩니다. 사람이 매장에서 내는 결제가 아니라 <b>AI 에이전트가 사람 없이 조회·검증·API 호출을 할 때 건당 결제하는 레일</b>입니다. x402는 월 1,000건까지 무료, 이후 건당 $0.001에 USDC(Base·Solana)로 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다. 국내 수취인·국내 사업자 거래에는 이 레일을 열지 않고, 선불 충전 크레딧과 월말 0.5% 정산 또는 국내 PG로 분기합니다.</p>
+      </details>
+
+      <details lang="ko">
+        <summary data-i18n="q7">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
+        <p data-i18n="a7">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</p>
+      </details>
+      <details lang="ko">
+        <summary data-i18n="q8">요금과 비수탁 원칙은 어떻게 되나요?</summary>
+        <p data-i18n="a8">AIDODO Pay는 비수탁 결제 경로 자동 연결 SaaS입니다 — AIDODO는 VASP·PG·외국환업자가 아니며 고객의 자금·가상자산을 수취·보관·환전·송금하지 않습니다. 요금은 정산 완료 건 기준 AIDODO 이용료 0.5%(월말 별도 인보이스) + 인허가 파트너 원가 별도(파트너가 정산 시 공제)입니다. 현재는 시범 서비스 단계로 실자금 결제·정산은 파트너 계약 후 가동되며, 표시 요율은 제안·추정치입니다. 최종 수수료는 인허가 파트너 계약 조건으로 확정됩니다.</p>
+      </details>
+      <details lang="ko">
+        <summary data-i18n="q9">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
+        <p data-i18n="a9">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 시범 서비스)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</p>
+      </details>
+      <details lang="ko">
+        <summary data-i18n="q10">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
+        <p data-i18n="a10">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INQUIRY ============ -->
+<section class="sec" id="inquiry">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="iqKicker">도입 문의</span>
+      <h2 class="sec-h" data-i18n="iqH">어느 거래부터 연결할지 정합니다</h2>
+      <p class="sec-lead" data-i18n="iqLead">회사명·연락처·거래 형태를 남겨 주세요. 국내 수취인지, 해외 법인 간 거래인지에 따라 연결할 파트너와 준비 서류가 달라집니다. 명함으로 문의하시면 AI가 24시간 접수합니다.</p>
+    </div>
+    <div class="inq-grid reveal">
+      <div class="panel">
+        <h3 data-i18n="formH">도입 문의</h3>
+        <p class="sub" data-i18n="formSub">필수 항목은 회사명과 이메일입니다. 나머지는 비워 두셔도 됩니다.</p>
+        <form class="rfq" id="rfqForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="f_company" data-i18n="lCompany">회사명 <span class="req">*</span></label>
+              <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
+            </div>
+            <div class="field">
+              <label for="f_name" data-i18n="lName">담당자명</label>
+              <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="f_email" data-i18n="lEmail">이메일 <span class="req">*</span></label>
+              <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
+            </div>
+            <div class="field">
+              <label for="f_market" data-i18n="lMarket">업종·거래 형태</label>
+              <input id="f_market" name="market" type="text" data-i18n-ph="phMarket" placeholder="예: 부품 제조 · 동남아 수출">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="f_category" data-i18n="lCategory">관심 정산 경로</label>
+              <select id="f_category" name="category">
+                <option value="" data-i18n="optNone">아직 미정</option>
+                <option value="kr-domestic" data-i18n="optKr">국내 원화 정산 (세금계산서·계좌이체·PG)</option>
+                <option value="kr-inbound" data-i18n="optKrIn">해외 바이어 → 국내 원화 정산</option>
+                <option value="global-collection" data-i18n="optHk">해외 수취·글로벌 정산 (Airwallex·외국환은행 T/T)</option>
+                <option value="platform" data-i18n="optPlatform">플랫폼 연동 (aidodo · b2b · cloud · bpo)</option>
+                <option value="micro" data-i18n="optMicro">AI 초소액 결제 (x402 · 호출당 과금)</option>
+                <option value="other" data-i18n="optOther">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_qty" data-i18n="lQty">월 거래 건수·금액</label>
+              <input id="f_qty" name="quantity" type="text" data-i18n-ph="phQty" placeholder="예: 월 20건 · 건당 $10,000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f_message" data-i18n="lMessage">연결하고 싶은 결제</label>
+            <textarea id="f_message" name="message" data-i18n-ph="phMessage" placeholder="예: 미국 바이어가 카드로 결제하고 국내 계좌로 원화 정산받고 싶습니다."></textarea>
+            <div class="hint" data-i18n="msgHint">거래 당사자의 국가와 통화를 적어 주시면 더 정확히 안내합니다.</div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f_hp">website</label>
+            <input id="f_hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="consent-row">
+            <label class="consent" for="f_consent">
+              <input id="f_consent" name="consent" type="checkbox" required>
+              <span data-i18n="lConsent"><b>[필수]</b> 개인정보 수집·이용에 동의합니다. 회사명·담당자명·이메일·문의 내용을 도입 상담과 견적 안내에만 사용하고, 목적이 끝나면 파기합니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span>
+            </label>
+            <p class="consent-note" data-i18n="lReply">보내 주시면 <b>영업일 24시간 안에</b> 회신드립니다 · 바로 연결 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a></p>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="btnSubmit">문의 접수하기</button>
+            <a class="btn btn-outline btn-sm" href="mailto:godori@aidodo.kr?subject=AIDODO%20Pay%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
+            <button class="btn btn-outline btn-sm cs-inline-btn" type="button" data-cs-open data-i18n="btnAiChat">💬 AI 상담</button>
+          </div>
+          <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 도입 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
+          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요.</p>
+          <p class="mail-fallback" id="mailFallback" hidden>
+            <span data-i18n="mailFallbackText">브라우저에서 접수 API로 바로 보내지 못했습니다. 같은 내용을 이메일로 보낼 수 있습니다.</span>
+            <a class="btn btn-outline btn-sm" id="mailFallbackLink" href="mailto:godori@aidodo.kr" data-i18n="mailFallbackBtn">이메일로 보내기</a>
+          </p>
+        </form>
+        <div class="result" id="result" role="status" aria-live="polite">
+          <h4 data-i18n="resH">문의가 접수되었습니다</h4>
+          <p data-i18n="resP">담당자가 확인한 뒤 회신드립니다. 아래 접수번호를 함께 알려 주시면 더 빠르게 확인할 수 있습니다.</p>
+          <div class="ref" id="refNo">—</div>
+          <div class="again"><button class="btn btn-outline btn-sm" type="button" id="againBtn" data-i18n="resAgain">새 문의 작성</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="ctH">바로 연결</h3>
+        <p class="sub" data-i18n="ctSub">24시간 명함 접수 · 이메일 · 회사 사이트</p>
+        <div class="contact-list">
+          <div class="row">
+            <div class="k" data-i18n="ct1k">판크 명함</div>
+            <div class="v"><a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="ct1v">최유진 · 결제·정산 본부장 AI 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 사람이 확인 후 확정</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct2k">이메일</div>
+            <div class="v"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><small data-i18n="ct2s">도입·견적 문의 · 영업일 24시간 내 회신</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct3k">회사</div>
+            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">운영: 최유진 본부장 · 결제·정산 본부 (26년 차)</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct4k">결제 API</div>
+            <div class="v"><a href="https://api.aidodo.kr/health" target="_blank" rel="noopener">api.aidodo.kr ↗</a><small data-i18n="ct4s">문의 접수 API 상태</small></div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:16px" data-i18n="ctCallout"><b>실증 표기 원칙.</b> 가동 중인 시스템과 설계 단계 모델을 구분해 표기합니다. 확인되지 않은 고객사 실적·수치는 게재하지 않습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 2026-12-24 · 하단 캄프식 정리 — 필수 링크 1줄 → 접힘 2단(AI·개발자용 안내 / 패밀리 사이트) → 법정 사업자 고지 2줄 -->
+<footer class="site-footer pay-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:30px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+        <span>
+          <span class="bn">AIDODO PAY</span>
+          <span class="bs">KRSYS Inc. · Payment orchestration</span>
+        </span>
+      </div>
+      <nav class="foot-links foot-main" aria-label="푸터 링크" data-i18n-aria="ariaFootNav">
+        <a class="foot-link" href="/non-custodial-guide/" data-i18n="footGuide">비수탁 정산 가이드</a>
+        <a class="foot-link" href="#fee" data-i18n="footFee">수수료 비교</a>
+        <a class="foot-link" href="#partners" data-i18n="footPartners">파트너 상태</a>
+        <a class="foot-link" href="/terms.html" data-i18n="bizTerms">이용약관</a>
+        <a class="foot-link" href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a>
+        <a class="foot-link" href="https://cs.aidodo.kr/?site=pay" target="_blank" rel="noopener" data-i18n="footCs">통합 고객센터</a>
+      </nav>
+    </div>
+
+    <!-- 접힘 1 — AI·개발자용 안내 보기 (기본 닫힘). 옮겨 온 섹션은 원문 그대로 렌더(텍스트 삭제 0) -->
+    <details class="foot-fold" id="aiDevInfo">
+      <summary><span data-i18n="aiDevSummary">AI·개발자용 안내 보기</span></summary>
+      <div class="foot-fold-body">
+        <p class="foot-dev">
+          <a href="/llms.txt">llms.txt</a> ·
+          <a href="/llms-full.txt">llms-full.txt</a> ·
+          <a href="/robots.txt">robots.txt</a> ·
+          <a href="/sitemap.xml">sitemap.xml</a> ·
+          <a href="/ai-catalog.json">ai-catalog.json</a> ·
+          <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">MCP 서버</a> ·
+          <a href="https://aidodo.kr/org/" target="_blank" rel="noopener">전체 조직도 (276명 · 50개국)</a>
+        </p>
+        <div class="dev-paper">
+          <p class="dev-lead dev-hero-lead" data-i18n="heroLead">AIDODO Pay는 B2B 인보이스와 결제 링크를 <strong>인허가를 가진 결제·정산 파트너</strong>에 연결하도록 설계한 소프트웨어입니다. 국내 원화 거래는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영하며, 주식회사 AIDODO는 아직 설립 전으로 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)입니다. <strong>지금 공개된 것은 시범 서비스이며, 파트너 계약을 마친 곳이 없어 현재는 실제 결제·정산이 일어나지 않습니다.</strong> 표시된 0.5%는 AIDODO 자사 결제 경로 자동 연결 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비는 별도입니다.</p>
+<!-- ============ 실제 가동 조건 (첫 화면 바로 아래) ============ -->
+<section class="live-notice" aria-label="실제 가동 조건" data-i18n-aria="ariaLiveNotice">
+  <div class="container ln-in">
+    <b data-i18n="liveB">지금 상태 — 시범 서비스 · 파트너 계약 완료 후 실자금 결제 가동 (현재 실자금 결제 불가)</b>
+    <span data-i18n="liveTx">이 사이트의 결제 엔진과 수수료 계산기는 공개된 시범 서비스입니다. 인허가 파트너와의 계약과 자격증명을 연결해야 실자금 결제가 가동되며, 계약을 마친 파트너가 없어 그전까지 실제 자금은 오가지 않습니다.</span>
+    <a href="#partners" data-i18n="liveCta">파트너 상태 자세히 →</a>
+  </div>
+</section>
+<!-- ============ PLAIN LANGUAGE (T11) ============ -->
+<section class="sec" id="plain" aria-labelledby="plainTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="plainKicker">먼저 이 네 단어만</span>
+      <h2 class="sec-h" id="plainTitle" data-i18n="plainH">비수탁 · x402 · 0.5%,<br>쉬운 말로 바꿔 봤습니다</h2>
+      <p class="sec-lead" data-i18n="plainLead">결제·정산 용어를 모르면 아래 표와 계산기가 잘 읽히지 않습니다. 처음 오셨다면 네 줄만 먼저 보고 넘어가세요.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <div class="card">
+        <span class="num">01</span>
+        <h3 data-i18n="pl1h">비수탁<span class="pl-en">&nbsp;Non-custodial</span></h3>
+        <p data-i18n="pl1p"><b>돈을 AIDODO가 보관하지 않는다</b>는 뜻입니다. 결제·정산은 인허가를 가진 파트너가 자기 이름·자기 계좌로 처리하고, AIDODO는 인보이스와 경로만 정합니다.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3 data-i18n="pl2h">레일 · 결제 경로 자동 연결<span class="pl-en">&nbsp;Rail · auto-connect</span></h3>
+        <p data-i18n="pl2p"><b>레일은 돈이 실제로 오가는 길</b>(계좌이체·카드·USDC 등)이고, <b>결제 경로 자동 연결은 그 길들을 인보이스 하나로 연결해 처리하는 일</b>입니다.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3 data-i18n="pl3h">x402<span class="pl-en">&nbsp;AI 자동 결제 규격</span></h3>
+        <p data-i18n="pl3p"><b>AI가 사람 없이 API를 호출할 때 건당 결제하는 규격</b>입니다. 매장에서 사람이 카드로 내는 결제가 아니라, 조회·검증 호출에 붙는 초소액 결제입니다.</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3 data-i18n="pl4h">0.5% 이용료<span class="pl-en">&nbsp;Orchestration fee</span></h3>
+        <p data-i18n="pl4p"><b>AIDODO가 직접 받는 수수료</b>입니다. 정산이 끝난 건에만 붙고, 고객 돈에서 빼지 않고 월말에 별도 인보이스로 청구합니다. 다만 <b>총비용은 아닙니다</b> — 카드사·PG·해외송금 등 파트너 실비가 따로 붙고, 그 정산 내역을 정리한 문서가 <b>정산 명세서</b>입니다.</p>
+      </div>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:18px">
+      <div class="card plain-fee">
+        <h3 data-i18n="plKrH">국내 원화 건 — 파트너 수수료 + AIDODO 0.5%</h3>
+        <ul class="plain-list">
+          <li data-i18n="plKr1">세금계산서 발행: 파트너 0% → <b>총 0.5%</b></li>
+          <li data-i18n="plKr2">원화 계좌이체: 파트너 0.3% → <b>총 0.8%</b></li>
+          <li data-i18n="plKr3">국내 정식 PG 카드: 파트너 2.2% → <b>총 2.7%</b></li>
+        </ul>
+        <p class="plain-cap" data-i18n="plKrP">국내 원화 건은 원화로 정산이 끝나므로 환전이 없습니다. 0.5%는 정산 완료 건에만 월말 인보이스로 붙습니다.</p>
+      </div>
+      <div class="card plain-fee">
+        <h3 data-i18n="plGlH">글로벌 건 — 파트너 원가 + AIDODO 0.5%</h3>
+        <ul class="plain-list">
+          <li data-i18n="plGl1">인허가 파트너 법정화폐 정산: 1.5% → <b>총 2.0%</b></li>
+          <li data-i18n="plGl2">Airwallex 달러 수취: 1.0% → <b>총 1.5%</b></li>
+          <li data-i18n="plGl3">외국환은행 T/T: 0.9% + $30 → <b>총 1.4% + $30</b></li>
+          <li data-i18n="plGl4">국내 카드 PG(선택): 2.2% → <b>총 2.7%</b> (카드 자동결제가 필요한 경로만)</li>
+        </ul>
+        <p class="plain-cap" data-i18n="plGlP">글로벌 건은 파트너가 환전·정산하면서 받는 원가가 붙습니다. 위 값은 제안·추정치이며 계약 조건으로 확정됩니다.</p>
+      </div>
+    </div>
+    <p class="sim-note" style="margin-top:16px" data-i18n="guideCta"><b>처음 오셨다면</b> — <a href="/non-custodial-guide/">비수탁 B2B 정산 가이드</a>에서 외국인 근로자 급여·정산 사전 신청, USD·JPY·VND·EUR 다통화 체크리스트, 에스크로 없이 대금 흐름 관리, 법률·세무 안전선을 한 페이지로 봅니다.</p>
+  </div>
+</section>
 <!-- ============ X402 MICROPAYMENTS ============ -->
 <section class="sec dark" id="x402">
   <div class="container">
@@ -1103,7 +1612,6 @@
     </div>
   </div>
 </section>
-
 <!-- ============ PAY HUB — 입출금·플랫폼 연결 중앙 허브 (Pro · KAMF) ============ -->
 <section class="sec" id="payhub" aria-labelledby="hubTitle">
   <div class="container">
@@ -1453,7 +1961,6 @@
     </div>
   </div>
 </section>
-
 <!-- ============ AGENT GUARDRAILS — 에이전트 결제 안전장치 콘솔 ============ -->
 <section class="sec soft" id="guardrails" aria-labelledby="grTitle">
   <div class="container">
@@ -1496,7 +2003,7 @@
       <div class="card gr-pc">
         <span class="num" data-i18n="grC2k">02 · CDP TEE 위임 서명</span>
         <h3 data-i18n="grC2h">EIP-3009 전용 정책 서명</h3>
-        <p data-i18n="grC2p">발신 서명은 코인베이스 TEE 보안 영역 안에서만 이뤄집니다. 위임 정책은 <code>EIP-3009 TransferWithAuthorization</code> 한 함수로 고정되고, 정확한 금액·수신 주소·최대 300초 유효기간·1회용 nonce를 벗어난 서명은 만들 수 없습니다.</p>
+        <p data-i18n="grC2p">발신 서명은 Coinbase CDP TEE 보안 영역 안에서만 이뤄집니다. 위임 정책은 <code>EIP-3009 TransferWithAuthorization</code> 한 함수로 고정되고, 정확한 금액·수신 주소·최대 300초 유효기간·1회용 nonce를 벗어난 서명은 만들 수 없습니다.</p>
       </div>
       <div class="card gr-pc">
         <span class="num" data-i18n="grC3k">03 · 정책 엔진</span>
@@ -1743,227 +2250,6 @@
     <p class="gr-footnote" data-i18n="grFootNote">AIDODO는 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 자금을 보관하지 않습니다. 이 콘솔은 공개된 시범 서비스이며 실자금 결제가 아닙니다.</p>
   </div>
 </section>
-
-<!-- ============ REMITTANCE · 글로벌 급여·송금 파트너 레일 ============ -->
-<section class="sec" id="remittance" aria-labelledby="rmTitle">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="rmKicker">글로벌 급여 · 송금 파트너 레일 · 비수탁 결제 경로 자동 연결</span>
-      <h2 class="sec-h" id="rmTitle" data-i18n="rmH">AIDODO는 돈을 들고 넘기지 않습니다 —<br>인가받은 송금 라이선스 파트너를 연결합니다</h2>
-      <p class="sec-lead" data-i18n="rmLead">한국에서 일하는 외국인 근로자 등 글로벌 노동자의 급여와 본국 용돈 송금을 AI 비서와 <code>pay.aidodo.kr</code>이 중개하도록 설계했습니다. AIDODO는 <b>자금을 보관하지 않고 직접 송금하지 않습니다(비수탁)</b>. AI 비서가 주문을 만들면 <b>인가받은 소액해외송금 라이선스 파트너사 API</b>가 자기 이름과 라이선스로 실제 송금을 수행하는 구조이며, 파트너 제휴는 법인 설립 후 정식 협의 예정으로 현재 계약 완료 파트너는 0곳입니다.</p>
-    </div>
-    <ul class="rm-meta reveal" aria-label="파트너 레일 파라미터" data-i18n-aria="ariaRmMeta">
-      <li><span>partnerRail</span><code id="rmPartnerRail">licensed_remittance_partner</code></li>
-      <li><span>custody</span><code id="rmCustody">false</code></li>
-      <li><span>status</span><code id="rmStatus" data-i18n="rmStatus">법인 설립 후 파트너 제휴 대기</code></li>
-    </ul>
-    <div class="grid g3 reveal rm-cards" style="margin-top:20px">
-      <article class="card rm-card rm-main">
-        <span class="rm-tag" data-i18n="rmMainTag">예정 파트너 후보 · 1순위(협의 예정)</span>
-        <h3>SentBe <small data-i18n="rmSentSmall">센트비</small></h3>
-        <p class="rm-products"><code>SENDA</code> B2B API · <code>Kala</code></p>
-        <p data-i18n="rmMainP">법인 설립 후 정식 제휴를 협의할 예정인 1순위 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 SENDA B2B API는 대량 급여를 최대 174개국·31개 통화로 정산하고, 스테이블코인 오프램프 Kala는 x402 연계 정산까지 연결하는 구성을 제안합니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
-      </article>
-      <article class="card rm-card">
-        <span class="rm-tag" data-i18n="rmSupTag">예정 파트너 후보 · 보완 레일 (베트남 · 현장 수령)</span>
-        <h3>Hanpass <small data-i18n="rmHanSmall">한패스</small></h3>
-        <p class="rm-products" data-i18n="rmHanProducts">해외송금 API</p>
-        <p data-i18n="rmHanP">법인 설립 후 제휴를 협의할 예정인 보완 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 베트남 BIDV 등 100+ 은행 · 평균 3분 송금 · 캐시픽업 기능을 제공하며, 현장에서 바로 받는 근로자에게 빠르게 닿는 보완 레일을 목표로 합니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
-      </article>
-      <article class="card rm-card">
-        <span class="rm-tag" data-i18n="rmSupTag2">예정 파트너 후보 · 보완 레일 (베트남 현지 은행)</span>
-        <h3>GME Remit</h3>
-        <p class="rm-products"><code>SPS</code> · <code>VAS</code> B2B API</p>
-        <p data-i18n="rmGmeP">법인 설립 후 제휴를 협의할 예정인 보완 예정 파트너 후보입니다. 공개된 상품 안내 기준으로 SPS(24/7 대량 크로스보더 지급)와 VAS(가상계좌 수금) B2B API로 베트남 현지 은행·현장 수령을 보완할 예정입니다 — <b>계약 완료 파트너는 현재 0곳</b>입니다.</p>
-      </article>
-    </div>
-    <div class="callout reveal" style="margin-top:20px" data-i18n="rmPrinciple"><b>원칙 — 비수탁 결제 경로 자동 연결.</b> AIDODO는 자금을 미보관(custody: false)하고, 법적 송금은 인가받은 소액해외송금 라이선스 파트너사가 수행할 예정입니다. AIDODO 법인 설립 후 정식 API 제휴 연동을 협의할 예정이며, 계약 완료 파트너는 현재 0곳입니다(법인 설립 후 파트너 제휴 대기).</div>
-  </div>
-</section>
-
-<!-- ============ ROUTES ============ -->
-<section class="sec" id="routes">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="routesKicker">라우팅</span>
-      <h2 class="sec-h" data-i18n="routesH">세 개의 정상 경로와,<br>두 개의 열지 않는 문</h2>
-      <p class="sec-lead" data-i18n="routesLead">아래 표는 엔진(<code>engine/src/routing.js</code>)이 실제로 쓰는 규칙입니다. 법적으로 열 수 없는 경로는 목록에 올리지 않고, 요청이 들어오면 차단 사유와 함께 법정화폐 경로로 대체합니다.</p>
-    </div>
-    <div class="tbl-wrap reveal">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th data-i18n="rtTh1">상황</th>
-            <th data-i18n="rtTh2">라우팅</th>
-            <th data-i18n="rtTh3">정산 주체</th>
-            <th data-i18n="rtTh4">정산</th>
-            <th data-i18n="rtTh5">추정 요율</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rowh" data-i18n="rt1c1">국내 기업 ↔ 국내 기업</td>
-            <td data-i18n="rt1c2">전자세금계산서 + 국내 은행 법인계좌 직접 계좌이체(가상계좌·펌뱅킹) · 카드 자동결제는 국내 카드 PG(선택)</td>
-            <td>KR</td>
-            <td data-i18n="rt1c4">원화 · D+0~D+3</td>
-            <td class="price" data-i18n="rt1c5">0.5 ~ 2.7%</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="rt2c1">해외 바이어 → 국내 기업</td>
-            <td data-i18n="rt2c2">Airwallex 해외 수취 계좌(달러) 또는 인허가 파트너(Triple-A, 검토) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) · 외국환은행 T/T</td>
-            <td>KR</td>
-            <td data-i18n="rt2c4">원화 · D+1 (T/T 1~3 영업일)</td>
-            <td class="price" data-i18n="rt2c5">1.5% / 2.0% / 1.4% + $30</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="rt3c1">해외 기업 ↔ 해외 기업</td>
-            <td data-i18n="rt3c2">Airwallex 글로벌 수취 계좌(연동 예정·계약 대기) · 외국환은행 T/T</td>
-            <td>KR</td>
-            <td data-i18n="rt3c4">USD · D+1~D+3 (T/T 1~3 영업일)</td>
-            <td class="price" data-i18n="rt3c5">1.4% + $30 ~ 2.0%</td>
-          </tr>
-          <tr class="is-blocked">
-            <td class="rowh" data-i18n="rt4c1">국내 수취인 · 스테이블코인 직접 수취</td>
-            <td data-i18n="rt4c2"><b>차단</b> — 원화 계좌이체·세금계산서·국내 PG 또는 파트너 법정화폐 정산으로 대체</td>
-            <td>—</td>
-            <td data-i18n="rt4c4">법정화폐만</td>
-            <td class="price" data-i18n="rt4c5">제공하지 않음</td>
-          </tr>
-          <tr class="is-blocked">
-            <td class="rowh" data-i18n="rt5c1">허용 확인 안 된 관할의 해외 스테이블코인</td>
-            <td data-i18n="rt5c2"><b>보류</b> — 인허가 파트너 컴플라이언스 검토 후 개방</td>
-            <td>—</td>
-            <td data-i18n="rt5c4">USD 법정화폐</td>
-            <td class="price" data-i18n="rt5c5">관할 검토 필요</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sim-note" style="margin-top:14px" data-i18n="routesNote">표시 요율은 파트너 원가 + AIDODO 결제 경로 자동 연결 이용료(0.5%) 합계입니다. 요율은 제안·추정치이며 패널티·환율 스프레드·정산 주기는 파트너 계약에서 확정됩니다. 0.5%는 AIDODO 자사 수수료일 뿐 총비용이 아니며, 표의 경로는 설계 기준으로 현재는 시범 서비스 단계라 실자금 결제가 가동되지 않습니다.</p>
-  </div>
-</section>
-
-<!-- ============ PARTNER STATUS ============ -->
-<section class="sec soft" id="partners">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="ptKicker">파트너 상태</span>
-      <h2 class="sec-h" data-i18n="ptH">계약 완료 파트너 0곳,<br>나머지는 모두 예정·연동 대기입니다</h2>
-      <p class="sec-lead" data-i18n="ptLead">결제·정산은 인허가 파트너가 자기 이름과 자기 계좌로 수행합니다. 아래는 2026-12-20 기준 계약 상태이며, <b>계약 완료</b>와 <b>예정·연동 대기</b>를 구분해 적었습니다. 계약을 마친 파트너가 없는 경로는 <b>실자금 결제가 가동되지 않습니다</b> — 지금은 시범 서비스 단계입니다.</p>
-    </div>
-    <div class="pt-cards reveal">
-      <div class="pt-card is-done">
-        <span class="pt-k" data-i18n="ptDoneK">계약 완료</span>
-        <b class="pt-v">0</b>
-        <span class="pt-d" data-i18n="ptDoneD">실자금 결제·정산이 가동되는 파트너는 아직 없습니다.</span>
-      </div>
-      <div class="pt-card is-wait">
-        <span class="pt-k" data-i18n="ptWaitK">예정 · 연동 대기</span>
-        <b class="pt-v">8</b>
-        <span class="pt-d" data-i18n="ptWaitD">계약·자격증명 연결 전 — 요율·정산 주기는 계약에서 확정됩니다.</span>
-      </div>
-    </div>
-    <div class="tbl-wrap reveal" style="margin-top:22px">
-      <table class="tbl tbl-partners">
-        <thead>
-          <tr>
-            <th data-i18n="ptTh1">파트너</th>
-            <th data-i18n="ptTh2">맡는 일</th>
-            <th data-i18n="ptTh3">계약 상태</th>
-            <th data-i18n="ptTh4">실자금 결제</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rowh" data-i18n="ptR1c1">국내 은행 계좌이체 · 세금계산서</td>
-            <td data-i18n="ptR1c2">국내 은행 법인계좌 직접 계좌이체 · 가상계좌 · 펌뱅킹 + 전자세금계산서</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR2c1">국내 카드 PG (선택)</td>
-            <td data-i18n="ptR2c2">카드 자동결제가 필요한 경로에만 국내 카드 결제·매입</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR3c1">Airwallex</td>
-            <td data-i18n="ptR3c2">해외 수취·글로벌 정산 (한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기)</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR4c1">Triple-A (검토)</td>
-            <td data-i18n="ptR4c2">해외 바이어 결제의 원화 정산(D+1) 검토</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR5c1">외국환은행 T/T</td>
-            <td data-i18n="ptR5c2">해외 송금·원화 환전</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR6c1">센트비(SentBe)</td>
-            <td data-i18n="ptR6c2">글로벌 급여·해외 송금 파트너 예정 (법인 설립 후 제휴 협의)</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR7c1">한패스(Hanpass)</td>
-            <td data-i18n="ptR7c2">베트남·현장 수령 보완 송금 파트너 예정</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="ptR8c1">GME Remit</td>
-            <td data-i18n="ptR8c2">B2B 해외 송금 파트너 예정 (SPS·VAS API)</td>
-            <td><span class="st st-wait" data-i18n="ptWaitTag">예정 · 연동 대기</span></td>
-            <td data-i18n="ptNoTag">불가 (계약 전)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sim-note" style="margin-top:12px" data-i18n="ptNote">표의 상태는 2026-12-20 기준입니다. 파트너와의 계약이 완료되면 이 표의 상태가 <b>계약 완료</b>로 바뀌고 그 경로부터 실자금 결제가 가동됩니다. 그전까지 이 사이트는 시범 서비스 단계로, 결제가 실제로 일어나지 않고 원장에 결제·정산 대기 상태만 쌓입니다.</p>
-  </div>
-</section>
-
-<!-- ============ ENTITIES ============ -->
-<section class="sec dark" id="entities">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="entKicker">한국 법인 단일 정산 체계</span>
-      <h2 class="sec-h" data-i18n="entH">한국 법인 단일 체제,<br>국내는 은행 계좌이체·전자세금계산서로, 해외 수취는 Airwallex로</h2>
-      <p class="sec-lead" data-i18n="entLead">홍콩 법인은 설립하지 않고 한국 법인 단일 체제로 운영합니다. 국내 원화 거래·세금계산서는 국내 은행 법인계좌(직접 계좌이체·가상계좌/펌뱅킹)와 전자세금계산서로 처리하고, 카드 자동결제가 필요한 경로에만 국내 PG를 선택 적용합니다. 해외 수취·글로벌 정산은 Airwallex(한국 법인 또는 글로벌 수취 레일 연동 예정·계약 대기)와 외국환은행 T/T 등으로 연결합니다. 주식회사 AIDODO는 아직 설립 전으로, 한국 법인은 설립 추진 중(12월 30일 세무사 미팅 예정)이며 AIDODO는 자금을 보관하지 않습니다.</p>
-    </div>
-    <div class="grid g2 reveal">
-      <div class="ent-card">
-        <div class="ent-top"><span class="ent-flag">KR</span><span class="ent-name" data-i18n="ent1n">AIDODO 한국 법인 — 국내 원화 거래·세금계산서 (설립 추진 중)</span></div>
-        <p class="ent-role" data-i18n="ent1r">국내 원화 거래·세금계산서 — <span class="st st-wait">설립 추진 중 · 12월 30일 세무사 미팅 예정</span></p>
-        <ul class="ent-list">
-          <li data-i18n="ent1l1">국내 은행 법인계좌 — 직접 계좌이체 · 가상계좌 · 펌뱅킹</li>
-          <li data-i18n="ent1l2">전자세금계산서 — 홈택스 또는 연동 API로 발행</li>
-          <li data-i18n="ent1l3">국내 카드 PG — 카드 자동결제가 필요한 경로에만 선택 적용</li>
-          <li class="is-no" data-i18n="ent1l4">국내 수취인 스테이블코인 직접 수취 — 제공하지 않음</li>
-        </ul>
-      </div>
-      <div class="ent-card">
-        <div class="ent-top"><span class="ent-flag">GL</span><span class="ent-name" data-i18n="ent2n">해외 수취·글로벌 정산 — Airwallex · 외국환은행 T/T</span></div>
-        <p class="ent-role" data-i18n="ent2r">해외 바이어 결제·달러 수취 — <span class="st st-wait">연동 예정 · 계약 대기</span></p>
-        <ul class="ent-list">
-          <li data-i18n="ent2l1">Airwallex — 한국 법인 또는 글로벌 수취 레일 연동 예정 · 계약 대기</li>
-          <li data-i18n="ent2l2">외국환은행 T/T — 해외 송금·원화 환전 (파트너 0.9% + $30)</li>
-          <li data-i18n="ent2l3">인허가 파트너(Triple-A) 법정화폐 정산 → 외국환은행 계좌 원화 입금(D+1) — 검토</li>
-          <li class="is-no" data-i18n="ent2l4">홍콩 법인 설립 안 함 — 한국 법인 단일 운영</li>
-        </ul>
-        <p class="ent-fee" data-i18n="ent2fee">모든 해외 정산 건에 AIDODO 결제 경로 자동 연결 이용료 0.5%가 월말 인보이스로 별도 청구됩니다(자금에서 차감하지 않음). 0.5%는 AIDODO 자사 수수료이며, 파트너 실비가 별도로 붙습니다.</p>
-      </div>
-    </div>
-    <div class="callout callout-dark reveal" data-i18n="entCallout"><b>정산 주체는 한국 법인 단일로 기록됩니다.</b> 엔진은 국내 수취인 요청을 수단과 무관하게 한국 법인(KR)으로 고정하고, 해외 수취도 같은 한국 법인의 Airwallex·외국환은행 T/T 레일로 연결합니다. 사후 감사에서 어느 거래를 한국 법인이 정산했는지 추적할 수 있습니다.</div>
-  </div>
-</section>
-
 <!-- ============ LEGAL ============ -->
 <section class="sec" id="legal">
   <div class="container">
@@ -2026,7 +2312,6 @@
     <div class="callout reveal" style="margin-top:20px" data-i18n="legalCallout"><b>법률 검토 안내.</b> 이 페이지는 제품의 동작 규칙을 설명하는 것이며 법률 자문이 아닙니다. 개별 거래의 적법성·세무 처리는 거래 당사자와 그 자문(세무사·변호사)이 확인해야 합니다. 규제가 바뀌면 엔진의 안전장치과 이 페이지를 함께 갱신합니다.</div>
   </div>
 </section>
-
 <!-- ============ ENGINE ============ -->
 <section class="sec soft" id="engine">
   <div class="container">
@@ -2070,7 +2355,6 @@ payment.entity;  // "KR"</code></pre>
     <p class="sim-note" style="margin-top:16px" data-i18n="engNote">엔진은 시범 서비스로 공개되어 있으며, 실제 정산은 인허가 파트너 계약과 자격증명을 연결한 뒤 가동됩니다. 테스트용 샌드박스 어댑터는 실거래를 만들지 않습니다.</p>
   </div>
 </section>
-
 <!-- ============ SETTLEMENT × TRACE ============ -->
 <section class="sec soft" id="settle">
   <div class="container">
@@ -2163,74 +2447,6 @@ payment.entity;  // "KR"</code></pre>
     <p class="sim-note" style="margin-top:14px" data-i18n="stAdminNote">정산 대조 화면은 관리자 전용입니다 — <a href="https://cloud.aidodo.kr/admin/#trace">cloud.aidodo.kr/admin/#trace</a> (TRACE × PAY) · <a href="https://cloud.aidodo.kr/admin/#settlement">정산 · 배분</a>. 회원은 계정 화면에서 내 정산 명세서와 정산 계좌를 확인합니다.</p>
   </div>
 </section>
-
-<!-- ============ PLATFORMS ============ -->
-<!-- ============ 판크 × 피클 — 3줄 가이드 · 진입점 ============ -->
-<section class="sec" id="panc-pickle" aria-labelledby="ppTitle">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="ppKicker">판크 × 피클 · PANC × Pickle</span>
-      <h2 class="sec-h" id="ppTitle" data-i18n="ppH">정산·수수료는 담당 판크에게 먼저 묻고,<br>반복되는 조회는 내 피클이 합니다</h2>
-      <p class="sec-lead" data-i18n="ppLead">결제·정산 조건은 결제·정산 본부의 <b>판크 AI 명함</b>이 24시간 1차 응대하고, 내 정산 명세서·수익 배분·결제 진행 같은 반복 조회는 <b>내 AI 비서(피클)</b>가 위임 토큰과 도도 MCP로 대신합니다. 실제 돈이 나가는 지급·환불·계약만 사람 승인으로 남깁니다.</p>
-    </div>
-    <ol class="pp-steps reveal">
-      <li class="pp-step">
-        <span class="pp-n" aria-hidden="true">1</span>
-        <h3 data-i18n="pp1h">담당 판크 AI 명함에게 먼저 묻습니다</h3>
-        <p data-i18n="pp1p">정산 주기·수수료·계약 조건이 궁금하면 <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a>의 결제·정산 본부 명함에 먼저 물어보세요. <b>AI가 24시간 1차 응대</b>하고, 계약·견적처럼 사람이 정할 것만 사람에게 넘깁니다.</p>
-      </li>
-      <li class="pp-step">
-        <span class="pp-n" aria-hidden="true">2</span>
-        <h3 data-i18n="pp2h">내 피클에 위임 토큰 · 도도 MCP를 연결합니다</h3>
-        <p data-i18n="pp2p">헤더의 <b>🥒 피클 연동</b>에서 연결 한 줄을 복사해 피클 채팅창에 붙여넣으면, 피클이 내 계정의 정산 명세서·수익 배분·인보이스 진행을 읽고 정리합니다. 조회는 <b>내 계정(통합회원) 권한</b>으로 이뤄지고, MCP 주소는 <span class="pp-code">https://api.aidodo.kr/mcp</span> 하나입니다.</p>
-      </li>
-      <li class="pp-step">
-        <span class="pp-n" aria-hidden="true">3</span>
-        <h3 data-i18n="pp3h">중요한 최종 결정만 내 승인으로 확정합니다</h3>
-        <p data-i18n="pp3p">지급 확정·환불·계약 서명은 위임 키로 열리지 않습니다. 서버가 finance·contract 권한을 발급 단계에서 거부하고, <b>내 승인(PPR 승인선)</b>이 있어야 돈이 나갑니다.</p>
-      </li>
-    </ol>
-    <div class="pp-grid">
-      <a class="pp-panc" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener noreferrer" aria-label="최유진 — 결제·정산 본부장 판크 AI 명함" data-i18n-aria="ariaPancChoi">
-        <span class="pp-photo"><img src="assets/choeyujin-panc.webp" width="400" height="400" loading="lazy" decoding="async" alt="최유진 — 결제·정산 본부장" data-i18n-alt="ppAlt"></span>
-        <span class="pp-body">
-          <span class="pp-k" data-i18n="ppPk">판크(PANC) · 결제·정산 본부 · 24시간</span>
-          <span class="pp-name"><span data-i18n="ppName">최유진</span><span data-i18n="ppHead">본부장</span></span>
-          <span class="pp-role" data-i18n="ppRole">결제·정산 본부장 · 26년 차</span>
-          <span class="pp-d" data-i18n="ppD">비수탁 결제 경로 자동 연결·x402 안전장치·한국 법인 단일 정산과 세금계산서를 맡습니다. 수수료율·정산 주기·계약 조건을 명함에서 바로 물어보세요.</span>
-          <span class="pp-a" data-i18n="ppA">panc.krsys.net 에서 바로 묻기 ↗</span>
-        </span>
-      </a>
-      <div class="pp-pickle">
-        <span class="pp-pk-k" data-i18n="ppPickleK">내 AI 비서 · 피클</span>
-        <span class="pp-pk-h" data-i18n="ppPickleH">정산 명세서·수수료 내역, 피클이 대신 읽고 정리합니다</span>
-        <span class="pp-pk-p" data-i18n="ppPickleP">로그인 한 번이면 <b>만료 없는 위임 토큰</b>이 발급되고, 연결 한 줄을 피클에 붙여넣는 것으로 끝납니다. 다른 AI 비서(ChatGPT·Claude·Gemini)도 같은 한 줄을 그대로 씁니다.</span>
-        <button class="pp-pk-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal">
-          <span aria-hidden="true">🥒</span><span data-i18n="ppPickleBtn">피클 연결 · 정산 내역 조회</span>
-        </button>
-        <span class="pp-pk-mcp">MCP · https://api.aidodo.kr/mcp</span>
-        <span class="pp-pk-note" data-i18n="ppPickleNote">위임 키로 할 수 있는 일 — 정산 명세서·수익 배분·수수료 내역 조회, 인보이스·결제 진행 확인. 할 수 없는 일 — 지급 확정·환불·계약 서명.</span>
-      </div>
-    </div>
-    <div class="sales-block" id="sales-specialists">
-      <div class="sales-card-row">
-        <a class="sales-card" href="https://panc.krsys.net/c/cmxx4vqdh00p8kewd4ary16yt" target="_blank" rel="noopener noreferrer" aria-label="강예린 — 해외송금·비수탁 결제(Pay)·x402 영업 대표 판크 AI 명함">
-          <span class="sales-k" data-i18n="salesK">판크(PANC) · 전문 영업 · 24시간</span>
-          <b data-i18n="salesN1">강예린</b>
-          <small data-i18n="salesR1">해외송금·비수탁 결제(Pay)·x402 영업 대표</small>
-          <span class="sales-go" data-i18n="salesGo">PANC 명함 열기 ↗</span>
-        </a>
-        <div class="sales-body">
-          <h3 data-i18n="salesH">전문 영업 · 결제·정산 본부</h3>
-          <p data-i18n="salesLead">전문 영업 담당이 해외송금·비수탁 결제·x402를 도입할 기업 고객을 찾아 첫 제안과 미팅 연결을 맡습니다. 수수료율·정산 주기·계약 조건 확정은 담당 본부장 검토 후 대표 승인으로 확정됩니다.</p>
-          <p class="sales-dir" data-i18n="salesDir">AIDODO 판크 AI 명함 100명 체제(의장 포함 · AI 직원 99명 · 전문 영업 39명) — <a href="https://panc.krsys.net" target="_blank" rel="noopener">panc.krsys.net 전체 디렉터리 ↗</a></p>
-        </div>
-      </div>
-    </div>
-    <p class="pp-note" data-i18n="ppNote"><b>지금은 시범 서비스 단계입니다.</b> 정산 내역 조회는 실제 계정 데이터로 동작하지만, 실자금 결제·지급은 계약을 마친 결제·정산 파트너가 연결된 뒤에 가동됩니다.</p>
-  </div>
-</section>
-
 <section class="sec" id="platforms">
   <div class="container">
     <div class="sec-head reveal">
@@ -2266,257 +2482,27 @@ payment.entity;  // "KR"</code></pre>
     </div>
   </div>
 </section>
-
-<!-- ============ FAQ ============ -->
-<section class="sec soft" id="faq">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="faqKicker">자주 묻는 질문</span>
-      <h2 class="sec-h" data-i18n="faqH">먼저 확인하는 열한 가지</h2>
-    </div>
-    <div class="qa reveal">
-      <details open>
-        <summary data-i18n="q0">지금 실제로 결제할 수 있나요?</summary>
-        <p data-i18n="a0">아니요. 지금은 <b>시범 서비스 단계</b>로, 계약을 마친 결제·정산 파트너가 없어 <b>실자금 결제·정산이 되지 않습니다</b>. 결제 엔진·수수료 계산기·원장은 공개된 시범 서비스이며, 파트너 계약과 연동이 끝나는 경로부터 실자금 결제가 가동됩니다. 표시된 0.5%는 AIDODO 자사 결제 경로 자동 연결 수수료일 뿐 총비용이 아니고, 카드사·PG·해외송금 등 파트너 실비가 별도입니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q1">국내 법인이 스테이블코인으로 무역대금을 받을 수 있나요?</summary>
-        <p data-i18n="a1">제공하지 않습니다. 2026-12-03 시행 개정 외국환거래법 아래에서도 무역대금의 스테이블코인 직접 수령·환전은 허용되지 않습니다. 국내 수취인에게는 원화 계좌이체·세금계산서·국내 정식 PG, 또는 해외 바이어 결제의 인허가 파트너 원화 정산(D+1)·외국환은행 T/T만 라우팅합니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q2">AIDODO가 고객의 돈을 보관하나요?</summary>
-        <p data-i18n="a2">아닙니다. AIDODO는 VASP·PG·외국환업자가 아닌 B2B 인보이스·결제 링크 SaaS이며, 자금의 수취·보관·환전·송금을 하지 않습니다. 정산은 인허가를 가진 파트너(국내 은행, 국내 카드 PG(선택), Airwallex, 외국환은행, Triple-A(검토))가 수행합니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q3">해외 바이어가 USDC로 결제하면 어떻게 정산되나요?</summary>
-        <p data-i18n="a3">AIDODO는 스테이블코인 직접 수취를 제공하지 않습니다. 해외 바이어 결제는 Airwallex 해외 수취 계좌(연동 예정·계약 대기) 또는 인허가 파트너(Triple-A, 검토)의 법정화폐 정산으로 외국환은행 계좌에 원화를 입금(D+1)하거나 외국환은행 T/T로 받습니다. 국내 법인의 직접 수취는 어느 경우에도 열지 않습니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q4">표시된 수수료가 확정 금액인가요?</summary>
-        <p data-i18n="a4">아닙니다. 사이트와 엔진의 요율은 제안·추정치이며, 실제 수수료는 인허가 파트너와의 계약 조건으로 확정됩니다. 견적 단계에서 파트너 조건과 통화·정산 주기를 함께 확인합니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q5">AIDODO Pay 이용료(0.5%)는 어떻게 청구되나요?</summary>
-        <p data-i18n="a5">AIDODO Pay는 고객 자금에서 수수료를 직접 공제(차감)하지 않습니다. 결제·정산은 인허가 파트너가 자기 명의로 수행하고, AIDODO는 <b>정산 완료 건을 기준으로 월말 SaaS 결제 경로 자동 연결 이용료(0.5%) 인보이스를 별도 발행·청구</b>합니다. 0.5%는 <b>AIDODO 자사 수수료일 뿐 총비용이 아니며</b>, 계산기의 총 비용은 파트너 원가(예: Triple-A 1.5%, Airwallex 1.0%, 국내 카드 PG 2.2%)와 AIDODO 이용료 0.5%를 합한 금액입니다.</p>
-      </details>
-      <details>
-        <summary data-i18n="q6">AI 에이전트가 1센트 미만을 결제하려면 어떻게 하나요?</summary>
-        <p data-i18n="a6">x402(HTTP 402 표준)와 Circle Nanopayments를 쓰면 됩니다. 사람이 매장에서 내는 결제가 아니라 <b>AI 에이전트가 사람 없이 조회·검증·API 호출을 할 때 건당 결제하는 레일</b>입니다. x402는 월 1,000건까지 무료, 이후 건당 $0.001에 USDC(Base·Solana)로 결제되고 최소 단위는 $0.001입니다. Circle Nanopayments는 배치 정산으로 가스비 0원, 최소 단위 $0.000001입니다. 사람 결제는 기존 카드·국내 PG·인허가 파트너 정산을 그대로 씁니다. 국내 수취인·국내 사업자 거래에는 이 레일을 열지 않고, 선불 충전 크레딧과 월말 0.5% 정산 또는 국내 PG로 분기합니다.</p>
-      </details>
-
-      <details lang="ko">
-        <summary data-i18n="q7">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
-        <p data-i18n="a7">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</p>
-      </details>
-      <details lang="ko">
-        <summary data-i18n="q8">요금과 비수탁 원칙은 어떻게 되나요?</summary>
-        <p data-i18n="a8">AIDODO Pay는 비수탁 결제 경로 자동 연결 SaaS입니다 — AIDODO는 VASP·PG·외국환업자가 아니며 고객의 자금·가상자산을 수취·보관·환전·송금하지 않습니다. 요금은 정산 완료 건 기준 AIDODO 이용료 0.5%(월말 별도 인보이스) + 인허가 파트너 원가 별도(파트너가 정산 시 공제)입니다. 현재는 시범 서비스 단계로 실자금 결제·정산은 파트너 계약 후 가동되며, 표시 요율은 제안·추정치입니다. 최종 수수료는 인허가 파트너 계약 조건으로 확정됩니다.</p>
-      </details>
-      <details lang="ko">
-        <summary data-i18n="q9">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
-        <p data-i18n="a9">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 시범 서비스)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</p>
-      </details>
-      <details lang="ko">
-        <summary data-i18n="q10">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
-        <p data-i18n="a10">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ INQUIRY ============ -->
-<section class="sec" id="inquiry">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="iqKicker">도입 문의</span>
-      <h2 class="sec-h" data-i18n="iqH">어느 거래부터 연결할지 정합니다</h2>
-      <p class="sec-lead" data-i18n="iqLead">회사명·연락처·거래 형태를 남겨 주세요. 국내 수취인지, 해외 법인 간 거래인지에 따라 연결할 파트너와 준비 서류가 달라집니다. 명함으로 문의하시면 AI가 24시간 접수합니다.</p>
-    </div>
-    <div class="inq-grid reveal">
-      <div class="panel">
-        <h3 data-i18n="formH">도입 문의</h3>
-        <p class="sub" data-i18n="formSub">필수 항목은 회사명과 이메일입니다. 나머지는 비워 두셔도 됩니다.</p>
-        <form class="rfq" id="rfqForm" novalidate>
-          <div class="frow">
-            <div class="field">
-              <label for="f_company" data-i18n="lCompany">회사명 <span class="req">*</span></label>
-              <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
-            </div>
-            <div class="field">
-              <label for="f_name" data-i18n="lName">담당자명</label>
-              <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
-            </div>
+          <div class="dev-panc">
+                    <a class="panc-card" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" style="margin-top:18px">
+                      <span class="panc-photo"><img src="assets/choeyujin-panc.webp" alt="최유진 — 결제·정산 본부장" data-i18n-alt="pcAlt" width="400" height="400" loading="lazy"></span>
+                      <span class="panc-body">
+                        <span class="pc-k" data-i18n="pcK">판크(PANC) · 24시간 문의 창구</span>
+                        <span class="pc-name" data-i18n="pcName">최유진</span>
+                        <span class="pc-role" data-i18n="pcRole">결제·정산 본부장 · 26년 차</span>
+                        <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 정산·수수료·계약 조건을 접수해 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
+                        <span class="pc-a" data-i18n="pcA">panc.krsys.net 에서 바로 문의 ↗</span>
+                      </span>
+                    </a>
           </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f_email" data-i18n="lEmail">이메일 <span class="req">*</span></label>
-              <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
-            </div>
-            <div class="field">
-              <label for="f_market" data-i18n="lMarket">업종·거래 형태</label>
-              <input id="f_market" name="market" type="text" data-i18n-ph="phMarket" placeholder="예: 부품 제조 · 동남아 수출">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f_category" data-i18n="lCategory">관심 정산 경로</label>
-              <select id="f_category" name="category">
-                <option value="" data-i18n="optNone">아직 미정</option>
-                <option value="kr-domestic" data-i18n="optKr">국내 원화 정산 (세금계산서·계좌이체·PG)</option>
-                <option value="kr-inbound" data-i18n="optKrIn">해외 바이어 → 국내 원화 정산</option>
-                <option value="global-collection" data-i18n="optHk">해외 수취·글로벌 정산 (Airwallex·외국환은행 T/T)</option>
-                <option value="platform" data-i18n="optPlatform">플랫폼 연동 (aidodo · b2b · cloud · bpo)</option>
-                <option value="micro" data-i18n="optMicro">AI 초소액 결제 (x402 · 호출당 과금)</option>
-                <option value="other" data-i18n="optOther">기타</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f_qty" data-i18n="lQty">월 거래 건수·금액</label>
-              <input id="f_qty" name="quantity" type="text" data-i18n-ph="phQty" placeholder="예: 월 20건 · 건당 $10,000">
-            </div>
-          </div>
-          <div class="field">
-            <label for="f_message" data-i18n="lMessage">연결하고 싶은 결제</label>
-            <textarea id="f_message" name="message" data-i18n-ph="phMessage" placeholder="예: 미국 바이어가 카드로 결제하고 국내 계좌로 원화 정산받고 싶습니다."></textarea>
-            <div class="hint" data-i18n="msgHint">거래 당사자의 국가와 통화를 적어 주시면 더 정확히 안내합니다.</div>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="f_hp">website</label>
-            <input id="f_hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="consent-row">
-            <label class="consent" for="f_consent">
-              <input id="f_consent" name="consent" type="checkbox" required>
-              <span data-i18n="lConsent"><b>[필수]</b> 개인정보 수집·이용에 동의합니다. 회사명·담당자명·이메일·문의 내용을 도입 상담과 견적 안내에만 사용하고, 목적이 끝나면 파기합니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span>
-            </label>
-            <p class="consent-note" data-i18n="lReply">보내 주시면 <b>영업일 24시간 안에</b> 회신드립니다 · 바로 연결 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a></p>
-          </div>
-          <div class="form-foot">
-            <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="btnSubmit">문의 접수하기</button>
-            <a class="btn btn-outline btn-sm" href="mailto:godori@aidodo.kr?subject=AIDODO%20Pay%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
-            <button class="btn btn-outline btn-sm cs-inline-btn" type="button" data-cs-open data-i18n="btnAiChat">💬 AI 상담</button>
-          </div>
-          <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 도입 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
-          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요.</p>
-          <p class="mail-fallback" id="mailFallback" hidden>
-            <span data-i18n="mailFallbackText">브라우저에서 접수 API로 바로 보내지 못했습니다. 같은 내용을 이메일로 보낼 수 있습니다.</span>
-            <a class="btn btn-outline btn-sm" id="mailFallbackLink" href="mailto:godori@aidodo.kr" data-i18n="mailFallbackBtn">이메일로 보내기</a>
-          </p>
-        </form>
-        <div class="result" id="result" role="status" aria-live="polite">
-          <h4 data-i18n="resH">문의가 접수되었습니다</h4>
-          <p data-i18n="resP">담당자가 확인한 뒤 회신드립니다. 아래 접수번호를 함께 알려 주시면 더 빠르게 확인할 수 있습니다.</p>
-          <div class="ref" id="refNo">—</div>
-          <div class="again"><button class="btn btn-outline btn-sm" type="button" id="againBtn" data-i18n="resAgain">새 문의 작성</button></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 data-i18n="ctH">바로 연결</h3>
-        <p class="sub" data-i18n="ctSub">24시간 명함 접수 · 이메일 · 회사 사이트</p>
-        <div class="contact-list">
-          <div class="row">
-            <div class="k" data-i18n="ct1k">판크 명함</div>
-            <div class="v"><a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="ct1v">최유진 · 결제·정산 본부장 AI 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 사람이 확인 후 확정</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct2k">이메일</div>
-            <div class="v"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><small data-i18n="ct2s">도입·견적 문의 · 영업일 24시간 내 회신</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct3k">회사</div>
-            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">운영: 최유진 본부장 · 결제·정산 본부 (26년 차)</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct4k">결제 API</div>
-            <div class="v"><a href="https://api.aidodo.kr/health" target="_blank" rel="noopener">api.aidodo.kr ↗</a><small data-i18n="ct4s">문의 접수 API 상태</small></div>
-          </div>
-        </div>
-        <a class="panc-card" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" style="margin-top:18px">
-          <span class="panc-photo"><img src="assets/choeyujin-panc.webp" alt="최유진 — 결제·정산 본부장" data-i18n-alt="pcAlt" width="400" height="400" loading="lazy"></span>
-          <span class="panc-body">
-            <span class="pc-k" data-i18n="pcK">판크(PANC) · 24시간 문의 창구</span>
-            <span class="pc-name" data-i18n="pcName">최유진</span>
-            <span class="pc-role" data-i18n="pcRole">결제·정산 본부장 · 26년 차</span>
-            <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 정산·수수료·계약 조건을 접수해 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
-            <span class="pc-a" data-i18n="pcA">panc.krsys.net 에서 바로 문의 ↗</span>
-          </span>
-        </a>
-        <div class="callout" style="margin-top:16px" data-i18n="ctCallout"><b>실증 표기 원칙.</b> 가동 중인 시스템과 설계 단계 모델을 구분해 표기합니다. 확인되지 않은 고객사 실적·수치는 게재하지 않습니다.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-<nav class="eco" aria-labelledby="ecoSitesTitle">
-  <div class="eco-head">
-    <p class="eco-kicker" id="ecoSitesTitle"><span data-i18n="ecoHead">관련 사이트 · AIDODO 생태계</span></p>
-    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 열두 개의 사이트입니다.</span></p>
-  </div>
-  <ul class="eco-grid">
-    <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name"><span data-i18n="ecoLinoName">AIDODO · 대표 허브</span></span><span class="eco-role"><span data-i18n="ecoLinoRole">열세 개 사이트를 한 계정으로 잇는 대표 허브 — 목적별 안내·지식센터</span></span><span class="eco-dom">aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://axc.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoAxcName">AXC · AX 경영진단</span></span><span class="eco-role"><span data-i18n="ecoAxcRole">무료 자가진단 → $149 4쪽 진단서 → 실행 연결. 작가 리노</span></span><span class="eco-dom">axc.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoProName">AIDODO PRO · 전문가 분신 마켓</span></span><span class="eco-role"><span data-i18n="ecoProRole">검증된 전문가 PANC 분신이 24시간 상담·사전 조율 — 5개국어·PWA</span></span><span class="eco-dom">pro.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://showcase.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoShowcaseName">AIDODO Showcase · 생애·판단 기록</span></span><span class="eco-role"><span data-i18n="ecoShowcaseRole">메모 한 줄이면 정리·기록 — 판단 사례가 시장조사·채용 매칭으로</span></span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
-    <li><a class="eco-card is-current" href="https://pay.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 경로 자동 연결 — 한국 법인 단일(설립 추진) 정산 체계</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoGeoName">AIDODO GEO · AI 검색 진단</span></span><span class="eco-role"><span data-i18n="ecoGeoRole">AI 검색이 우리를 어떻게 읽는지 실측 — llms.txt·JSON-LD 자동 생성</span></span><span class="eco-dom">geo.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://trade.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoTradeName">AIDODO Trade · 글로벌 AI 무역장터</span></span><span class="eco-role"><span data-i18n="ecoTradeRole">AI 비서가 24시간 공급 오퍼·RFQ를 매칭·협상 — 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁</span></span><span class="eco-dom">trade.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://job.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoJobName">AIDODO Job · 글로벌 고용·체류</span></span><span class="eco-role"><span data-i18n="ecoJobRole">국가별 비자·체류·출입국 사례와 경험 리뷰 — 1단계 안전 오픈(무료)</span></span><span class="eco-dom">job.aidodo.kr</span></a></li>
-  </ul>
-</nav>
-
-    <div class="foot-top">
-      <div class="foot-brand">
-        <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:30px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
-        <span>
-          <span class="bn">AIDODO PAY</span>
-          <span class="bs">KRSYS Inc. · Payment orchestration</span>
-        </span>
-      </div>
-      <div class="foot-links">
-        <a href="#how" data-i18n="navHow">구조</a>
-        <a href="#fee" data-i18n="navFee">수수료 비교</a>
-        <a href="#x402" data-i18n="navX402">초소액</a>
-        <a href="#payhub" data-i18n="navHub">입출금 허브</a>
-        <a href="#guardrails" data-i18n="navGuard">안전장치</a>
-        <a href="#remittance" data-i18n="navRemit">송금 레일</a>
-        <a href="#routes" data-i18n="navRoutes">라우팅</a>
-        <a href="#partners" data-i18n="navPartners">파트너 상태</a>
-        <a href="#entities" data-i18n="navEntities">정산 체계</a>
-        <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
-        <a href="/non-custodial-guide/" data-i18n="navGuide">비수탁 가이드</a>
-        <a href="#engine" data-i18n="navEngine">엔진</a>
-        <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
-        <a href="#panc-pickle" data-i18n="navPancPickle">판크 · 피클</a>
-        <a href="#inquiry" data-i18n="navCta">도입 문의</a>
-        <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
-      </div>
-    </div>
-    <p class="foot-note" data-i18n="footNote">AIDODO Pay는 케이알시스(KRSYS Inc.)의 B2B 결제 경로 자동 연결 SaaS입니다. 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 고객의 자금·가상자산을 직접 수취·보관·환전·송금하지 않습니다. 결제와 정산은 인허가를 가진 파트너가 수행합니다. 요율은 도입 범위 확정 전 제안·추정치입니다.</p>
-    <div class="foot-legal">
+          <p class="foot-note dev-foot-note" data-i18n="footNote">AIDODO Pay는 케이알시스(KRSYS Inc.)의 B2B 결제 경로 자동 연결 SaaS입니다. 가상자산사업자(VASP)·전자금융업자(PG)·외국환업자가 아니며 고객의 자금·가상자산을 직접 수취·보관·환전·송금하지 않습니다. 결제와 정산은 인허가를 가진 파트너가 수행합니다. 요율은 도입 범위 확정 전 제안·추정치입니다.</p>
+          <div class="foot-legal">
       <span data-i18n="footOps">운영 책임 <b>최유진</b> — 결제·정산 본부장 · <a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener">판크 명함 ↗</a></span>
       <span>© 2026 KRSYS Inc.</span>
       <span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a></span>
       <span data-i18n="footLegal">문의 응대 목적 외 정보 사용 없음</span>
       <button class="cs-inline-btn cs-inline-link" type="button" data-cs-open data-i18n="btnAiChat">💬 AI 상담</button>
-    </div>
-    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
-    <div class="biz" id="biz-info" aria-label="사업자 정보" data-i18n-aria="bizInfo">
-      <p class="biz-name" data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
-      <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
-      <p class="biz-line" data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</p>
-      <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 godori@aidodo.kr</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
-      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a><span class="sep" aria-hidden="true">·</span><a href="https://cloud.aidodo.kr/account/" data-i18n="bizAccount">내 계정 · 계정 삭제·개인정보 문의</a></p>
-    </div>
-  </div>
-
+    
+          </div>
 <section class="aidodo-official" lang="ko" aria-label="AIDODO 공식 정보 · 운영 법인" style="max-width:1120px;width:100%;margin:18px auto 0;padding:14px 16px;border-top:1px solid rgba(120,130,150,.28);font-size:11.5px;line-height:1.75;color:#5C6A7E;word-break:keep-all;overflow-wrap:anywhere;text-align:left;box-sizing:border-box">
   <p style="margin:0 0 7px" data-off="org"><b>운영 법인</b> 주식회사 케이알시스 (KRSYS Inc., <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 (Youngdo Lee, 작가 리노) · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668 (02-1544-7668) · 문의 cs@<a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a></p>
   <p style="margin:0" data-off="note">AIDODO Pay — 정산 완료 건 기준 이용료 0.5% + 파트너 원가 별도 · 현재는 시범 서비스 · 비수탁: AIDODO는 고객의 자금을 수취·보관하지 않습니다.</p>
@@ -2554,16 +2540,78 @@ payment.entity;  // "KR"</code></pre>
   try { new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
 })();
 </script>
-</footer>
+        </div>
+      </div>
+    </details>
 
-<script src="assets/pay-en.js?v=20261222terms1"></script>
-<script src="assets/pay-ja.js?v=20261222terms1"></script>
-<script src="assets/pay-zh.js?v=20261222terms1"></script>
-<script src="assets/pay-vi.js?v=20261222terms1"></script>
-<script type="module" src="assets/pay.js?v=20261222terms1"></script>
+    <!-- 접힘 2 — AIDODO 패밀리 사이트 보기 (기본 닫힘) -->
+    <details class="foot-fold foot-family" id="familySites">
+      <summary><span data-i18n="famSummary">AIDODO 패밀리 사이트 보기</span></summary>
+      <div class="foot-fold-body">
+<nav class="eco" aria-labelledby="ecoSitesTitle">
+  <div class="eco-head">
+    <p class="eco-kicker" id="ecoSitesTitle"><span data-i18n="ecoHead">관련 사이트 · AIDODO 생태계</span></p>
+    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 열두 개의 사이트입니다.</span></p>
+  </div>
+  <ul class="eco-grid">
+    <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name"><span data-i18n="ecoLinoName">AIDODO · 대표 허브</span></span><span class="eco-role"><span data-i18n="ecoLinoRole">열세 개 사이트를 한 계정으로 잇는 대표 허브 — 목적별 안내·지식센터</span></span><span class="eco-dom">aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://axc.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoAxcName">AXC · AX 경영진단</span></span><span class="eco-role"><span data-i18n="ecoAxcRole">무료 자가진단 → $149 4쪽 진단서 → 실행 연결. 작가 리노</span></span><span class="eco-dom">axc.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoProName">AIDODO PRO · 전문가 분신 마켓</span></span><span class="eco-role"><span data-i18n="ecoProRole">검증된 전문가 PANC 분신이 24시간 상담·사전 조율 — 5개국어·PWA</span></span><span class="eco-dom">pro.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://showcase.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoShowcaseName">AIDODO Showcase · 생애·판단 기록</span></span><span class="eco-role"><span data-i18n="ecoShowcaseRole">메모 한 줄이면 정리·기록 — 판단 사례가 시장조사·채용 매칭으로</span></span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
+    <li><a class="eco-card is-current" href="https://pay.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 경로 자동 연결 — 한국 법인 단일(설립 추진) 정산 체계</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoGeoName">AIDODO GEO · AI 검색 진단</span></span><span class="eco-role"><span data-i18n="ecoGeoRole">AI 검색이 우리를 어떻게 읽는지 실측 — llms.txt·JSON-LD 자동 생성</span></span><span class="eco-dom">geo.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://trade.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoTradeName">AIDODO Trade · 글로벌 AI 무역장터</span></span><span class="eco-role"><span data-i18n="ecoTradeRole">AI 비서가 24시간 공급 오퍼·RFQ를 매칭·협상 — 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁</span></span><span class="eco-dom">trade.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://job.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoJobName">AIDODO Job · 글로벌 고용·체류</span></span><span class="eco-role"><span data-i18n="ecoJobRole">국가별 비자·체류·출입국 사례와 경험 리뷰 — 1단계 안전 오픈(무료)</span></span><span class="eco-dom">job.aidodo.kr</span></a></li>
+  </ul>
+</nav>
+        <p class="fam-quick">
+          <b data-i18n="famQuickH">바로가기</b>
+        <a href="#how" data-i18n="navHow">구조</a>
+          <a href="#fee" data-i18n="navFee">수수료 비교</a>
+          <a href="#x402" data-i18n="navX402">초소액</a>
+          <a href="#payhub" data-i18n="navHub">입출금 허브</a>
+          <a href="#guardrails" data-i18n="navGuard">안전장치</a>
+          <a href="#remittance" data-i18n="navRemit">송금 레일</a>
+          <a href="#routes" data-i18n="navRoutes">라우팅</a>
+          <a href="#partners" data-i18n="navPartners">파트너 상태</a>
+          <a href="#entities" data-i18n="navEntities">정산 체계</a>
+          <a href="#legal" data-i18n="navLegal">컴플라이언스</a>
+          <a href="/non-custodial-guide/" data-i18n="navGuide">비수탁 가이드</a>
+          <a href="#engine" data-i18n="navEngine">엔진</a>
+          <a href="#settle" data-i18n="navSettle">정산 · TRACE</a>
+          <a href="#panc-pickle" data-i18n="navPancPickle">판크 · 피클</a>
+          <a href="#inquiry" data-i18n="navCta">도입 문의</a>
+          <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
+      
+          <a href="https://cloud.aidodo.kr/account/" data-i18n="bizAccount">내 계정 · 계정 삭제·개인정보 문의</a>
+        </p>
+      </div>
+    </details>
+
+    <!-- 법정 사업자 고지 — 2줄 + © -->
+    <div class="foot-legal">
+      <div class="biz" id="biz-info" aria-label="사업자 정보" data-i18n-aria="bizInfo">
+        <p class="biz-line"><span data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span></p>
+        <p class="biz-line"><span data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 godori@aidodo.kr</span><span class="sep" aria-hidden="true"> · </span><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a><span class="sep" aria-hidden="true"> · </span><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true"> · </span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true"> · </span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+      </div>
+      <p class="foot-copy">© 2026 주식회사 케이알시스 · KRSYS Inc.</p>
+    </div>
+  </div>
+</footer>
+</main>
+
+<script src="assets/pay-en.js?v=20261224clean1"></script>
+<script src="assets/pay-ja.js?v=20261224clean1"></script>
+<script src="assets/pay-zh.js?v=20261224clean1"></script>
+<script src="assets/pay-vi.js?v=20261224clean1"></script>
+<script type="module" src="assets/pay.js?v=20261224clean1"></script>
 <script type="module" src="assets/guardrails.js?v=20261222terms1"></script>
 <script type="module" src="assets/payhub.js?v=20261220hub"></script>
-<script src="assets/pay-rail.js?v=20261217drawer" defer></script>
+<script src="assets/pay-rail.js?v=20261224clean1" defer></script>
 <script src="assets/pay-pickle.js?v=20261217drawer" defer></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script>
