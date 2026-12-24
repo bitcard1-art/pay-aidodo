@@ -1012,6 +1012,8 @@ window.PAY_EN = {
   jGuide: "Non-custodial guide",
   jInquiry: "Inquiry · quote",
   aiDevSummary: "AI & developer notes",
+  footMcpServer: "MCP server",
+  footOrgChart: "Full org chart (276 people · 50 countries)",
   famSummary: "AIDODO family sites",
   famQuickH: "Quick links",
   ariaFootNav: "Footer links",

@@ -1012,6 +1012,8 @@ window.PAY_ZH = {
   jGuide: "非託管結算指南",
   jInquiry: "導入洽詢・報價",
   aiDevSummary: "查看 AI 与开发者说明",
+  footMcpServer: "MCP 服务器",
+  footOrgChart: "完整组织图（276 人 · 50 国）",
   famSummary: "查看 AIDODO 家族网站",
   famQuickH: "快速連結",
   ariaFootNav: "頁尾連結",

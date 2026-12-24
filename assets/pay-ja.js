@@ -1012,6 +1012,8 @@ window.PAY_JA = {
   jGuide: "非預託決済ガイド",
   jInquiry: "導入相談・見積",
   aiDevSummary: "AI・開発者向けの案内を見る",
+  footMcpServer: "MCPサーバー",
+  footOrgChart: "全組織図（276名 · 50か国）",
   famSummary: "AIDODO ファミリーサイトを見る",
   famQuickH: "クイックリンク",
   ariaFootNav: "フッターリンク",

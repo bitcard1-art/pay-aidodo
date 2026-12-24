@@ -1012,6 +1012,8 @@ window.PAY_VI = {
   jGuide: "Hướng dẫn không lưu ký",
   jInquiry: "Tư vấn · báo giá",
   aiDevSummary: "Xem ghi chú cho AI & nhà phát triển",
+  footMcpServer: "Máy chủ MCP",
+  footOrgChart: "Sơ đồ tổ chức đầy đủ (276 người · 50 quốc gia)",
   famSummary: "Các trang trong hệ sinh thái AIDODO",
   famQuickH: "Liên kết nhanh",
   ariaFootNav: "Liên kết chân trang",
