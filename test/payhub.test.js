@@ -189,7 +189,8 @@ test("payhub: ② 정산 연결 카드 6개(Trade·B2B·BPO·Cloud·AXC·GEO)와
   assert.match(H, /순마진 50:50/);
   assert.match(H, /Starter 월 150만 원 · Pro 월 300만 원/);
   assert.match(H, /\$149/);
-  assert.match(H, /월 29,000원/);
+  assert.match(H, /기본 캄프 무료/);
+  assert.doesNotMatch(H, /29,000원/);
   // 13개 도메인 매트릭스 — aidodo·axc·cloud·b2b·trade·bpo·pro·kamf·showcase·geo·job·cs·pay
   const rows = (H.match(/class="hub-mrow(?:\s|")/g) || []).length;
   assert.equal(rows, 13, "13개 도메인 매트릭스 행");
